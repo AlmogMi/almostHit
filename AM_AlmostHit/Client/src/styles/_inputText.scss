@@ -1,0 +1,38 @@
+@import './colors';
+
+
+  input, input.ui-inputtext {
+    border-radius: 3px ;
+    border-color: #d7d7d7 !important;
+    font-size: 15px ;
+    color: $grey-dark ;
+    width: 100%;
+    &:disabled {
+      background-color: #d7d7d7 !important;
+      border: 1px solid #c9c9c9 !important;
+    }
+    &:focus, &:hover {
+    //   font-weight: normal ;
+      border-color: $light-blue !important;
+    }
+    &.ui-state-filled {
+      font-weight: bold !important;
+    }
+
+    &.ng-touched.ng-invalid {
+      border-color: $scarlet !important;
+      color: $grey-light !important;
+    }
+  }
+
+.search-form-component {
+    input {
+      background-color: $dark-blue !important;
+      border-color: #7a7f8b !important;
+      color: #fff !important;
+      &:focus , &:hover {
+        border-color: #fff !important;
+      }
+    }
+
+}

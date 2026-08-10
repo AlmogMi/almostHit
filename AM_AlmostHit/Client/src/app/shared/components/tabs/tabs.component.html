@@ -1,0 +1,5 @@
+<div class="tabs">
+  <div class="tab" *ngFor="let tab of tabs" [class.active]="tab === selectedTab" (click)="selectTab(tab)">
+    <span>{{tab}}</span>
+  </div>
+</div>

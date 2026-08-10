@@ -1,0 +1,107 @@
+<div class="frm-ctrl-ex-component">
+  <form [formGroup]="exampleFrm" novalidate autocomplete="off">
+    <div class="p-grid">
+      <div class="p-col-6">
+        <div class="form-group">
+          <span class="ui-float-label">
+            <input id="prop1" type="text" formControlName="prop1" pInputText>
+            <label for="prop1">לייבל בלה בלה</label>
+            <button *ngIf="prop1.dirty && !!prop1.value" class="btn-erase" (click)="prop1.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>
+          <span *ngIf="prop1.touched && prop1.dirty && prop1.invalid" class="form-control-feedback error">שדה לא תקין</span>
+        </div>
+        <div class="form-group">
+          <span class="ui-float-label">
+            <input id="prop2" type="text" formControlName="prop2" pInputText>
+            <label for="prop2">אינפוט מושבת</label>
+          </span>
+        </div>
+      </div>
+      <div class="p-col-6">
+        <div class="form-group">
+          <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="דוגמא לקומבו" formControlName="prop3" [style]="{'width':'100%','height':'32px'}">
+            <ng-template let-item pTemplate="selectedItem">
+              <div class="iai-dd-option-selected">{{item.label}}</div>
+            </ng-template>
+            <ng-template let-option pTemplate="item">
+              <div class="iai-dd-option">{{option.label}}</div>
+            </ng-template>
+          </p-dropdown>
+        </div>
+      </div>
+      <div class="p-col-6">
+        <div class="form-group">
+          <p-multiSelect [options]="multiSelectOptions"
+            [filter]="false"
+            [showToggleAll]="false"
+            [showHeader]="false"
+            formControlName="prop4"
+            [style]="{'width':'100%','height':'32px'}">
+            <ng-template let-selectedOptions pTemplate="selectedItems">
+              <div class="iai-ms-options-selected">
+                <ng-container *ngIf="selectedOptions && !!selectedOptions.length">
+                  <span *ngIf="selectedOptions.length === 1">{{selectedOptions[0]}}</span>
+                  <span *ngIf="selectedOptions.length === 2">{{selectedOptions[0]}}, {{selectedOptions[1]}}</span>
+                  <span *ngIf="selectedOptions.length > 2">{{selectedOptions[0]}}, {{selectedOptions[1]}} (+{{selectedOptions.length - 2}})</span>
+                  <div class="float-left reset" (click)="prop4.setValue(null)">
+                    <i class="icon-iai-close1x"></i>
+                  </div>
+                </ng-container>
+              </div>
+              <span *ngIf="!selectedOptions || !selectedOptions.length" class="ui-multiselected-empty-token ui-corner-all">דוגמא לקומבו בחירה מרובה</span>
+            </ng-template>
+            <ng-template let-option pTemplate="item">
+                <span class="iai-ms-option">{{option.label}}</span>
+            </ng-template>
+          </p-multiSelect>
+        </div>
+      </div>
+      <div class="p-col-6">
+        <div class="form-group">
+          <p-radioButton name="prop5" [value]="1" label="אחת" formControlName="prop5" labelStyleClass="ml-32"></p-radioButton>
+          <p-radioButton name="prop5" [value]="2" label="שתיים" formControlName="prop5" labelStyleClass="ml-32"></p-radioButton>
+          <p-radioButton [disabled]="true" name="prop5" [value]="3" label="שלוש" formControlName="prop5" labelStyleClass="ml-32"></p-radioButton>
+        </div>
+        <div class="form-group radio-button-group">
+          <label class="radio-button-group-label" for="prop6">רדיו-בוטון</label>
+          <div class="radio-button-group-item">
+            <p-radioButton name="prop6" [value]="1" label="אחת" formControlName="prop6"></p-radioButton>
+          </div>
+          <div class="radio-button-group-item">
+            <p-radioButton name="prop6" [value]="2" label="שתיים" formControlName="prop6"></p-radioButton>
+          </div>
+          <div class="radio-button-group-item">
+            <p-radioButton name="prop6" [value]="3" label="שלוש" formControlName="prop6"></p-radioButton>
+          </div>
+        </div>
+        <div class="form-group">
+          <p-checkbox [formControl]="prop7" binary="true" label="דוגמא לצ׳קבוקס"></p-checkbox>
+        </div>
+        <div class="form-group">
+          <p-checkbox [formControl]="prop8" binary="true" label="דוגמא לצ׳קבוקס מושבת"></p-checkbox>
+        </div>
+        <div class="form-group">
+          <p-checkbox [formControl]="prop9" binary="true" label="דוגמא לצ׳קבוקס מסומן ומושבת"></p-checkbox>
+        </div>
+        <div class="form-group btn-group">
+          <button type="submit" class="btn-primary" pTooltip="טולטיפ" tooltipPosition="top">שמור</button>
+          <button type="button" class="btn-secondary">סגור</button>
+        </div>
+      </div>
+    </div>
+  </form>
+    <div class="form-notifications invalid" 
+    *ngIf="exampleFrm.invalid && (exampleFrm.dirty || exampleFrm.touched)" 
+    [ngClass]="[(exampleFrm.invalid && (exampleFrm.dirty || exampleFrm.touched)) ? 'opened' : 'closed' ]">
+      <span>יש למלא את השדות המסומנים</span>
+      <button type="button"><span>אישור</span></button>
+    </div>
+    <div class="form-notifications valid" 
+    *ngIf="exampleFrm.valid"
+    [ngClass]="[exampleFrm.valid ? 'opened' : 'closed' ]">
+      <span>צורך באישור כלשהו מצד היוזר</span>
+      <button type="button"><span>אישור</span></button>
+    </div>
+</div>

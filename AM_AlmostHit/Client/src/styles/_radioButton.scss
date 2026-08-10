@@ -1,0 +1,73 @@
+@import './colors';
+
+.ui-radiobutton-box {
+  border-color: #b7b7b7 !important;
+  &.ui-state-focus {
+    box-shadow: unset !important;
+  }
+}
+
+.ui-state-active {
+  border-color: $light-blue !important;
+  background-color: #fff !important;
+  .ui-radiobutton-icon {
+    background-color: $light-blue !important;
+  }
+  &.ui-state-disabled {
+    border-color: #d7d7d7 !important;
+    .ui-radiobutton-icon {
+      background-color: #d7d7d7 !important;
+    }
+  }
+}
+
+.ui-radiobutton-label {
+  margin: 0 !important;
+  margin-right: 7px !important;
+  font-size: 15px !important;
+  color: $greyish-brown !important;
+  &.ui-label-active {
+    color: $grey-dark !important;
+    font-weight: bold !important;
+  }
+  &.ui-label-disabled {
+    color: #c9c9c9 !important;
+    font-weight: normal !important;
+  }
+}
+
+.radio-button-group {
+  width: 100%;
+  height: 32px;
+  position: relative;
+  border: 1px solid #d7d7d7;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  .radio-button-group-item {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-right: 20px;
+    flex-grow: 1;
+    &:not(:last-child) {
+      border-left: 1px solid #d7d7d7;
+    }
+  }
+  .radio-button-group-label {
+    font-size: 12px;
+    color: $greyish-brown;
+    position: absolute;
+    top: -8px;
+    right: 4px;
+    padding: 0 4px;
+    background-color: #fafafa;
+  }
+}
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ui-state-focus {
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+<div class="home-component">
+  <div class="dashboard">
+    <gridster [options]="options">
+      <ng-container *ngFor="let item of tiles; trackBy: trackFn">
+      <gridster-item [item]="gridsterProps(item)" *ngIf="item.BankState === 1">
+        <div class="gridster-item">
+                <iai-tile [tile]="item" [changeEvent]="changeEvent"></iai-tile>
+        </div>
+      </gridster-item>
+    </ng-container>
+    </gridster>
+  </div>
+</div>

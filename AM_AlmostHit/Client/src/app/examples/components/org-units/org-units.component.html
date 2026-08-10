@@ -1,0 +1,19 @@
+<p>
+  org-units works!
+</p>
+
+<h1 *ngIf="parent"> {{ parent.id}}  {{ parent.label }}</h1>
+<h1 *ngIf="!parent">עץ ארגוני</h1>
+<button (click)="getParent()">UP</button>
+
+<ul>
+  <li *ngFor="let orgUnit of orgUnits" (click)="selectOrgUnit(orgUnit)" style="cursor: pointer">
+    {{ orgUnit.id }} {{ orgUnit.label }}
+  </li>
+</ul>
+
+<ul>
+  <li *ngFor="let employee of employees">
+    {{ employee.Name }}
+  </li>
+</ul>

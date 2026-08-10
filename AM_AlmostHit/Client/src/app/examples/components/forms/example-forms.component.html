@@ -1,0 +1,109 @@
+<div class="iai-mask" *ngIf="popupTreeVisible || frmCtrlsExVisible || frmExampleVisible" (click)="hideDialogs()">
+</div>
+
+<div class="p-grid">
+
+  <div class="p-col-fixed">
+    <p-card styleClass="card" [style]="{ width: '360px' }">
+      <p-header>
+        טופס ולידציה
+        <span class="p-subheader"></span>
+      </p-header>
+      <ul>
+        <li>
+          דוגמאות לפקדים: קומבו, checkbox, בחירה מרשימה (כולל בחירה מרובה)
+        </li>
+        <li>
+          ולידציה על הטופס ועל כל שדה בנפרד
+        </li>
+      </ul>
+      <div class="buttons">
+        <button type="button" class="btn-primary" (click)="showFrmCtrlEx()">פתח טופס</button>
+      </div>
+
+    </p-card>
+  </div>
+
+  <div class="p-col-fixed">
+    <p-card styleClass="card" [style]="{ width: '360px' }">
+      <p-header>
+        טופס דוגמה
+        <span class="p-subheader">טופס דוגמה</span>
+      </p-header>
+      <ul>
+        <li>
+          טופס מרובה שדות
+        </li>
+        <li>
+          חלוקה למקטעים
+        </li>
+      </ul>
+      <div class="buttons">
+        <button type="button" class="btn-primary" (click)="showFrmEx()">פתח טופס</button>
+      </div>
+    </p-card>
+  </div>
+
+  <div class="p-col-fixed">
+    <p-card styleClass="card" [style]="{ width: '360px'}">
+      <p-header>
+        עץ ארגוני
+        <span class="p-subheader">הסבר על עץ ארגוני</span>
+      </p-header>
+      <div style="padding:10px">
+        <span>הסבר על עץ ארגוני</span>
+      </div>
+      
+      <div class="buttons">
+        <button type="button" class="btn-primary" (click)="showPopupTree()">פתח טופס</button>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<p-dialog [(visible)]="frmCtrlsExVisible" [resizable]="false" styleClass="popup-dialog">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">כותרת פופאפ</div>
+      <div class="modal-subtitle">נושא משני וכל מה שצריך לכתוב כמיידע</div>
+    </div>
+  </p-header>
+  <examples-form-validation></examples-form-validation>
+</p-dialog>
+
+<p-dialog [(visible)]="frmExampleVisible" [resizable]="false" styleClass="popup-dialog">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">ביקור שאול שאולי</div>
+      <div class="modal-subtitle">נושא משני וכל מה שצריך לכתוב כמיידע</div>
+    </div>
+  </p-header>
+  <examples-form-two-parts></examples-form-two-parts>
+</p-dialog>
+
+<p-dialog [(visible)]="popupTreeVisible" [resizable]="false" styleClass="popup-dialog" [style]="{top: '30px'}">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">עץ ארגוני</div>
+      <div class="modal-subtitle">כותרת משנה</div>
+    </div>
+  </p-header>
+  <app-tree (orgUnitSelected)="showOrgUnit($event)" [unitsType]="1"></app-tree>
+</p-dialog>
+
+<div *ngIf="orgUnits">
+  <ul>
+    <li *ngFor="let orgUnit of orgUnits">{{orgUnit.label}}</li>
+  </ul>
+</div>

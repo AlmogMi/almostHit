@@ -1,0 +1,191 @@
+<span class="header">
+    <!-- <h1>מערכת דיווחי כמעט ונפגע</h1> -->
+</span>
+<!-- <span>
+    <button pButton type="button" label="פתיחת דיווח חדש" class="p-button-link" class="p-button-lg"
+        (click)="newIncident()"></button>
+</span> -->
+<span>
+
+    <p-table #dt [value]="safetyIncidents" class="table-correction" [scrollable]="true" dataKey="IncidentID"
+        scrollHeight="680px" [rowHover]="true" [filterDelay]="0" [sortField]="sortField"  [sortOrder] = "-1">
+        <ng-template pTemplate="caption">
+            <!-- <span> -->
+
+            <span class="access-btns ">
+                <button class="p-button" (click)="newIncident()">
+                <!-- <i pTooltip="פתיחת דיווח חדש" class="pi pi-plus clickable" 
+                    style="--data-color:black;--data-hover-color :#5e16f8;--data-hover-border-color:#4b16bc;--size:22px"
+                    (click)="newIncident()"></i>  -->
+                    <span class = "p-button-label"> פתיחת דיווח חדש </span>
+                </button>
+                <i pTooltip="הוצאת לאקסל" class="pi pi-file-excel clickable "
+                    style="--data-hover-color :#217346;--data-hover-border-color:black ;--size:22px"
+                    (click)="export2Excel()"></i>
+            </span>
+            <!-- </span> -->
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="IncidentID">
+                    <div class="flex justify-content-between align-items-center">
+                        מספר דיווח
+                        <p-sortIcon field="IncidentID" ></p-sortIcon>
+                    </div>
+                </th>
+                <th pSortableColumn="IncidentEmpFullName">
+                    <div class="flex justify-content-between align-items-center">
+                        שם העובד
+                        <p-sortIcon field="IncidentEmpFullName"></p-sortIcon>
+                    </div>
+                </th>
+                <th pSortableColumn="EmpMifal">
+                    <div class="flex justify-content-between align-items-center">
+                        מפעל
+                        <p-sortIcon field="EmpMifal"></p-sortIcon>
+                    </div>
+                    <p-columnFilter field="EmpMifal" matchMode="contains" display="menu" [showMatchModes]="false"
+                    [showOperator]="false" [showAddButton]="true" class="ml-auto">
+
+                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                        <p-multiSelect [options]="filteredValues.EmpMifal" placeholder="Any"
+                            (onChange)="filter($event.value)">
+
+                        </p-multiSelect>
+                    </ng-template>
+                </p-columnFilter>
+                </th>
+                <th pSortableColumn="IncidentDesc">
+                    <div class="flex justify-content-between align-items-center">
+                        תיאור הארוע
+                        <p-sortIcon field="IncidentDesc"></p-sortIcon>
+                    </div>
+                </th>
+                <th pSortableColumn="IncidentDate">
+                    <div class="flex justify-content-between align-items-center">
+                        תאריך הארוע
+                        <p-sortIcon field="IncidentDate"></p-sortIcon>
+                    </div>
+                </th>
+                <th pSortableColumn="RootCause">
+                    <div class="flex justify-content-between align-items-center">
+                        סיבת השורש
+                        <p-sortIcon field="RootCause"></p-sortIcon>
+                    </div>
+                </th>
+                <th pSortableColumn="ResponsibleEmpFullName">
+                    <div class="flex justify-content-between align-items-center">
+                        אחראי בירור
+                        <p-sortIcon field="ResponsibleEmpFullName"></p-sortIcon>
+                    </div>
+                </th>
+
+                <th pSortableColumn="IncidentStatus">
+                    <div class="flex justify-content-between align-items-center">
+                        סטטוס
+                        <p-sortIcon field="ResponsibleEmpFullName"></p-sortIcon>
+                    </div>
+                    <p-columnFilter field="IncidentStatus" matchMode="contains" display="menu" [showMatchModes]="false"
+                        [showOperator]="false" [showAddButton]="true" class="ml-auto">
+
+                        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                            <p-multiSelect [options]="filteredValues.IncidentStatus" placeholder="Any"
+                                (onChange)="filter($event.value)">
+
+                            </p-multiSelect>
+                        </ng-template>
+                    </p-columnFilter>
+                </th>
+
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-safetyIncident>
+            <!-- getRowClasses(fixActions[safetyIncident.IncidentID])  -->
+            <tr (dblclick)="navigate2Incident($event, safetyIncident.IncidentID)"
+                [ngClass]="(fixActions) ? getRowClasses(safetyIncident): open-row">
+                <td>{{ safetyIncident.IncidentID}}</td>
+                <td>{{ safetyIncident.IncidentEmpFullName}}</td>
+                <td>{{ safetyIncident.EmpMifal}}</td>
+                <td>{{ safetyIncident.IncidentDesc}}</td>
+                <td>{{ safetyIncident.IncidentDate}}</td>
+                <td>{{ safetyIncident.RootCause}}</td>
+                <td>{{ safetyIncident.ResponsibleEmpFullName}}</td>
+                <td>{{ SafetyIncidentStatus[safetyIncident.IncidentStatus] | enumDesc:
+                    SafetyIncidentStatusDescriptions}}</td>
+
+            </tr>
+        </ng-template>
+    </p-table>
+</span>
+<!-- 
+        <tr>
+            <th pSortableColumn="IncidentID">
+                <div class="flex justify-content-between align-items-center">
+                    מספר דיווח
+                    <p-sortIcon field="IncidentID"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="IncidentEmpFullName">
+                <div class="flex justify-content-between align-items-center">
+                   שם העובד
+                    <p-sortIcon field="IncidentEmpFullName"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="IncidentDesc">
+                <div class="flex justify-content-between align-items-center">
+                    תיאור הארוע
+                    <p-sortIcon field="IncidentDesc"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="IncidentDate">
+                <div class="flex justify-content-between align-items-center">
+                    תאריך הארוע
+                    <p-sortIcon field="IncidentDate"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="RootCause">
+                <div class="flex justify-content-between align-items-center">
+                    סיבת השורש
+                    <p-sortIcon field="RootCause"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="ResponsibleEmpFullName">
+                <div class="flex justify-content-between align-items-center">
+                    אחראי בירור
+                    <p-sortIcon field="ResponsibleEmpFullName"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="IncidentStatus">
+                <div class="flex justify-content-between align-items-center">
+                    סטטוס
+                    <p-sortIcon field="ResponsibleEmpFullName"></p-sortIcon>
+                </div>
+                <p-columnFilter field="IncidentStatus" matchMode="contains" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="true" class="ml-auto">
+                          
+                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                        <p-multiSelect  [options]="filteredValues.IncidentStatus" placeholder="Any" (onChange)="filter($event.value)"  >
+                        
+                        </p-multiSelect>
+                    </ng-template>
+                </p-columnFilter>
+            </th>
+           
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-safetyIncident> -->
+<!-- getRowClasses(fixActions[safetyIncident.IncidentID])  -->
+<!-- <tr (dblclick) = "navigate2Incident($event, safetyIncident.IncidentID)" [ngClass]= "(fixActions)? getRowClasses(safetyIncident): open-row">
+            <td>{{ safetyIncident.IncidentID}}</td>
+            <td>{{ safetyIncident.IncidentEmpFullName}}</td>
+            <td>{{ safetyIncident.IncidentDesc}}</td>
+            <td>{{ safetyIncident.IncidentDate}}</td>
+            <td>{{ safetyIncident.RootCause}}</td>
+            <td>{{ safetyIncident.ResponsibleEmpFullName}}</td>
+            <td>{{ SafetyIncidentStatus[safetyIncident.IncidentStatus] | enumDesc: SafetyIncidentStatusDescriptions }}</td>
+          
+        </tr>
+    </ng-template>
+</p-table>
+</span> -->
+
+

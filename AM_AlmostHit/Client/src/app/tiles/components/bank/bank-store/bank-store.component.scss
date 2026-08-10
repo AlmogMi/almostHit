@@ -1,0 +1,75 @@
+@import 'src/styles/colors';
+$toolbarHeight: 48px;
+
+@keyframes openBank {
+    from { height: 0; }
+    to { height: 155px; }
+}
+  
+@keyframes closeBank {
+    from { height: 155px; }
+    to { height: 0; padding: 0; }
+}
+
+@mixin bankStoreAnimation($animation) {
+    animation-name: $animation;
+    animation-duration: 250ms;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: forwards;
+  }
+
+
+
+.bank-store-container{
+    height: 0;
+    width: 100%;
+    position: relative;
+    top: 0;
+    background-color:$grey-dark;
+    padding:20px;
+    overflow: hidden;
+    z-index: 5;
+    &.opened {
+        @include bankStoreAnimation(openBank);
+      }
+    &.closed {
+        @include bankStoreAnimation(closeBank);
+        
+    }  
+
+    h3{
+        margin-top: 0;
+    }
+
+    .search-toolbar {
+        display: flex;
+        .orderby-input {
+            width: 120px;
+        }
+        .search-input {
+            width: 150px;
+            margin-right: 10px;           
+        }
+
+
+    }
+
+    .bank-store {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+                margin-top: 20px;
+        tile-bank-item {
+            margin: 0 6px;
+            &:first-child {
+                margin-right: 0;
+            }
+        }
+
+
+        
+    }
+}
+

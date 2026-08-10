@@ -1,0 +1,92 @@
+@import 'src/styles/colors';
+
+.frm-ctrl-ex-component {
+  max-width: 1012px;
+  height: 100%;
+  position: relative;
+  overflow-y: auto;
+  form {
+    padding: 31px 27px;
+    width: 100%;
+  }
+}
+
+.form-group {
+  margin-bottom: 24px;
+  width: 279px;
+}
+
+.btn-group {
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    margin-left: 10px;
+  }
+}
+
+@keyframes openNotif {
+  from { height: 0; }
+  to { height: 47px; }
+}
+
+@keyframes closeNotif {
+  from { height: 47px; }
+  to { height: 0; }
+}
+
+@mixin anim($animation) {
+  animation-name: $animation;
+  animation-duration: 250ms;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-direction: normal;
+}
+
+.form-notifications {
+  // position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: hidden;
+  &.opened {
+    @include anim(openNotif);
+  }
+  &.closed {
+    @include anim(closeNotif);
+  }
+  &.invalid {
+    background-color: $scarlet;
+    button {
+      border-width: 2px;
+    }
+  }
+  &.valid {
+    background-color: $light-blue;
+  }
+  span {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  button {
+    cursor: pointer;
+    outline: none;
+    color: #fff;
+    background-color: transparent;
+    border: 1px solid #fff;
+    border-radius: 26px;
+    width: 67px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 11px;
+    span {
+      font-size: 15px;
+      font-weight: bold;
+    }
+  }
+}

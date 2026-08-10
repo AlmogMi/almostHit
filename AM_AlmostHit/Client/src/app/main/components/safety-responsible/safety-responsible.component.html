@@ -1,0 +1,178 @@
+<p-panel [toggleable]="true" [collapsed]="!isCollapsed" class="p-p-3">
+    <ng-template pTemplate="header">
+        <h2>
+            טיפול באירוע - אחראי בירור
+        </h2>
+
+    </ng-template>
+    <!-- <p-card class="fixAction"> -->
+
+
+
+    <ng-template pTemplate="content">
+        <span class="insertion-cards">
+            <p-card>
+
+                <ng-template pTemplate="content">
+                    <form [formGroup]="fixActForm">
+                        <span>
+                            <span class="p-float-label">
+                                <p-autoComplete formControlName="FixActionEmpID" [suggestions]="generalFilResult"
+                                    [disabled]="allEmps?.length==0"
+                                    (completeMethod)="filterAutoCom($event,allEmps,'FullName','EmployeeID')"
+                                    field="FullName" datakey="EmployeeID" [forceSelection]="true">
+                                </p-autoComplete>
+                                <label for="FixActionEmpID"> בחר עובד לביצוע פעילות מתקנת</label>
+                            </span>
+                            <span class="user-details" *ngIf="fixActForm.value?.FixActionEmpID">
+                                <span class=" p-mx-3">
+                                    <h4> מספר אישי</h4>
+                                    <p> {{fixActForm.controls.FixActionEmpID.value.EmployeeID}} </p>
+
+                                </span>
+                                <span class=" p-mx-3">
+                                    <h4> שם עובד</h4>
+                                    <p> {{fixActForm.controls.FixActionEmpID.value.FullName}} </p>
+
+                                </span>
+                                <span class="p-mx-3">
+                                    <h4> מפעל</h4>
+                                    <p> {{fixActForm.controls.FixActionEmpID.value.Mifal}} </p>
+
+                                </span>
+                            </span>
+
+                            <span class="p-float-label">
+                                <textarea formControlName="FixActionToDo" [rows]="2" [cols]="20" readonlyInput="true"
+                                    autoResize="true">
+                                </textarea>
+                                <label for="FixActionToDo"> פעילות מתקנת </label>
+                            </span>
+                            <span class="p-float-label">
+                                <p-calendar formControlName="FixActionDeadLine" readonlyInput="true" [showIcon]="true"
+                                    [showTime]="false" [minDate]="dateTime" dateFormat="dd/mm/yy">
+                                </p-calendar>
+                                <label for="FixActionDeadLine"> תאריך יעד לביצוע </label>
+                            </span>
+                        </span>
+                    </form>
+
+                </ng-template>
+                <ng-template pTemplate="footer">
+
+                    <button   *ngIf = "currnetIncident.ResponsibleEmpID.EmployeeID?.substring(2) == currentUser.NumberID || currnetIncident.SafetyMngID == currentUser.NumberID" pButton label="הוספת פעילות מתקנת " [ngClass]="{ 'disabled-icon' : !fixActForm.valid  }" (click)="addFixAction()">
+                     </button>
+                    
+                    <!-- <i *ngIf = "currnetIncident.ResponsibleEmpID.EmployeeID?.substring(2) == currentUser.NumberID || currnetIncident.SafetyMngID == currentUser.NumberID" class="pi pi-plus" [ngClass]="{ 'disabled-icon' : !fixActForm.valid  }" (click)="addFixAction()">
+                    </i> -->
+
+                    <!-- <i class="pi pi-check" label="אשר" [ngClass]="{ 'disabled-icon' : !hasFixActions  }"
+                        (click)="onApprove()">
+                    </i> -->
+
+                </ng-template>
+            </p-card>
+
+        </span>
+        <span class="existing-cards">
+
+            <span class="progress-cards">
+                <h3>פעילויות פתוחות</h3>
+                <span>
+                    <p-card class="" *ngFor="let fixAct of progressCards">
+                        <ng-template pTemplate="content">
+                            <h5> פעלות מתקנת מספר:
+                                <span>{{fixAct.ACTID}}</span>
+                            </h5>
+                            <h5> מ.א מבצע הפעילות:
+                                <span>{{fixAct.EMPID.substring(2)}}</span>
+                            </h5>
+                            <h5> שם מבצע הפעילות:
+                                <span>{{fixAct.EmpFullName}}</span>
+                            </h5>
+                            <h5> פעילות מתקנת:
+                                <span>{{fixAct.TODO}}</span>
+                            </h5>
+                            <h5> תאריך יעד לסיום:
+                                <span>{{fixAct.DeadLine}} </span>
+                            </h5>
+                            <h5> הערות מבצע הפעילות:
+                                <span>
+                                    <textarea [(ngModel)]="fixAct.FixActEmpRemarks" readonlyInput="true"
+                                        autoResize="true">
+                                </textarea>
+                                </span>
+                            </h5>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            
+                          
+                            <i *ngIf = "fixAct.EMPID.substring(2) == currentUser.NumberID" class="pi pi-check-square" [ngClass]="{ 'disabled-icon' : !fixAct.FixActEmpRemarks  }"
+                                (click)="openDialog(fixAct)"></i>
+                        </ng-template>
+                    </p-card>
+                </span>
+            </span>
+            <span class="finished-cards">
+                <h4>פעילויות סגורות</h4>
+                <span>
+                    <p-card class="" *ngFor="let fixAct of finishedCards">
+                        <ng-template pTemplate="header">
+                        </ng-template>
+                        <ng-template pTemplate="content">
+
+                            <h5> פעלות מתקנת מספר:
+                                <span>{{fixAct.ACTID}}</span>
+                            </h5>
+
+                            <h5> מ.א מבצע הפעילות:
+                                <span>{{fixAct.EmpId}}</span>
+                            </h5>
+                            <h5> שם מבצע הפעילות:
+                                <span>{{fixAct.EmpFullName}}</span>
+                            </h5>
+                            <h5> פעילות מתקנת:
+                                <span>{{fixAct.TODO}}</span>
+                            </h5>
+                            <h5> תאריך יעד לסיום:
+                                <span>{{fixAct.DeadLine }} </span>
+                            </h5>
+                            <h5> הערות מבצע הפעילות:
+                                <span>{{fixAct.FixActEmpRemarks}}
+                                </span>
+                            </h5>
+                        </ng-template>
+                    </p-card>
+                </span>
+            </span>
+        </span>
+
+
+
+
+
+
+
+
+    </ng-template>
+</p-panel>
+
+
+
+<div class="p-m-3">
+    <!-- Button to Open Dialog -->
+    <!-- <button pButton type="button" label="Open Yes/No Dialog" (click)="openDialog()"></button> -->
+
+    <!-- Dialog -->
+    <p-dialog [(visible)]="displayDialog" [modal]="true" [closable]="false" header="סגירת משימה">
+        <p>האם להמשיך?</p>
+        <p>פעולה זו תסגור את המשימה</p>
+        <ng-template pTemplate="footer">
+            <button pButton type="button" label="כן" class="p-button-secondary" (click)="onYes()"></button>
+            <button pButton type="button" label="לא" class="p-button-secondary" (click)="onNo()"></button>
+            <button pButton type="button" label="ביטול" class="p-button-secondary" (click)="onNo()"></button>
+        </ng-template>
+    </p-dialog>
+
+
+</div>

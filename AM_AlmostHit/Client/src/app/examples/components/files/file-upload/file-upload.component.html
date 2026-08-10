@@ -1,0 +1,16 @@
+<h3>העלאה לשרת</h3>
+<p>העלאת קבצים ושמירתם בתיקייה בשרת או ב DB</p>
+<p-fileUpload multiple="multiple" (uploadHandler)="serverUploader($event)" customUpload="true" chooseLabel="בחר"
+  uploadLabel="העלה" cancelLabel="בטל"></p-fileUpload>
+
+<h3>העלאה מקומית
+</h3>
+<p>טעינת קובץ ושמירת התוכן שלו בצד ה Client</p>
+<p-fileUpload #fileUploadLocal (uploadHandler)="localUploader($event)" [auto]="true" customUpload="true"
+  chooseLabel="בחר"></p-fileUpload>
+
+<div class="buttons">
+  <button *ngIf="fileData" type="button" class="btn-primary" (click)="openFile()">פתח</button>
+  <button *ngIf="fileData" type="button" class="btn-dark"
+    (click)="clearFileData(); fileUploadLocal.clear()">נקה</button>
+</div>

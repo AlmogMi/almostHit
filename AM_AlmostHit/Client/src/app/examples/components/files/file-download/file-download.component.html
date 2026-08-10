@@ -1,0 +1,9 @@
+
+<input #inputFile  type="text" pInputText placeholder="שם הקובץ">
+<div class="buttons">  
+  <button type="button" class="btn-primary" (click)="getFile(inputFile.value)">ייבא</button>
+  <button type="button" class="btn-dark" (click)="download(inputFile.value)">הורד</button>
+</div>
+<div>
+  {{fileData}}
+</div>

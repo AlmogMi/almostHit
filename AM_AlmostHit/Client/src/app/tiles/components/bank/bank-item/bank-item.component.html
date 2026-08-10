@@ -1,0 +1,8 @@
+
+
+<div class="bank-item" [class.isRed]="tile.BankState === 2" [class.isActive]="tile.BankState === 1">
+  <div class="bank-button"  (click)="toggleState()">
+    <i [class]="'icon ' + tile.Icon" pTooltip="{{tile.Description}}" showDelay="300"></i>
+  </div>
+  <div class="bank-item-text">{{tile.Name}}</div>
+</div>

@@ -1,0 +1,4 @@
+<div role="button" class="bank-trigger" (click)="toggle()" [class.active]="isOpen">
+  <i class="icon-material-view_comfy"></i>
+</div>
+<div class="mask" *ngIf="isOpen" (click)="toggle()"></div>

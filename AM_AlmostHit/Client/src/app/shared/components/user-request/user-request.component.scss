@@ -1,0 +1,398 @@
+@import 'src/styles/colors';
+
+.mb-5 {
+  margin-bottom: 5px;
+}
+
+.user-request-component {
+  width: 100%;
+  // border-bottom: 1px solid $whiteThree;
+  padding: 8px 0 12px 0;
+  &.full-page-display {
+    border-bottom: none !important;
+  }
+  &:hover {
+    &:not(.full-page-display) {
+      background-color: $white-five;
+    }
+    .badge {
+      background-color: $light-blue;
+    }
+  }
+  .badge {
+    border-radius: 2px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 7px 0 8px;
+    margin-right: 9px;
+    background-color: $grey-light;
+  }
+  .steps {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+    .separator {
+      background-color: $silver;
+      height: 3.3px;
+      border-radius: 4.5px;
+      flex-grow: 1;
+      &.disabled {
+        opacity: 0.2;
+      }
+      &.full-page-display {
+        height: 5px;
+        background-color: $light-blue;
+      }
+      &.todo {
+        background-color: $white-four;
+      }
+    }
+    .step {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      &.disabled {
+        opacity: 0.5;
+      }
+      &:hover {
+        &:not(.disabled) {
+          z-index: 1;
+          .additional-info {
+            display: flex;
+          }
+        }
+      }
+      .additional-info {
+        position: absolute;
+        bottom: 40px;
+        display: none;        
+        flex-direction: column;
+        align-items: center;
+        width: 152px;
+        background-color: #fff;
+        border-radius: 2px;
+        box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.19);
+        z-index: 1;
+        .header {
+          width: 100%;
+          padding: 4px 7px;
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15px;
+          color: #fff;
+          background-color: $silver;
+        }
+        .content {
+          @extend .header;
+          font-weight: normal;
+          color: #616870;
+          background-color: #fff !important;
+        }
+        &.final-step {
+          .header {
+            background-color: $light-green;
+          }
+        }
+        &.in-progress {
+          .header {
+            background-color: $mango;
+          }
+        }
+        &.additional-info {
+          &.todo {
+            .header {
+              background-color: $light-blue;
+            }
+          }
+        }
+        .arrow-down {
+          width: 0;
+          height: 0;
+          border-left: 8px solid transparent;
+          border-right: 8px solid transparent;
+          border-top: 8px solid #fff;
+          position: absolute;
+          top: 100%;
+        }
+        .arrow-down-shadow {
+          @extend .arrow-down;
+          border-left: 10px solid transparent;
+          border-right: 10px solid transparent;
+          border-top: 10px solid #b0b0b0;
+        }
+      }
+      .step-label {
+        position: absolute;
+        bottom: 20px;
+        white-space: nowrap;
+        font-size: 8px;
+        font-weight: 600;
+        color: $grey-light;
+        &.todo {
+          font-size: 14px;
+          bottom: 36px;
+          font-weight: 600;
+          opacity: 0.64;
+          &.full-page-display {
+            &.final-step {
+              bottom: 40px;
+            }            
+          } 
+        }
+        &.in-progress {
+          color: $mango;
+          font-size: 9px;
+          font-weight: bold;
+          bottom: 35px;
+          &.full-page-display {
+            bottom: 50px;
+            font-size: 14px;
+          }
+        }
+        &.done {
+          &.full-page-display {
+            color: $light-blue;
+            font-weight: bold;
+            font-size: 14px;
+            bottom: 36px;
+          }
+          &.final-step {
+            @extend .in-progress;
+            color: $light-green;
+          }
+        }
+      }
+      .step-icon {
+        border-radius: 50%;
+        position: relative;
+        .step-error {
+          position: absolute;
+          width: 15px;
+          height: 15px;
+          top: -4px;
+          right: -4px;
+          border-radius: 50%;
+          background-color: $scarlet;
+          border: 1px solid #fff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          i {
+            color: #fff;
+            font-size: 10px;
+          }
+        }
+        .add-info-indicator {
+          @extend .step-error;
+          width: 14px;
+          height: 14px;
+          top: unset;
+          bottom: -4px;
+          right: unset;
+          left: -4px;
+          background-color: $whiteThree;
+        }
+        &:hover {
+          .add-info-indicator {
+            display: none;
+          }
+        }
+        span {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin: 2px;
+          border-radius: 50%;
+          background-color: $silver;
+          width: 14px;
+          height: 14px;
+          &.full-page-display {
+            width: 22px;
+            height: 22px;
+            &.todo {
+              &:hover:not(.disabled) {
+                background-color: $light-blue;
+              }
+            }
+            &.done {
+              background-color: $light-blue;
+              i {
+                font-size: 12px;
+              }
+              &.final-step {
+                background-color: $light-green;
+              }
+            }
+          }
+          i {
+            font-size: 10px;
+            color: #fff;
+            &.empty-icon {
+              width: 7.8px;
+              height: 7.8px;
+              border-radius: 50%;
+              background-color: #fff;
+            }
+          }
+          &.todo {
+            background-color: $white-four;
+          }
+        }
+        &.in-progress {
+          border: 2px solid $mango;
+          margin: 0 3px;          
+          span {
+            background-color: $mango;
+            width: 23px;
+            height: 23px;
+            i {
+              font-size: 18px;
+            }
+            &.full-page-display {
+              width: 36px;
+              height: 36px;
+              i {
+                font-size: 26px;
+              }
+              &.todo {
+                width: 28px;
+                height: 28px;
+                i {
+                  font-size: 18px;
+                }
+              }
+            }
+          }
+        }
+        &.final-step {
+          @extend .in-progress;
+          border-color: $light-green;
+          margin: 0 3px 0 0;
+          span {
+            background-color: $light-green;
+          }
+          &.todo {
+            border-color: $white-four;
+            span {
+              background-color: $white-four;
+            }
+          }
+          &.in-progress {
+            border-color: $mango;
+            span {
+              background-color: $mango;
+            }
+          }
+          &.done {
+            border-color: $light-green;
+            span {
+              background-color: $light-green;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.step-bottom {
+  position: absolute;
+  top: 48px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  &.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    right: 20px;
+    top: 58px;
+    ~ .vertical-line {
+      top: 45px;
+      height: 13px;
+    }
+  }
+  .assignee-icon {
+    background-color: $light-green;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    i {
+      color: #fff;
+      font-size: 12px;
+    }
+  }
+  span {
+    font-size: 12px;
+    color: $grey-light;
+    margin-right: 5px;
+    white-space: nowrap;
+  }
+  .sub-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 9px;
+    .circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid $mango;
+    }
+    span {
+      font-size: 12px;
+      color: $grey-light;
+      margin-right: 5px;
+      white-space: nowrap;
+    }
+    .vertical-line-small {
+      width: 2px;
+      height: 10px;
+      background-color: $whiteThree;
+      position: absolute;
+      right: 4px;
+      top: 13px;
+    }
+  }
+}
+
+.vertical-line {
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  top: 27px;
+  background-color: $whiteThree;
+}
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .add-info-indicator {
+    right: auto !important;
+    top: auto !important;
+  }
+  .additional-info {
+    left: -55px;
+  }
+  .step-bottom {
+    &.vertical {
+      ~ .vertical-line {
+        right: 24px;
+      }
+    }
+  }
+  .vertical-line {
+    right: 13px;
+  }
+  .assignee-icon {
+    position: absolute;
+    ~ span {
+      position: relative;
+      top: 4.5px;
+      right: 10px;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+@import '../assets/fonts/icon-iai/style.scss';
+
+body {
+  .pi {
+    &.pi-chevron-left {
+        @extend [class^="icon-iai-"], [class*=" icon-iai-"];
+        &:before {
+            content: $icon-iai-left !important; 
+        }
+    }
+    &.pi-chevron-right {
+        @extend [class^="icon-iai-"], [class*=" icon-iai-"];
+        &:before {
+            content: $icon-iai-right !important; 
+        }
+    }
+    &.pi-caret-down {
+        @extend [class^="icon-iai-"], [class*=" icon-iai-"];
+        &:before {
+            content: $icon-iai-down !important;
+        }
+    }
+    &.pi-check {
+        @extend [class^="icon-iai-"], [class*=" icon-iai-"];
+        &:before {
+            content: $icon-iai-check !important;
+        }
+    }
+    &.pi-times {
+        @extend [class^="icon-iai-"], [class*=" icon-iai-"];
+        &:before {
+            content: $icon-iai-close1x !important;
+        }
+    }
+  }
+}

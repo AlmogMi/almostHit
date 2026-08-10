@@ -1,0 +1,176 @@
+@import './colors';
+
+body .ui-table .ui-sortable-column .ui-sortable-column-icon {
+  color: #dedede !important;
+}
+
+body .ui-table .ui-sortable-column.ui-state-highlight .ui-sortable-column-icon {
+  color: $light-blue !important;
+}
+
+.iai-table-common {
+  font-size: 13px !important;
+  color: $black !important;
+  border: none !important;
+  text-align: right !important;
+  position: relative;
+}
+
+.iai-table {
+  thead {
+    border-bottom: 1px solid $light-blue;
+  }
+  tbody {
+    tr {
+      background-color: #fff !important;
+      height: 36px !important;
+      border-bottom: 1px solid #e6e9ec;    
+      &.error {
+        td {
+          @for $i from 2 to 6 {
+            &:nth-child(#{$i}) {
+              div {
+                color: $scarlet !important;
+                font-weight: bold;
+              }
+            }
+          }
+          div.error {
+            position: absolute;
+            top: 5px;
+            right: -7px;
+            color: $scarlet;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: rgba(208, 2, 27, 0.15);
+            text-align: center;
+            line-height: 24px;
+            direction: ltr;
+            font-weight: bold;
+          }
+        }
+      }
+      &.expanded {
+        background-color: #d8dee5 !important;
+      }
+      &:hover:not(.expanded) {
+        background-color: #f4f5f8 !important;
+      }
+
+      &.expanded, &:hover {
+        span:not(.disabled){
+          i {
+            color: $grey-light;
+            &.icon-iai-trash {
+              color: $scarlet;
+            }
+            &.icon-iai-dots {
+              color: $light-blue;
+            }
+          }
+        }
+
+      }
+      &:focus {
+        outline: unset;
+      }
+    }
+  }
+  th {
+    @extend .iai-table-common;
+    font-weight: bold !important;
+    background-color: #fff !important;
+    padding: 22px 0 24px 0 !important;
+    &:first-child {
+      padding-right: 10px !important;
+    }
+    &:last-child {
+      padding-left: 10px !important;
+    }
+    .col-header {
+      width: 70%;
+      height: 30px;
+      display: inline-block;
+      vertical-align: bottom;
+      position: relative;
+      span {
+        position: absolute;
+        bottom: 0;
+      }
+    }
+    &.check-cell {
+      width: 50px;
+      text-align: center !important;
+    }
+    &:focus {
+      outline: unset;
+    }
+  }
+  td {
+    @extend .iai-table-common;
+    background-color: inherit !important;
+    padding: 5px 0 !important;
+    
+    &.no-padding {
+      padding: 0 !important;
+    }
+    &:first-child {
+      padding-right: 10px !important;
+    }
+    &:last-child {
+      padding-left: 10px !important;
+    }
+    &.check-cell {
+      width: 50px;
+      text-align: center !important;
+    }
+    &.options {
+      padding: 0 !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px !important;
+      span {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        &.dots {
+          margin: 0;
+          width: 13px;
+          border-right: 1px solid #e6e9ec;
+        }
+        &.disabled {
+          cursor: inherit;
+          pointer-events: none;
+        }
+      }
+      i {
+        color: $whiteThree;
+      }
+    }
+  }
+}
+
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .iai-table {
+    thead {
+      th {
+        position: inherit !important;
+      }
+    }
+    tbody {
+      td {
+        position: inherit !important;
+        div.error {
+          position: relative !important;
+          top: 0 !important;
+        }
+      }
+    }
+  }
+}

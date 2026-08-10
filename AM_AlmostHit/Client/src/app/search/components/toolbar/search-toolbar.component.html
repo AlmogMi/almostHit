@@ -1,0 +1,28 @@
+<div *ngIf="selectedSearchOption$ | async as selectedSearchOption">
+  <div *ngIf="selectedSearchOption == '/home' || selectedSearchOption == '/sapint'">
+
+    <div class="search-toolbar-container" *ngIf="hasBeenOpened$ | async">
+
+      <div class="searchbar" [class.enabled]="(opened$ | async)" [class.disabled]="!(opened$ | async)">
+        <ng-container *ngIf="(opened$ | async)">
+          <ng-container [ngSwitch]="selectedSearchOption">
+            <!-- Add Form here !-->
+            <search-home-search-form *ngSwitchCase="'/home'"></search-home-search-form>
+            <search-sap-int-search-form *ngSwitchCase="'/sapint'"></search-sap-int-search-form>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div *ngIf="(searchFormDirty$ | async)" class="searchbar-collapse" [ngClass]="[(opened$ | async)  ? 'expanded' : 'collapsed']">
+        <div *ngIf="(opened$ | async)" (click)="closeSearchMenu()">
+          <span>מזער</span>
+          <i class="icon-iai-up"></i>
+        </div>
+        <div *ngIf="!(opened$ | async)" (click)="openSearchMenu()">
+          <span>פתח הגדרות חיפוש</span>
+          <i class="icon-iai-down"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

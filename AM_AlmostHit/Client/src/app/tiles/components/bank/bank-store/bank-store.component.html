@@ -1,0 +1,26 @@
+<div class="bank-store-container" *ngIf="hasBeenOpened" [class.opened]="isOpened" [class.closed]="!isOpened">
+
+  <div class="search-toolbar search-form-component">
+    <div class="orderby-input form-control">
+      <span class="ui-float-label">
+        <p-dropdown id="orderByInput" [options]="orderByOptions" [style]="{'height':'32px'}" [autoWidth]="false" placeholder=" "
+          [(ngModel)]="orderBy" (ngModelChange)="orderByChange()">
+        </p-dropdown>
+        <label for="orderByInput">מיין לפי:</label>
+      </span>
+    </div>
+    <div class="search-input form-control">
+      <span class="ui-float-label">
+        <input id="searchInput" type="text" pInputText [(ngModel)]="searchQuery" (ngModelChange)="searchChange()">
+        <label for="searchInput">חיפוש</label>
+      </span>
+    </div>
+
+  </div>
+  <!-- <h3>תפריט - בנק</h3> -->
+  <div class="bank-store">
+    <tile-bank-item *ngFor="let tile of (tiles$ | async)" [tile]="tile" (stateChange)="updateTileState($event)"></tile-bank-item>
+  </div>
+  <!-- </ng-container> -->
+
+</div>

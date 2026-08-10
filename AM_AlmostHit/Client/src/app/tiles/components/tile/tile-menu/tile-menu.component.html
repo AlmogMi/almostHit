@@ -1,0 +1,30 @@
+<input type='checkbox' />
+<div class="menu-icon icon-iai-dots"></div>
+<div class="menu-overlay">
+    <div class="icon-container" [ngClass]="menuClass()" (click)="refreshData()">
+            <i class="icon icon-material-refresh"></i>
+    </div>
+    <div class="icon-container" [ngClass]="menuClass()" (click)="descriptionClicked($event)">
+
+            <i class=" icon icon-material-info "></i>
+    </div>
+    <div class="icon-container" [ngClass]="menuClass()" (click)="removeTile()">
+       <i class="icon icon-material-visibility_off"></i>
+    </div>
+    <div class="icon-container" [ngClass]="menuClass()">
+
+            <i class="icon fa icon-material-fullscreen"></i>
+    </div>
+    <div class="icon-container" [ngClass]="menuClass()">
+
+            <i class=" icon icon-material-link"></i>
+    </div>
+    <div class="icon-container" [ngClass]="menuClass()">
+            <i class=" icon icon-material-scatter_plot"></i>
+    </div>
+</div>
+
+<p-dialog header="תאור" [(visible)]="displayDescription" class="ui-rtl" dir="rtl" [positionLeft]="leftClick" [positionTop]="topClick"
+    appendTo="body">
+    {{tile.Description}}
+</p-dialog>

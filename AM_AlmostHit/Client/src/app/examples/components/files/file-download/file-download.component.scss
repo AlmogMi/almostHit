@@ -1,0 +1,12 @@
+.buttons {
+    display: flex;
+    flex-direction: row;
+    margin: 10px 0;
+    button {
+        width: 100px;
+        margin: 0 4px;
+        &:first-child {
+            margin: 0;
+        }
+    }
+}

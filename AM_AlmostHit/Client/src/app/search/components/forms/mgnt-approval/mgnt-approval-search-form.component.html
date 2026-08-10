@@ -1,0 +1,54 @@
+<div class="search-form-component search-form-container">
+  <form [formGroup]="mgntApprFrm" autocomplete="off">
+      <button type="reset" class="btn-link">נקה טופס</button>
+      <button type="button" class="btn-cancel">בטל</button>
+      <button type="submit" class="btn-submit">חפש</button>
+      <div class="dropdown-container">
+        <label for="field1" [class.visible]="!!field1.value">שדה 1</label>
+        <p-dropdown [options]="field1Options"
+          formControlName="field1"
+          placeholder="שדה 1">
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="field2" [class.visible]="!!field2.value">שדה 2</label>
+        <p-dropdown [options]="field2Options"
+          formControlName="field2"
+          placeholder="שדה 2">
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="field3" [class.visible]="!!field3.value">שדה 3</label>
+        <p-dropdown [options]="field3Options"
+          formControlName="field3"
+          placeholder="שדה 3">
+        </p-dropdown>
+      </div>
+      <div class="input-container-dark">
+        <span class="ui-float-label">
+          <input id="field4" type="text" formControlName="field4" pInputText>
+          <label for="field4">אינפוט כלשהו</label>
+        </span>
+      </div>
+      <div class="calendar-group">
+        <div class="icon" (click)="cal.overlayVisible ? cal.onInputBlur($event) : cal.onInputClick($event)">
+          <i class="icon-iai-Group"></i>
+        </div>
+        <p-calendar #cal formControlName="dates"
+          name="dates"
+          selectionMode="range"
+          dateFormat="dd.mm.yy"
+          placeholder="תאריכים"
+          [locale]="he"
+          [showOtherMonths]="false"
+          [numberOfMonths]="2"
+          [inputStyle]="calendarInlineStyle">
+          <ng-template pTemplate="date" let-date>
+            <span class="calendar-cell" calCellClass [date]="date" [dates]="dates.value">
+              <span>{{date.day}}</span>
+            </span>
+          </ng-template>
+        </p-calendar>
+      </div>
+  </form>
+</div>

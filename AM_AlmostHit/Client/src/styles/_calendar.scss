@@ -1,0 +1,152 @@
+@import './colors';
+
+p-calendar {
+  .ui-datepicker {
+    left: unset !important;
+    right: 0;
+    top: 45px !important;
+    .ui-datepicker-header {
+      font-weight: bold;
+      .ui-datepicker-title {
+        font-size: 16px;
+      }
+      a {
+        width: 29px;
+        height: 28px;
+        background-color: $dark-white;
+        span {
+          color: #737373;
+          font-size: 12px;
+          line-height: 12px;
+        }
+        &.ui-datepicker-prev {
+          left: unset;
+          right: 0.125em;
+          span.pi-chevron-left {
+            transform: rotateY(180deg);
+          }
+        }
+        &.ui-datepicker-next {
+          right: unset;
+          left: 0.125em;
+          span.pi-chevron-right {
+            transform: rotateY(180deg);
+          }
+        }
+      }
+    }
+    &.ui-datepicker-multiple-month {
+      .ui-datepicker-group {
+        border-right: none !important;
+        &:first-child {
+          padding-right: 0 !important;
+          padding-left: 16px !important;
+        }
+        &:last-child {
+          padding-left: 0 !important;
+          padding-right: 16px !important;
+        }
+      }
+    }
+    table {
+      td {
+        padding: 0 !important;
+        border: 1px solid #d7d7d7;
+        border-collapse: collapse;
+        &.ui-datepicker-other-month {
+          border: none;
+        }
+        a {
+          padding: 0 !important;
+        }
+      }
+    }
+  }
+  .ui-datepicker-today {
+    font-weight: bold;
+    .calendar-cell {
+      background-color: #f3f3f3;
+    }
+  }
+  .ui-datepicker-current-day {
+    .calendar-cell {
+      span {
+        padding: 4px 6px;
+        border-radius: 50%;
+        background-color: $light-blue;
+        width: 29px;
+        height: 29px;
+        color: #fff;
+      }
+      &.first {
+        .half-cell-bg {
+          position: absolute;
+          left: 0;
+          top: 5px;
+          background-color: rgba(0, 175, 253, 0.2);
+          width: 20px;
+          border-radius: unset;
+        }
+      }
+      &.in-range {
+        span {
+          padding: 5px 0;
+          width: 100%;
+          background-color: rgba(0, 175, 253, 0.2);
+          border-radius: unset;
+          color: $greyish-brown;
+        }
+      }
+      &.last {
+        span {
+          z-index: 1;
+          background-color: rgb(188,231,255);
+          color: $greyish-brown;
+        }
+        .half-cell-bg {
+          position: absolute;
+          right: 0;
+          top: 5px;
+          background-color: rgba(0, 175, 253, 0.2);
+          width: 20px;
+          border-radius: unset;
+          z-index: 0;
+        }
+      }
+    }
+  }
+
+
+  &.ng-touched.ng-invalid {
+    input.ui-inputtext {
+      border-color: $scarlet !important;
+      color: $grey-light !important;
+    }
+  } 
+}
+
+.search-form-component {
+  .ui-calendar {
+    width: 100% !important;
+   
+  }
+}
+
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ui-datepicker, .ui-datepicker-prev {
+    left: auto !important;
+  }
+  .ui-datepicker-next {
+    right: auto !important;
+  }
+  .half-cell-bg {
+    border-radius: 0 !important;
+  }
+  .in-range {
+    span {
+      border-radius: 0 !important;
+    }
+  }
+}

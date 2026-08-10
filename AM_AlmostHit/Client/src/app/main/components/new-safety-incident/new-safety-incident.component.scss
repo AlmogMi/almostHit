@@ -1,0 +1,81 @@
+@import "../../main.scss";
+
+.p-float-label {
+
+    >label {
+        // left: auto;
+       
+        right: 0.5rem;
+        font-size: 13px;
+    }
+
+}
+
+
+
+
+
+//#region panel
+:host ::ng-deep {
+
+
+    .p-calendar
+    {
+        direction: ltr;
+    }
+    .p-datepicker {
+        direction: ltr;
+
+    }
+    .p-panel {
+
+        width:100%;
+        .p-panel-header {}
+
+        .p-panel-content {
+            // display: flex;
+          
+            padding: 1.4rem 2rem;
+            form {
+              padding-top: 0.75rem;
+
+                .controlls {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-around;
+
+
+                    span {
+                        height: fit-content;
+                    }
+
+                    
+                    textarea {
+                        resize: none;
+                        width: 240px;
+                        height: 100px;
+                    }
+                }
+
+
+
+
+                :is(h1, h2, h3, h4, h5, h6, p) {
+                    // display: inline-block;
+                    // margin-left:10px;
+                    margin: 0 0 0 10px;
+                }
+
+              
+                
+
+           
+             
+            }
+
+        }
+
+        .p-panel-footer {}
+
+    }
+}

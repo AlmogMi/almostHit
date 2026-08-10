@@ -1,0 +1,154 @@
+@import 'src/styles/colors';
+
+$toolbarHeight: 48px;
+$notificationsNumberDimensions: 15px;
+
+@keyframes show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hide {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@mixin notPanelAnimation($animation) {
+  animation-name: $animation;
+  animation-duration: 250ms;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: forwards;
+}
+
+.notifications-component {
+  position: relative;
+}
+
+.notifications-trigger {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: $toolbarHeight;
+  height: $toolbarHeight;
+  border-left: 1px solid $grey;
+  &:hover {
+    background-color: $light-blue;
+    i {
+      opacity: 1;
+    }
+  }
+  i {
+    opacity: 0.5;
+    font-size: 1.3em;
+  }
+  .notifications-number {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d91c33;
+    color: #fff;
+    width: $notificationsNumberDimensions;
+    height: $notificationsNumberDimensions;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 17px;
+    right: ($notificationsNumberDimensions / 2);
+    top: ($notificationsNumberDimensions / 2);
+    font-weight: bold;
+  }
+}
+
+.notifications-panel-container {
+  position: absolute;
+  top: 55px;
+  left: -77px;
+  z-index: 5;
+  &.visible {
+    @include notPanelAnimation(show);
+  }
+  &.no-visible {
+    @include notPanelAnimation(hide);
+  }
+  .arrow-up {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid $light-blue;
+    margin-left: calc(50% - 8px);
+    margin-right: auto;
+  }
+  .notifications-panel {
+    width: 203px;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+    .notifications-header {
+      background-color: $light-blue;
+      color: #fff;
+      font-size: 13px;
+      text-align: right;
+      padding: 4px 8px;
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+    }
+    .notifications-body {
+      padding-bottom: 12px;
+      .notification-item {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 7px 8px 6px 8px;
+        &:hover {
+          background-color: #efefef;
+        }
+        .ni-icon {
+          color: #fff;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .ni-text {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          line-height: 14px;
+          margin-right: 6px;
+          width: 150px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          strong {
+            font-size: 13px;
+            font-weight: 600;
+            color: $grey-dark;
+          }
+          small {
+            font-size: 11px;
+            font-weight: normal;
+            color: $grey-light;
+          }
+        }
+      }
+    }
+  }
+}
+
+.mask {
+  cursor: auto;
+  z-index: 4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+}

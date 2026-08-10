@@ -1,0 +1,81 @@
+@import './colors';
+
+.ui-toast-message {
+    // min-width: 400px !important;
+    font-size: 15px;
+    
+    color:#fff !important;
+    background-color: $light-blue !important;
+
+    .ui-toast-message-content {
+        .ui-toast-message-text-content {
+            padding: 0.5rem;
+            margin: 0 !important;
+            .ui-toast-summary {
+                padding: 0;
+                font-weight: 600;
+            }
+            .ui-toast-message {
+    
+            }
+        }
+
+    }
+
+    .ui-toast-close-icon {
+        font-size: 12px;
+        color:#fff !important;
+    }
+    .ui-toast-icon {
+        // font-size: 13px;
+        // top: 18px;
+        // left:18px;
+        display: none;
+    }
+}
+
+
+.ui-toast-confirm {
+    
+    display: flex;
+    .ui-toast-message-text-content {
+        max-width: 250px;
+    }
+
+    .ui-toast-buttons {
+        position: absolute;
+        display: flex;
+        left: 15px;
+        top: 20px;
+        .iai-btn {
+            margin-right: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            background-color: transparent;
+            border: 2px solid #fff;
+            &:hover {
+                color:  $light-blue !important;
+                background-color: #fff;
+                border-color:  $light-blue !important;
+            }
+        }
+    }
+   
+}
+
+.ui-toast-message-success {
+    background-color: $frog-green !important;
+}
+
+.ui-toast-message-info {
+    background-color: $light-blue !important;
+}
+
+.ui-toast-message-warn {
+    background-color: $dark-orange !important;
+}
+
+.ui-toast-message-error {
+    background-color: $scarlet !important;
+}

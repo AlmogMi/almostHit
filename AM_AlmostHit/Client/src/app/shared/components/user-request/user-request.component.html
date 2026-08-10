@@ -1,0 +1,51 @@
+<div class="iai-mask" *ngIf="maskVisible" style="background-color:rgba(0,0,0,0.1)"></div>
+<div class="user-request-component" [class.full-page-display]="fullPageDisplay" [style.border-bottom]="showBorderBottom ? '1px solid #e7e7e7' : 'none'">
+  <div *ngIf="!fullPageDisplay" class="mb-5">
+    <span class="badge">{{userRequest.name}}</span>
+  </div>
+  <div class="steps">
+    <ng-container *ngFor="let step of userRequest.steps; first as isFirst">
+      <div *ngIf="(fullPageDisplay && !isFirst) || !fullPageDisplay" class="separator" [class.disabled]="step.isDisabled" [class.full-page-display]="fullPageDisplay" [ngClass]="step.status"></div>
+      <div class="step" [class.disabled]="step.isDisabled">
+        <div *ngIf="!!step.additionalInfo" class="additional-info" [class.full-page-display]="fullPageDisplay" [ngClass]="[step.status==='done' && step.isFinalStep ? 'final-step' : step.status]">
+          <div class="header">{{step.additionalInfo.title}}</div>
+          <div class="content">{{step.additionalInfo.content}}</div>
+          <div class="arrow-down-shadow"></div>
+          <div class="arrow-down"></div>
+        </div>
+        <span *ngIf="fullPageDisplay ? true : step.status!=='todo'" class="step-label" [ngClass]="step.status" [class.full-page-display]="fullPageDisplay" [class.final-step]="step.isFinalStep">{{step.label}}</span>
+        <!-- <span class="step-icon" [ngClass]="[step.isFinalStep ? 'final-step' : step.status]"> -->
+        <span class="step-icon" [class.final-step]="step.isFinalStep" [ngClass]="step.status">
+          <div *ngIf="step.hasError" class="step-error">
+            <i class="icon-iai-asterisk"></i>
+          </div>
+          <div *ngIf="!!step.additionalInfo" class="add-info-indicator">
+            <i class="icon-iai-plus"></i>
+          </div>
+          <span [class.full-page-display]="fullPageDisplay" [ngClass]="step.status" [class.final-step]="step.isFinalStep" [class.disabled]="step.isDisabled" (mouseenter)="setMaskVisibility(step)" (mouseleave)="maskVisible=false">
+            <i *ngIf="step.isFinalStep; else regularStepTemplate" class="icon-iai-star final-step"></i>
+            <ng-template #regularStepTemplate>
+              <i [ngClass]="[step.status==='done' ? 'icon-iai-check' : step.status==='in-progress' ? 'icon-iai-place' : 'empty-icon']"></i>
+            </ng-template>
+          </span>
+        </span>
+        <ng-container *ngIf="fullPageDisplay && (!!step.assignee || (!!step.subSteps && !!step.subSteps.length))">
+          <div class="step-bottom" [class.vertical]="step.status === 'in-progress' && (!!step.subSteps && !!step.subSteps.length)">
+            <ng-container *ngIf="!!step.assignee && step.status !== 'in-progress'">
+              <div class="assignee-icon"><i class="icon-iai-person-category"></i></div>
+              <span>{{step.assignee}}</span>
+            </ng-container>
+            <ng-container *ngIf="step.status === 'in-progress' && (!!step.subSteps && !!step.subSteps.length)">
+              <div class="sub-step" *ngFor="let s of step.subSteps; last as isLast">
+                <div class="circle"></div>
+                <span>{{s}}</span>
+                <div class="vertical-line-small" *ngIf="!isLast"></div>
+              </div>
+            </ng-container>
+          </div>
+          <div class="vertical-line"></div>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+@import './colors';
+
+.ui-tooltip {
+  .ui-tooltip-text {
+    background-color: $grey-dark !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    color: #fff !important;
+  }
+}

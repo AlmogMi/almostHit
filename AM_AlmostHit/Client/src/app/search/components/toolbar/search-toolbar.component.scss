@@ -1,0 +1,84 @@
+@import 'src/styles/colors';
+
+$toolbarHeight: 48px;
+
+@keyframes openSearchBar {
+  from { height: 0px; visibility: hidden;}
+  to { height: 60px; visibility: visible;}
+}
+
+@keyframes closeSearchBar {
+  from { height: 60px; visibility: visible;}
+  to { height: 0px; visibility: hidden; }
+}
+
+@mixin searchBarAnimation($animation, $delay: 0) {
+  animation-name: $animation;
+  animation-duration: 250ms;
+  animation-delay: $delay;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: forwards;
+}
+
+@mixin scrollBar() {
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 1.5px;
+  }
+}
+.search-toolbar-container {
+  
+  .searchbar {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 0;
+    background-color: $dark-blue;
+    z-index: 3;
+    &.enabled {
+      @include searchBarAnimation(openSearchBar);
+    }
+    &.disabled {
+      @include searchBarAnimation(closeSearchBar);
+    }
+  }
+  
+  .searchbar-collapse {
+    position: relative;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 15px;
+    background-color: $grey-dark;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    z-index: 2;
+    div {
+      cursor: pointer;
+      span {
+        margin-left: 4px;
+      }
+    }
+  
+  }
+}
+
+
+
+
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .dropdown-trigger {
+    i {
+      margin-right: auto;
+    }
+  }
+}

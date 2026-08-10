@@ -1,0 +1,221 @@
+﻿[
+  {
+    "TileId": "1000",
+    "ChartData": {
+      "Labels": [ "לא נפקדו", "השנה", "נפקדו" ],
+      "Datasets": [
+        {
+          "data": [ 10, 44, 1 ],
+          "backgroundColor": [
+            "#f5a623",
+            "#50E3C2",
+            "#ff8396"
+          ],
+          "hoverBackgroundColor": [
+            "#ffd389",
+            "#237a92",
+            "#a3031b"
+          ]
+        }
+      ]
+    },
+    "ChartOptions": {
+      "type": "doughnut",
+      "aspectRatio": 1,
+      "layout": {
+        "padding": {
+          "left": 15,
+          "right": 15,
+          "top": 10,
+          "bottom": 10
+        }
+      },
+      "elements": {
+        "arc": {
+          "borderWidth": 2
+        }
+      },
+      "title": {
+        "display": false
+      },
+      "legend": {
+        "display": false
+      },
+      "tooltips": {
+        "enabled": false
+      },
+      "cutoutPercentage": 75
+    },
+    "summarized": {
+      "value": 35,
+      "description": "נכסים",
+      "collection": [
+        {
+          "count": 10,
+          "countDesc": "נפקדו",
+          "borderTop": "#ffd389",
+          "backgroundColor": "#f5a623"
+        },
+        {
+          "count": 44,
+          "countDesc": "השנה",
+          "borderTop": "#237a92",
+          "backgroundColor": "#50E3C2"
+        },
+        {
+          "count": 1,
+          "countDesc": "לא נפקדו",
+          "borderTop": "#a3031b",
+          "backgroundColor": "#ff8396"
+        }
+      ]
+    },
+    "detailed": {}
+  },
+  {
+    "TileId": "1001",
+    "ChartData": {
+      "Labels": [ "לא נפקדו", "השנה", "נפקדו" ],
+      "Datasets": [
+        {
+          "data": [ 10, 20, 50 ],
+          "backgroundColor": [
+            "#f5a623",
+            "#50E3C2",
+            "#ff8396"
+          ],
+          "hoverBackgroundColor": [
+            "#ffd389",
+            "#237a92",
+            "#a3031b"
+          ]
+        }
+      ]
+    },
+    "ChartOptions": {
+      "type": "doughnut",
+      "aspectRatio": 1,
+      "layout": {
+        "padding": {
+          "left": 15,
+          "right": 15,
+          "top": 10,
+          "bottom": 10
+        }
+      },
+      "elements": {
+        "arc": {
+          "borderWidth": 2
+        }
+      },
+      "title": {
+        "display": false
+      },
+      "legend": {
+        "display": false
+      },
+      "tooltips": {
+        "enabled": false
+      },
+      "cutoutPercentage": 75
+    },
+    "summarized": {
+      "value": 22,
+      "description": "מועמדים",
+      "collection": [
+        {
+          "count": 10,
+          "countDesc": "נבחנו",
+          "borderTop": "#ffd389",
+          "backgroundColor": "#f5a623"
+        },
+        {
+          "count": 20,
+          "countDesc": "השנה",
+          "borderTop": "#237a92",
+          "backgroundColor": "#50E3C2"
+        },
+        {
+          "count": 50,
+          "countDesc": "לא נבחנו",
+          "borderTop": "#a3031b",
+          "backgroundColor": "#ff8396"
+        }
+      ]
+    },
+    "detailed": {}
+  },
+  {
+    "TileId": "1002",
+    "ChartData": {
+      "Labels": [ "לא נפקדו", "השנה", "נפקדו" ],
+      "Datasets": [
+        {
+          "data": [ 10, 20, 5 ],
+          "backgroundColor": [
+            "#f5a623",
+            "#50E3C2",
+            "#ff8396"
+          ],
+          "hoverBackgroundColor": [
+            "#ffd389",
+            "#237a92",
+            "#a3031b"
+          ]
+        }
+      ]
+    },
+    "ChartOptions": {
+      "type": "doughnut",
+      "aspectRatio": 1,
+      "layout": {
+        "padding": {
+          "left": 15,
+          "right": 15,
+          "top": 10,
+          "bottom": 10
+        }
+      },
+      "elements": {
+        "arc": {
+          "borderWidth": 2
+        }
+      },
+      "title": {
+        "display": false
+      },
+      "legend": {
+        "display": false
+      },
+      "tooltips": {
+        "enabled": false
+      },
+      "cutoutPercentage": 75
+    },
+    "summarized": {
+      "value": 11,
+      "description": "נכסים",
+      "collection": [
+        {
+          "count": 10,
+          "countDesc": "נפקדו",
+          "borderTop": "#ffd389",
+          "backgroundColor": "#f5a623"
+        },
+        {
+          "count": 20,
+          "countDesc": "השנה",
+          "borderTop": "#237a92",
+          "backgroundColor": "#50E3C2"
+        },
+        {
+          "count": 5,
+          "countDesc": "לא נפקדו",
+          "borderTop": "#a3031b",
+          "backgroundColor": "#ff8396"
+        }
+      ]
+    },
+    "detailed": {}
+  }
+]

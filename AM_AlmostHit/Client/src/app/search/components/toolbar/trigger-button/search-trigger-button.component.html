@@ -1,0 +1,17 @@
+
+<div class="search-component search-form-component">
+  <div *ngIf="!(opened$ | async)" role="button" class="search-trigger" (click)="openSearchMenu()">
+    <i class="icon-iai-search"></i>
+  </div>
+  <div *ngIf="(opened$ | async)" class="search-menu">
+    <span class="close-btn" role="button" (click)="closeSearchMenu()">
+      <i class="icon-iai-close1x"></i>
+    </span>
+    <p-dropdown [options]="searchOptions" 
+    placeholder="חפש ב..." 
+    [ngModel]="selectedSearchOption$ | async" 
+    (onChange)="selectSearchOption($event.value)">
+    </p-dropdown>
+  </div>
+</div>
+<div class="mask" *ngIf="opened$ | async" (click)="closeSearchMenu()"></div>

@@ -1,0 +1,20 @@
+<div *ngIf="showMask$ | async" class="mask" (click)="closePanel()"></div>
+<div class="like-comments-component">
+  <div  role="button" class="like-comments-trigger" (click)="toggle()">
+    <i class="icon-iai-like-comment"></i>
+  </div>
+  
+  <div *ngIf="likeCommentsPanelContainerInDom" class="like-comments-panel-container" [ngClass]="[showLikeComments ? 'visible' : 'no-visible']">
+    <div class="arrow-up"></div>
+    <div class="like-comments-panel">
+      <div class="like-comments-header">
+        <span>הערות ותגובות</span>
+      </div>
+      <div class="like-comments-body">
+         <!-- <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(src)"></iframe>  -->
+        <iframe src="http://likn02.maman.iai/likn02/frame;appId=AM_AlmostHit"></iframe>
+      </div>
+    </div>
+  </div>
+  
+</div>

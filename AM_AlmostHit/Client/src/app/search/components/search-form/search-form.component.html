@@ -1,0 +1,15 @@
+<div *ngIf="searchItems && searchItems[0]; else notImplemented" class="search-form-component search-form-container">
+  <form (ngSubmit)="onSubmit()" [formGroup]="form">
+    <button type="reset" class="btn-link">נקה טופס</button>
+    <button type="button" class="btn-cancel" (click)=onCancel()>בטל</button>
+    <button type="submit" class="btn-submit">חפש</button>
+    <ng-container *ngFor="let searchItem of searchItems">
+      <iai-search-form-item class="form-group" [searchItem]="searchItem" [form]="form"></iai-search-form-item>
+    </ng-container>
+  </form>
+</div>
+<ng-template #notImplemented>
+  <div class="search-form-container">
+    <h3>TO BE IMPLEMENTED</h3>
+  </div>
+</ng-template>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<discovery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/disco/">
+  <contractRef ref="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx?wsdl" docRef="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <soap address="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx" xmlns:q1="http://tempuri.org/" binding="q1:UserIDSoap" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+  <soap address="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx" xmlns:q2="http://tempuri.org/" binding="q2:UserIDSoap12" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+</discovery>

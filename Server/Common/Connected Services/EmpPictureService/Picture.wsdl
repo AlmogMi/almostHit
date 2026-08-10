@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="SetImage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="buffer" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="Msg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetImageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetImageResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Msg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="callUrl" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serverIP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetImageResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckImage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckImageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckImageResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getImageTrusted">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getImageTrustedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getImageTrustedResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetImageTrusted">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="buffer" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="Msg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetImageTrustedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetImageTrustedResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Msg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getUserImage">
+        <s:complexType />
+      </s:element>
+      <s:element name="getUserImageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getUserImageResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getImageSetTrusted">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getImageSetTrustedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getImageSetTrustedResult" type="tns:ArrayOfBase64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfBase64Binary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="base64Binary" nillable="true" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SetImageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetImage" />
+  </wsdl:message>
+  <wsdl:message name="SetImageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetImageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetImageSoapIn">
+    <wsdl:part name="parameters" element="tns:GetImage" />
+  </wsdl:message>
+  <wsdl:message name="GetImageSoapOut">
+    <wsdl:part name="parameters" element="tns:GetImageResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckImageSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckImage" />
+  </wsdl:message>
+  <wsdl:message name="CheckImageSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckImageResponse" />
+  </wsdl:message>
+  <wsdl:message name="getImageTrustedSoapIn">
+    <wsdl:part name="parameters" element="tns:getImageTrusted" />
+  </wsdl:message>
+  <wsdl:message name="getImageTrustedSoapOut">
+    <wsdl:part name="parameters" element="tns:getImageTrustedResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetImageTrustedSoapIn">
+    <wsdl:part name="parameters" element="tns:SetImageTrusted" />
+  </wsdl:message>
+  <wsdl:message name="SetImageTrustedSoapOut">
+    <wsdl:part name="parameters" element="tns:SetImageTrustedResponse" />
+  </wsdl:message>
+  <wsdl:message name="getUserImageSoapIn">
+    <wsdl:part name="parameters" element="tns:getUserImage" />
+  </wsdl:message>
+  <wsdl:message name="getUserImageSoapOut">
+    <wsdl:part name="parameters" element="tns:getUserImageResponse" />
+  </wsdl:message>
+  <wsdl:message name="getImageSetTrustedSoapIn">
+    <wsdl:part name="parameters" element="tns:getImageSetTrusted" />
+  </wsdl:message>
+  <wsdl:message name="getImageSetTrustedSoapOut">
+    <wsdl:part name="parameters" element="tns:getImageSetTrustedResponse" />
+  </wsdl:message>
+  <wsdl:portType name="PictureSoap">
+    <wsdl:operation name="SetImage">
+      <wsdl:input message="tns:SetImageSoapIn" />
+      <wsdl:output message="tns:SetImageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImage">
+      <wsdl:input message="tns:GetImageSoapIn" />
+      <wsdl:output message="tns:GetImageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckImage">
+      <wsdl:input message="tns:CheckImageSoapIn" />
+      <wsdl:output message="tns:CheckImageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getImageTrusted">
+      <wsdl:input message="tns:getImageTrustedSoapIn" />
+      <wsdl:output message="tns:getImageTrustedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetImageTrusted">
+      <wsdl:input message="tns:SetImageTrustedSoapIn" />
+      <wsdl:output message="tns:SetImageTrustedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getUserImage">
+      <wsdl:input message="tns:getUserImageSoapIn" />
+      <wsdl:output message="tns:getUserImageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getImageSetTrusted">
+      <wsdl:input message="tns:getImageSetTrustedSoapIn" />
+      <wsdl:output message="tns:getImageSetTrustedSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PictureSoap" type="tns:PictureSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SetImage">
+      <soap:operation soapAction="http://tempuri.org/SetImage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImage">
+      <soap:operation soapAction="http://tempuri.org/GetImage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckImage">
+      <soap:operation soapAction="http://tempuri.org/CheckImage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getImageTrusted">
+      <soap:operation soapAction="http://tempuri.org/getImageTrusted" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetImageTrusted">
+      <soap:operation soapAction="http://tempuri.org/SetImageTrusted" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUserImage">
+      <soap:operation soapAction="http://tempuri.org/getUserImage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getImageSetTrusted">
+      <soap:operation soapAction="http://tempuri.org/getImageSetTrusted" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PictureSoap12" type="tns:PictureSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SetImage">
+      <soap12:operation soapAction="http://tempuri.org/SetImage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImage">
+      <soap12:operation soapAction="http://tempuri.org/GetImage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckImage">
+      <soap12:operation soapAction="http://tempuri.org/CheckImage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getImageTrusted">
+      <soap12:operation soapAction="http://tempuri.org/getImageTrusted" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetImageTrusted">
+      <soap12:operation soapAction="http://tempuri.org/SetImageTrusted" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUserImage">
+      <soap12:operation soapAction="http://tempuri.org/getUserImage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getImageSetTrusted">
+      <soap12:operation soapAction="http://tempuri.org/getImageSetTrusted" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Picture">
+    <wsdl:port name="PictureSoap" binding="tns:PictureSoap">
+      <soap:address location="http://pictures.maman.iai/WsEmpPicture/Picture.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PictureSoap12" binding="tns:PictureSoap12">
+      <soap12:address location="http://pictures.maman.iai/WsEmpPicture/Picture.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

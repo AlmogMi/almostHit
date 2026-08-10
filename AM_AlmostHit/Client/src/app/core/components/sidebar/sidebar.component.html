@@ -1,0 +1,108 @@
+<div class="left-edge" [class.bg-light-blue]="sidebarBtnTriggerHover"></div>
+
+<button class="sidebar-trigger"
+  [class.sidebar-opened]="sidebarVisible$ | async"
+  (mouseenter)="sidebarBtnTriggerHover=true"
+  (mouseleave)="sidebarBtnTriggerHover=false"
+  (click)="toggleSidebar()">
+  <i *ngIf="!(sidebarVisible$ | async); else closeTemplate" class="icon-iai-dots"></i>
+  <ng-template #closeTemplate>
+    <span>X</span><!--TODO: replace with close icon when ready-->
+  </ng-template>
+</button>
+
+
+
+<p-sidebar [visible]="sidebarVisible$ | async"
+  [autoZIndex]="false"
+  [showCloseIcon]="false"
+  (onHide)="hideSidebar()">
+  <div class="iai-sidebar-container">
+    <div>
+      <section>
+        <h3 class="no-margin">{{ appName }}</h3>
+        <span class="sidenav-text">סודי ביותר</span>
+      </section>
+      <section>
+        <span class="sidenav-text text-center" brackEllips> 
+          המערכת מאפשרת הצגת מידע, מתונים, נתונים כללים כל פרויקטים, חברי הפרויקט רשימת מטלות ועוד כל מיני דברים
+        </span>
+      </section>
+      <section class="bg-hover"> 
+        <a role="button" class="action" target="_blank"
+        [href]="sanitaizer.bypassSecurityTrustResourceUrl(likeCommentsLink)">
+          <i class="icon-iai-like-comment"></i>
+          <span class="sidenav-text">אהבתי/כתוב משוב</span>
+        </a>
+      </section>
+      <section class="bg-hover">
+        <a role="button" class="action" target="_blank"
+        [href]="sanitaizer.bypassSecurityTrustResourceUrl(helpFileLink)">
+          <i class="icon-iai-Question"></i>
+          <span class="sidenav-text">עזרה</span>
+        </a>
+      </section>
+      <section class="bg-hover">
+        <a role="button" class="action" target="_blank"
+        [href]="sanitaizer.bypassSecurityTrustResourceUrl(helpFileLink)">
+          <i class="icon-iai-info"></i>
+          <span class="sidenav-text">מידע נוסף</span>
+        </a>
+      </section>
+      <section class="bg-hover">
+        <a role="button" class="action" target="_blank"
+        [href]="sanitaizer.bypassSecurityTrustResourceUrl(usageLink)">
+          <i class="icon-material-poll "></i>
+          <span class="sidenav-text">סטטיסטיקות</span>
+        </a>
+      </section>
+      <section class="bg-hover">
+        <a role="button" class="action" target="_blank"
+        [href]="sanitaizer.bypassSecurityTrustResourceUrl(versionsHistoryLink)">
+          <i class="icon-iai-logo-iai"></i>
+          <span class="sidenav-text">גרסאות קודמות</span>
+        </a>
+      </section>
+    </div>
+    <div class="summary">
+      <section>
+        <b>סיכום</b>
+      </section>
+      <section class="bg-hover">
+        <div class="info">
+          <span class="main">ימי חופש</span>
+          <span class="secondary">יצאת ל 32 ימי מחלה</span>
+        </div>
+        <span class="pill bg-scarlet">
+          <span>4-</span>
+        </span>
+      </section>
+      <section class="bg-hover">
+        <div class="info">
+          <span class="main">ייתרת ימי מחלה</span>
+          <span class="secondary">נוצלו 25</span>
+        </div>
+        <span class="pill bg-blue">
+          <span>200</span>
+        </span>
+      </section>
+      <section class="bg-hover">
+        <div class="info">
+          <span class="main">נקודות זכות</span>
+          <span class="secondary">נוצלו 255 נקודות זכות</span>
+        </div>
+        <span class="pill bg-blue">
+          <span>8</span>
+        </span>
+      </section>
+      <section class="bg-hover">
+        <div class="info">
+          <span class="main">קרדיט</span>
+        </div>
+        <span class="pill bg-frog-green">
+          <span>55</span>
+        </span>
+      </section>
+    </div>
+  </div>
+</p-sidebar>

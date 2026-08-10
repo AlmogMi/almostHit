@@ -1,0 +1,105 @@
+<div class="frm-container">
+  <div class="info">
+    <div>
+      <span>קבוצת ממשקים</span>
+      <iai-pill-badge [value]="InterfaceGroup" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+    <div>
+      <span>שם הממשק</span>
+      <iai-pill-badge [value]="InterfaceDesc" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+    <div>
+      <span>ת.פתיחה</span>
+      <iai-pill-badge [value]="Date | date : 'dd.MM.yy'" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+  </div>
+  <form [formGroup]="frm" (ngSubmit)="submit(frm.value)" novalidate autocomplete="off">
+    <div class="form-row">
+      <div class="form-group">
+        <span class="ui-float-label">
+          <input formControlName="Completed" type="number" min="0" required="required"
+            pInputText>
+          <label for="Completed">הסתיימו</label>
+          <button *ngIf="Completed.touched && Completed.value" class="btn-erase" (click)="Completed.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="Completed.touched && Completed.dirty && Completed.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+
+      <div class="form-group">
+        <span class="ui-float-label">
+
+          <input formControlName="InProgress" type="number" min="0" required="required"
+            pInputText>
+
+          <label for="InProgress">בעיבוד</label>
+          <button *ngIf="InProgress.touched && !!InProgress.value" class="btn-erase" (click)="InProgress.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InProgress.touched && InProgress.dirty && InProgress.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+
+      <div class="form-group">
+        <span class="ui-float-label">
+          <input formControlName="Delayed" type="number" min="0" required="required" pInputText>
+          <label for="Delayed">מתעכבים</label>
+          <button *ngIf="Delayed.touched && !!Delayed.value" class="btn-erase" (click)="Delayed.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="Delayed.touched && Delayed.dirty && Delayed.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+
+      <div class="form-group">
+        <span class="ui-float-label">
+          <p-dropdown formControlName="InterfaceDirection" [options]="interfaceDirectionOptions"
+            [showClear]="true" placeholder=" " [style]="{'width':'100%','height':'32px'}" required="required">
+            <ng-template let-item pTemplate="selectedItem">
+              <div class="iai-dd-option-selected">{{item.label}}</div>
+            </ng-template>
+            <ng-template let-option pTemplate="item">
+              <div class="iai-dd-option">{{option.label}}</div>
+            </ng-template>
+          </p-dropdown>
+          <label for="InterfaceDirection">כיוון הממשק</label>
+          <button *ngIf="InterfaceDirection.touched && InterfaceDirection.value" class="btn-erase" (click)="InterfaceDirection.setValue(null)">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InterfaceDirection.touched && InterfaceDirection.dirty && InterfaceDirection.invalid" class="form-control-feedback error">שדה חובה</span>
+
+      </div>
+      <div class="form-group">
+        <span class="ui-float-label">
+          <p-calendar formControlName="LastUpdate" selectionMode="single" dateFormat="dd.mm.yy"
+            placeholder=" " [locale]="he" [showOtherMonths]="false" [numberOfMonths]="1"
+            required="required">
+            <ng-template pTemplate="date" let-date>
+              <span class="calendar-cell" calCellClass [date]="date" [dates]="LastUpdate.value">
+                <span>{{date.day}}</span>
+              </span>
+            </ng-template>
+          </p-calendar>
+          <label for="LastUpdate">עדכון אחרון</label>
+          <button *ngIf="LastUpdate.touched && LastUpdate.value" class="btn-erase" (click)="LastUpdate.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+          <span *ngIf="LastUpdate.touched && LastUpdate.dirty && LastUpdate.invalid" class="form-control-feedback error">שדה חובה</span>
+        </span>
+
+      </div>
+    </div>
+    <div class="buttons">
+      <button type="submit" class="btn-primary" [disabled]="frm.pristine || frm.invalid">שמור</button>
+      <button type="button" class="btn-dark" (click)="close()">בטל</button>
+    </div>
+  </form>
+
+  <div class="form-notifications invalid" 
+  *ngIf="frm.invalid && (frm.dirty || frm.touched)" 
+  [ngClass]="[(frm.invalid && (frm.dirty || frm.touched)) ? 'opened' : 'closed' ]">
+    <span>יש למלא את השדות המסומנים</span>
+  </div>
+</div>

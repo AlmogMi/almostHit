@@ -1,0 +1,263 @@
+
+@import '../../main.scss';
+
+$bgTableFixRow-color: #afeeeec7;
+
+.closedStatus {
+    background-color: aqua;
+}
+
+
+
+
+
+
+:host ::ng-deep {
+
+   
+
+
+    .table-correction {
+      
+
+        .p-datatable {
+          
+            --_headline-identation: 0.25rem;
+            // background-color: transparent;
+
+
+            td {
+                font-size: 0.85rem;
+            }
+
+
+
+               
+
+            // .p-datatable-scrollable-header {
+            //     // background-color: $header-row-bgcolor;
+            // }
+
+            .p-datatable-header {
+              
+
+                display: flex;
+                justify-content: flex-end;
+
+                flex-direction: row;
+                margin-left: var(--_headline-identation);
+
+
+
+                .access-btns {
+                    display: flex;
+                    gap: 1rem;
+                    
+                }
+
+                >tr {
+                  
+                    border-width: 0px;
+
+                  
+                    >th {
+                        position: -webkit-sticky;
+                        position: sticky;
+                        // background-color: transparent;
+                        text-align: right;
+                        // background-color: transparent;
+                        // color: $table-text-color;
+                    }
+
+                    >td {
+                        // border-color: rgba($table-text-color , 0.2);
+
+                    }
+
+                }
+
+
+            }
+
+
+            .p-datatable-wrapper {
+                margin-left: 4px;
+
+            }
+
+            .p-datatable-scrollable-wrapper {
+                .p-datatable-scrollable-view {
+                    .p-datatable-scrollable-header {
+                        margin-left: var(--_headline-identation);
+                        // background-color: transparent;
+
+                        .p-datatable-scrollable-header-box {
+                            padding-right: 0 !important;
+
+
+                        }
+                    }
+
+                    .p-datatable-scrollable-body {
+                        @include scroller;
+
+
+                    }
+                }
+
+            }
+
+
+            .p-datatable-thead {
+
+
+                >tr {
+                    // background-color: red;
+                    // color: $table-text-color;
+                    // border: 1px solid;
+                    // border-color: rgba($menu-wave-color , 0.2);
+
+                    >th {
+
+                        // background-color: $header-row-bgcolor;
+                        // color:$header-row-bgcolor;
+
+                    }
+
+                    >td {
+
+                    }
+
+                    &:nth-child(odd) {
+                    }
+                }
+            }
+
+            .p-datatable-tbody {
+                margin-left: var(--_headline-identation);
+                // border-bottom: 5px solid #31687C;
+
+                >tr {
+                    // background-color: red;
+                    // background-color: transparent;
+                    // color: $table-text-color;
+                    // border: 1px solid;
+                    // border-color: rgba($menu-wave-color , 0.2);
+
+                    &:hover {
+                        // border:2px solid red;
+                        // background-color: $opener-wrapper;
+
+                        // box-shadow: 0px 10px 10px -10px #4a6878,
+                        //     0px -10px 10px -10px #4a6878,
+                        //     inset 10px 0px 20px -10px #4a6878,
+                        //     inset -10px 0px 20px -10px #4a6878,
+                        //     10px 10px 10px -10px #4a6878;
+                    }
+
+                    >th {
+                        // text-align: right;
+                        // background-color: transparent;
+                        // color: $table-text-color;
+
+                    }
+
+                    >td {
+                        // border-color: rgba($table-text-color , 0.2);
+                        // text-align: right;
+                        // border-inline: none;
+                        // border-block: 1px solid rgba($table-text-color , 0.2);
+
+                        // .same-line-btns {
+                        //     display: flex;
+                        //     // justify-content: center;
+                        //     // padding: 0px;
+                        //     gap: 1rem;
+
+                        //     &.cntrl {
+                        //         flex-direction: row;
+                        //     }
+                        // }
+
+                        // .take-all-cell {
+                        //     padding: 0px;
+                        // }
+                    }
+
+                }
+
+
+                tr:nth-child(odd) {
+                    // background-color: $row-odd-color;
+                }
+
+            }
+        }
+
+
+
+
+    }
+
+
+
+
+    .p-datatable {
+        .p-datatable-scrollable-wrapper {
+
+
+
+            .p-datatable-scrollable-view {
+
+                .p-datatable-scrollable-body {
+
+                    .p-datatable-tbody {
+
+
+                        tr {
+
+                            &.open-row {
+                                
+                                background-color: rgba($bgTableFixRow-color, 0.5);
+
+                                &:hover {
+                                    background-color: color-mix(in srgb, black, paleturquoise 80%);
+
+                                }
+                            }
+
+                            &.closed-row {
+
+                                background-color: #c0cece;
+
+                                &:hover {
+                                    background-color: color-mix(in srgb, black, #c0cece 80%);
+                                    // background-color: rgba(192, 206, 206, 0.507);
+
+                                }
+                            }
+
+                            &.fixActDueDate {
+                                // opacity: 0.8;
+
+                                background-color: #afeeee;
+                                font-weight: bold;
+                                color: red;
+
+                                &:hover {
+                                    background-color: color-mix(in srgb, black, paleturquoise 80%);
+
+                                }
+                            }
+
+
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+}

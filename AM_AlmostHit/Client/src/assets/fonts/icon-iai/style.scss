@@ -1,0 +1,229 @@
+@import "variables";
+
+@font-face {
+  font-family: '#{$icon-iai-family}';
+  src:  url('#{$icon-iai-path}/#{$icon-iai-family}.eot?h413p1');
+  src:  url('#{$icon-iai-path}/#{$icon-iai-family}.eot?h413p1#iefix') format('embedded-opentype'),
+    url('#{$icon-iai-path}/#{$icon-iai-family}.ttf?h413p1') format('truetype'),
+    url('#{$icon-iai-path}/#{$icon-iai-family}.woff?h413p1') format('woff'),
+    url('#{$icon-iai-path}/#{$icon-iai-family}.svg?h413p1##{$icon-iai-family}') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="icon-iai-"], [class*=" icon-iai-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: '#{$icon-iai-family}' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-iai-asterisk {
+  &:before {
+    content: $icon-iai-asterisk; 
+  }
+}
+.icon-iai-bell {
+  &:before {
+    content: $icon-iai-bell; 
+  }
+}
+.icon-iai-boards {
+  &:before {
+    content: $icon-iai-boards; 
+  }
+}
+.icon-iai-cake {
+  &:before {
+    content: $icon-iai-cake; 
+  }
+}
+.icon-iai-check {
+  &:before {
+    content: $icon-iai-check; 
+  }
+}
+.icon-iai-close1x {
+  &:before {
+    content: $icon-iai-close1x; 
+  }
+}
+.icon-iai-conference {
+  &:before {
+    content: $icon-iai-conference; 
+  }
+}
+.icon-iai-Cube {
+  &:before {
+    content: $icon-iai-Cube; 
+  }
+}
+.icon-iai-dots {
+  &:before {
+    content: $icon-iai-dots; 
+  }
+}
+.icon-iai-down {
+  &:before {
+    content: $icon-iai-down; 
+  }
+}
+.icon-iai-edit {
+  &:before {
+    content: $icon-iai-edit; 
+  }
+}
+.icon-iai-Editions {
+  &:before {
+    content: $icon-iai-Editions; 
+  }
+}
+.icon-iai-excel {
+  &:before {
+    content: $icon-iai-excel; 
+  }
+}
+.icon-iai-home {
+  &:before {
+    content: $icon-iai-home; 
+  }
+}
+.icon-iai-info {
+  &:before {
+    content: $icon-iai-info; 
+  }
+}
+.icon-iai-left {
+  &:before {
+    content: $icon-iai-left; 
+  }
+}
+.icon-iai-like-comment {
+  &:before {
+    content: $icon-iai-like-comment; 
+  }
+}
+.icon-iai-lock {
+  &:before {
+    content: $icon-iai-lock; 
+  }
+}
+.icon-iai-logo-iai {
+  &:before {
+    content: $icon-iai-logo-iai; 
+  }
+}
+.icon-iai-mail {
+  &:before {
+    content: $icon-iai-mail; 
+  }
+}
+.icon-iai-meeting {
+  &:before {
+    content: $icon-iai-meeting; 
+  }
+}
+.icon-iai-minus {
+  &:before {
+    content: $icon-iai-minus; 
+  }
+}
+.icon-iai-more-options {
+  &:before {
+    content: $icon-iai-more-options; 
+  }
+}
+.icon-iai-party {
+  &:before {
+    content: $icon-iai-party; 
+  }
+}
+.icon-iai-person-category {
+  &:before {
+    content: $icon-iai-person-category; 
+  }
+}
+.icon-iai-pin1x {
+  &:before {
+    content: $icon-iai-pin1x; 
+  }
+}
+.icon-iai-place {
+  &:before {
+    content: $icon-iai-place; 
+  }
+}
+.icon-iai-plus {
+  &:before {
+    content: $icon-iai-plus; 
+  }
+}
+.icon-iai-print {
+  &:before {
+    content: $icon-iai-print; 
+  }
+}
+.icon-iai-Question {
+  &:before {
+    content: $icon-iai-Question; 
+  }
+}
+.icon-iai-refresh {
+  &:before {
+    content: $icon-iai-refresh; 
+  }
+}
+.icon-iai-right {
+  &:before {
+    content: $icon-iai-right; 
+  }
+}
+.icon-iai-save {
+  &:before {
+    content: $icon-iai-save; 
+  }
+}
+.icon-iai-search {
+  &:before {
+    content: $icon-iai-search; 
+  }
+}
+.icon-iai-star {
+  &:before {
+    content: $icon-iai-star; 
+  }
+}
+.icon-iai-trash {
+  &:before {
+    content: $icon-iai-trash; 
+  }
+}
+.icon-iai-up {
+  &:before {
+    content: $icon-iai-up; 
+  }
+}
+.icon-iai-wheel {
+  &:before {
+    content: $icon-iai-wheel; 
+  }
+}
+.icon-iai-work-category {
+  &:before {
+    content: $icon-iai-work-category; 
+  }
+}
+.icon-iai-Group {
+  &:before {
+    content: $icon-iai-Group; 
+  }
+}
+

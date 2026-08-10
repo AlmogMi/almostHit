@@ -1,0 +1,147 @@
+<div class="sap-int-items-container">
+  <div class="search-result-table-container" [class.items-selected]="selectedItems">
+  <div class="header">
+    <div class="main">
+      <span class="title">מנהלי ממשק תע״א</span>
+      <span class="results-number">{{ sapInts? sapInts.length : 0 }} תוצאות</span>
+      <div class="search-input">
+        <input type="text" placeholder="חיפוש" (input)="tt.filterGlobal($event.target.value, 'contains')">
+        <i class="icon-iai-search"></i>
+      </div>
+    </div>
+    <button class="new-line"  (click)="openCreateForm()">
+      <span>שורה חדשה</span>
+      <i class="icon-iai-plus"></i>
+    </button>
+    <button class="settings" (click)="settingMenu.toggle($event)">
+      <i class="icon-iai-wheel"></i>
+
+    </button>
+    <p-tieredMenu #settingMenu [model]="settingMenuItems" [popup]="true"></p-tieredMenu>
+  </div>
+  <div class="table">
+    <p-table #tt [columns]="cols" [value]="sapInts" dataKey="Id" tableStyleClass="iai-table">
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          <!-- <th class="check-cell">
+            <div class="col-header">
+              <span style="left:10px">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </span>
+            </div>
+          </th> -->
+          <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+            <div class="col-header">
+              <span>{{col.header}}</span>
+            </div>
+            <p-sortIcon [field]="col.field"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-item let-columns="columns" let-expanded="expanded">
+        <tr [pSelectableRow]="item" [class.expanded]="expanded" [class.error]="item.hasError">
+          <!-- <td class="check-cell">
+            <p-tableCheckbox [value]="item" styleClass="checkbox-table"></p-tableCheckbox>
+          </td> -->
+          <td *ngFor="let col of columns">
+            <ng-container [ngSwitch]="true">
+              <div *ngSwitchCase="col.field === 'InProgress'" [class.error]="(item[col.field] < 0)">
+                {{ item[col.field] }}
+              </div>
+              <div *ngSwitchCase="col.field === 'InterfaceDirection'">
+                {{ this.interfaceDirectionUtils.description(item[col.field]) }}
+              </div>
+              <div *ngSwitchCase="col.field === 'Date' || col.field === 'LastUpdate'">
+                {{ item[col.field] | date: 'dd.MM.yy' }}
+              </div>
+              <div *ngSwitchDefault>
+                {{ item[col.field] }}
+              </div>
+              
+            </ng-container>
+
+          </td>
+          <td class="options do-not-print">
+            <span role="button">
+              <i class="icon-iai-lock"></i>
+            </span>
+            <span role="button" (click)="openUpdateForm(item)">
+              <i class="icon-iai-edit"></i>
+            </span>
+            <span role="button" (click)="openDeleteForm(item)">
+              <i class="icon-iai-trash"></i>
+            </span>
+            <a href="#" [pRowToggler]="item">
+              <i [ngClass]="expanded ? 'icon-iai-close1x' : 'icon-iai-down'"></i>
+            </a>
+            <span class="dots" role="button" [pRowToggler]="item">
+              <i class="icon-iai-dots"></i>
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="rowexpansion" let-item let-columns="columns">
+        <tr>
+          <td class="no-padding" [attr.colspan]="columns.length + 1">
+            <div class="expanded-item">
+              <div class="p-grid">
+
+                <div *ngFor="let expCol of expansionCols" class="p-col-4">
+                  <b>{{expCol.header}} </b>
+                  <ng-container [ngSwitch]="true">
+                    <span *ngSwitchCase="expCol.field === 'LastUpdate'">
+                      {{ item[expCol.field] | date: 'dd.MM.yy' }}
+                    </span>
+                    <span *ngSwitchDefault>
+                      {{ item[expCol.field] }}
+                    </span>
+                  </ng-container>
+                </div>
+
+                <div class="p-col-12 p-col-align-end">
+                  <span role="button" class="float-left btn-edit" (click)="openUpdateForm(item)">ערוך</span>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+</div>
+<!-- <app-table-footer-options [items]="selectedItems"></app-table-footer-options>
+ -->
+
+<p-dialog *ngIf="frmCreateVisible" [(visible)]="frmCreateVisible" [resizable]="false" styleClass="popup-dialog">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">רשומה חדשה</div>
+      <div class="modal-subtitle">יצירת רשומה חדשה</div>
+    </div>
+  </p-header>
+  <sap-int-form-create (onFormClose)="closeForm($event)" (onFormSaved)="loadData($event)"></sap-int-form-create>
+</p-dialog>
+
+<p-dialog *ngIf="frmUpdateVisible" [(visible)]="frmUpdateVisible" [resizable]="false" styleClass="popup-dialog">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">עדכון רשומה</div>
+      <div class="modal-subtitle">עדכון סטטוס פריטים</div>
+    </div>
+  </p-header>
+  <sap-int-form-update (onFormClose)="closeForm($event)" (onFormSaved)="loadData($event)" [sapInts]="selectedItems"></sap-int-form-update>
+</p-dialog>
+
+<p-dialog *ngIf="frmDeleteVisible" header="מחיקה" [(visible)]="frmDeleteVisible" [resizable]="false" styleClass="popup-dialog">
+  <div style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">מחיקת רשומה</div>
+      <div class="modal-subtitle">להוסיף את פרטי השורה המיועדת להימחק</div>
+    </div>
+  </div>
+  <sap-int-form-delete (onFormClose)="closeForm($event)" (onFormSaved)="loadData($event)" [sapInt]="selectedItem"></sap-int-form-delete>
+</p-dialog>
+
+<div class="iai-mask" *ngIf="frmUpdateVisible || frmCreateVisible || frmDeleteVisible" (click)="closeForm()"></div>

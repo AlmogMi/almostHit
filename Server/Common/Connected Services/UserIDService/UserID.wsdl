@@ -1,0 +1,1501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Active Directory Web Service</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="GetUserData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserDataResult" type="tns:UserDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="UserDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IaiHebFname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IaiHebLname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDevisionNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDevisionName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiPlantNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiPlantName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDepartmentNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IaiDepartmentName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sAMAccountName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="userPrincipalName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="dc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="distinguishedName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="givenName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sn" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="department" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Office" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TelephoneNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mobile" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="St" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExtensionAttribute1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExtensionAttribute2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="employeeID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDepartmentID5" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiPlantNumberID8" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDevisionNumberID8" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiDepartmentID8" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiEzorID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="iaiRamanYehida" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExtensionAttribute6" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Street" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="postOfficeBox" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HOME2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IssmartCard" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Counter" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GuidNumber" type="s1:guid" />
+          <s:element minOccurs="0" maxOccurs="1" name="msdsPrincipalName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetADPropertyUsingPropertyList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PropertyName" type="tns:ADProperty" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ADProperty">
+        <s:restriction base="s:string">
+          <s:enumeration value="dc" />
+          <s:enumeration value="department" />
+          <s:enumeration value="distinguishedName" />
+          <s:enumeration value="ExtensionAttribute1" />
+          <s:enumeration value="ExtensionAttribute2" />
+          <s:enumeration value="ExtensionAttribute6" />
+          <s:enumeration value="employeeId" />
+          <s:enumeration value="iaiDepartmentID5" />
+          <s:enumeration value="iaiDepartmentID8" />
+          <s:enumeration value="iaiPlantNumberID8" />
+          <s:enumeration value="iaiDevisionNumberID8" />
+          <s:enumeration value="iaiRamanYehida" />
+          <s:enumeration value="iaiEzorID" />
+          <s:enumeration value="givenName" />
+          <s:enumeration value="IaiDepartmentName" />
+          <s:enumeration value="iaiDepartmentNumber" />
+          <s:enumeration value="iaiDevisionName" />
+          <s:enumeration value="iaiDevisionNumber" />
+          <s:enumeration value="IaiHebFname" />
+          <s:enumeration value="IaiHebLname" />
+          <s:enumeration value="iaiPlantName" />
+          <s:enumeration value="iaiPlantNumber" />
+          <s:enumeration value="mail" />
+          <s:enumeration value="Mobile" />
+          <s:enumeration value="Office" />
+          <s:enumeration value="postOfficeBox" />
+          <s:enumeration value="sAMAccountName" />
+          <s:enumeration value="sn" />
+          <s:enumeration value="St" />
+          <s:enumeration value="Street" />
+          <s:enumeration value="TelephoneNumber" />
+          <s:enumeration value="userPrincipalName" />
+          <s:enumeration value="msdsPrincipalName" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetADPropertyUsingPropertyListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetADPropertyUsingPropertyListResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetADProperty">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PropertyName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetADPropertyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetADPropertyResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupMembersByADProperty">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sProperty" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupMembersByADPropertyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupMembersByADPropertyResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAnyType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGroupMembersUserIDAndDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupMembersUserIDAndDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupMembersUserIDAndDomainResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupMembers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupMembersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupMembersResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroups">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupsResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strGrp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strgrpType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGroupsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupsListResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsDirectMember">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsDirectMemberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsDirectMemberResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsMember">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsMemberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsMemberResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LoginResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginForAdm">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginForAdmResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LoginForAdmResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendTo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendToAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TextBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendToResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_option">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendToAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BCC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TextBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_optionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BCC_x0020_optionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToUserID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendToToUserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TextBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToUserIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendToUserIDResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendToToUserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BCC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TextBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_Result" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendIAIMail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendTo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendIAIMailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendIAIMailResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_Option">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendTo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BCC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x0020_OptionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BCC_x0020_OptionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x002C__x0020_Header_x0020_image_x0020_Option">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendTo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BCC" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HeaderImg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BCC_x002C__x0020_Header_x0020_image_x0020_OptionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="BCC_x002C__x0020_Header_x0020_image_x0020_OptionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToUserIdFileStream">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ToUserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domTo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FromUId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domFrom" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileByteArray" type="tns:ArrayOfBase64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="MHTMLMessage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfBase64Binary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="base64Binary" nillable="true" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SendToUserIdFileStreamResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendToUserIdFileStreamResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToUsersListFileStream">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="addressList" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FromUId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domFrom" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HTMLBody" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Attach" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileByteArray" type="tns:ArrayOfBase64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="MHTMLMessage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendToUsersListFileStreamResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendToUsersListFileStreamResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsLocked">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsLockedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsLockedResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllADProperties">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllADPropertiesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllADPropertiesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangePassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NewPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangePasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ChangePasswordResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsUserAD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strMail" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsUserADResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsUserADResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsSmartCardLogonRequired">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsSmartCardLogonRequiredResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsSmartCardLogonRequiredResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomTrans">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dom" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DomTransResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DomTransResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LDAPLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LDAPLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="LDAPLoginResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetADPropertyUsingLDAP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PropertyName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetADPropertyUsingLDAPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetADPropertyUsingLDAPResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserDataUsingLDAP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserDataUsingLDAPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserDataUsingLDAPResult" type="tns:UserDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetUserDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserData" />
+  </wsdl:message>
+  <wsdl:message name="GetUserDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertyUsingPropertyListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetADPropertyUsingPropertyList" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertyUsingPropertyListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetADPropertyUsingPropertyListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertySoapIn">
+    <wsdl:part name="parameters" element="tns:GetADProperty" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertySoapOut">
+    <wsdl:part name="parameters" element="tns:GetADPropertyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersByADPropertySoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupMembersByADProperty" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersByADPropertySoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupMembersByADPropertyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersUserIDAndDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupMembersUserIDAndDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersUserIDAndDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupMembersUserIDAndDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupMembers" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupMembersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupMembersResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroups" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupsList" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsDirectMemberSoapIn">
+    <wsdl:part name="parameters" element="tns:IsDirectMember" />
+  </wsdl:message>
+  <wsdl:message name="IsDirectMemberSoapOut">
+    <wsdl:part name="parameters" element="tns:IsDirectMemberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsMemberSoapIn">
+    <wsdl:part name="parameters" element="tns:IsMember" />
+  </wsdl:message>
+  <wsdl:message name="IsMemberSoapOut">
+    <wsdl:part name="parameters" element="tns:IsMemberResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginForAdmSoapIn">
+    <wsdl:part name="parameters" element="tns:LoginForAdm" />
+  </wsdl:message>
+  <wsdl:message name="LoginForAdmSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginForAdmResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendToSoapIn">
+    <wsdl:part name="parameters" element="tns:SendTo" />
+  </wsdl:message>
+  <wsdl:message name="SendToSoapOut">
+    <wsdl:part name="parameters" element="tns:SendToResponse" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_optionSoapIn">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_option" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_optionSoapOut">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_optionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendToUserIDSoapIn">
+    <wsdl:part name="parameters" element="tns:SendToUserID" />
+  </wsdl:message>
+  <wsdl:message name="SendToUserIDSoapOut">
+    <wsdl:part name="parameters" element="tns:SendToUserIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_SoapIn">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_SoapOut">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_Response" />
+  </wsdl:message>
+  <wsdl:message name="SendIAIMailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendIAIMail" />
+  </wsdl:message>
+  <wsdl:message name="SendIAIMailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendIAIMailResponse" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_OptionSoapIn">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_Option" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x0020_OptionSoapOut">
+    <wsdl:part name="parameters" element="tns:BCC_x0020_OptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x002C__x0020_Header_x0020_image_x0020_OptionSoapIn">
+    <wsdl:part name="parameters" element="tns:BCC_x002C__x0020_Header_x0020_image_x0020_Option" />
+  </wsdl:message>
+  <wsdl:message name="BCC_x002C__x0020_Header_x0020_image_x0020_OptionSoapOut">
+    <wsdl:part name="parameters" element="tns:BCC_x002C__x0020_Header_x0020_image_x0020_OptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendToUserIdFileStreamSoapIn">
+    <wsdl:part name="parameters" element="tns:SendToUserIdFileStream" />
+  </wsdl:message>
+  <wsdl:message name="SendToUserIdFileStreamSoapOut">
+    <wsdl:part name="parameters" element="tns:SendToUserIdFileStreamResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendToUsersListFileStreamSoapIn">
+    <wsdl:part name="parameters" element="tns:SendToUsersListFileStream" />
+  </wsdl:message>
+  <wsdl:message name="SendToUsersListFileStreamSoapOut">
+    <wsdl:part name="parameters" element="tns:SendToUsersListFileStreamResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsLockedSoapIn">
+    <wsdl:part name="parameters" element="tns:IsLocked" />
+  </wsdl:message>
+  <wsdl:message name="IsLockedSoapOut">
+    <wsdl:part name="parameters" element="tns:IsLockedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllADPropertiesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllADProperties" />
+  </wsdl:message>
+  <wsdl:message name="GetAllADPropertiesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllADPropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangePasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangePassword" />
+  </wsdl:message>
+  <wsdl:message name="ChangePasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsUserADSoapIn">
+    <wsdl:part name="parameters" element="tns:IsUserAD" />
+  </wsdl:message>
+  <wsdl:message name="IsUserADSoapOut">
+    <wsdl:part name="parameters" element="tns:IsUserADResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsSmartCardLogonRequiredSoapIn">
+    <wsdl:part name="parameters" element="tns:IsSmartCardLogonRequired" />
+  </wsdl:message>
+  <wsdl:message name="IsSmartCardLogonRequiredSoapOut">
+    <wsdl:part name="parameters" element="tns:IsSmartCardLogonRequiredResponse" />
+  </wsdl:message>
+  <wsdl:message name="DomTransSoapIn">
+    <wsdl:part name="parameters" element="tns:DomTrans" />
+  </wsdl:message>
+  <wsdl:message name="DomTransSoapOut">
+    <wsdl:part name="parameters" element="tns:DomTransResponse" />
+  </wsdl:message>
+  <wsdl:message name="LDAPLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:LDAPLogin" />
+  </wsdl:message>
+  <wsdl:message name="LDAPLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LDAPLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertyUsingLDAPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetADPropertyUsingLDAP" />
+  </wsdl:message>
+  <wsdl:message name="GetADPropertyUsingLDAPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetADPropertyUsingLDAPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserDataUsingLDAPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserDataUsingLDAP" />
+  </wsdl:message>
+  <wsdl:message name="GetUserDataUsingLDAPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserDataUsingLDAPResponse" />
+  </wsdl:message>
+  <wsdl:portType name="UserIDSoap">
+    <wsdl:operation name="GetUserData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get AD Common properties For Requested User</wsdl:documentation>
+      <wsdl:input message="tns:GetUserDataSoapIn" />
+      <wsdl:output message="tns:GetUserDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingPropertyList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search AD property value by PropertyName Using Property List</wsdl:documentation>
+      <wsdl:input message="tns:GetADPropertyUsingPropertyListSoapIn" />
+      <wsdl:output message="tns:GetADPropertyUsingPropertyListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetADProperty">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search AD property value by PropertyName</wsdl:documentation>
+      <wsdl:input message="tns:GetADPropertySoapIn" />
+      <wsdl:output message="tns:GetADPropertySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersByADProperty">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Members of AD group by AD property Recomended for security groups</wsdl:documentation>
+      <wsdl:input message="tns:GetGroupMembersByADPropertySoapIn" />
+      <wsdl:output message="tns:GetGroupMembersByADPropertySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersUserIDAndDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get UserID and Domain of group members</wsdl:documentation>
+      <wsdl:input message="tns:GetGroupMembersUserIDAndDomainSoapIn" />
+      <wsdl:output message="tns:GetGroupMembersUserIDAndDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembers">
+      <wsdl:input message="tns:GetGroupMembersSoapIn" />
+      <wsdl:output message="tns:GetGroupMembersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroups">
+      <wsdl:input message="tns:GetGroupsSoapIn" />
+      <wsdl:output message="tns:GetGroupsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupsList">
+      <wsdl:input message="tns:GetGroupsListSoapIn" />
+      <wsdl:output message="tns:GetGroupsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsDirectMember">
+      <wsdl:input message="tns:IsDirectMemberSoapIn" />
+      <wsdl:output message="tns:IsDirectMemberSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsMember">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check user's group membership.&lt;br/&gt;&lt;b&gt;This function finds a user in the main group and also in sub groups within the main group&lt;/b&gt;</wsdl:documentation>
+      <wsdl:input message="tns:IsMemberSoapIn" />
+      <wsdl:output message="tns:IsMemberSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verify User Password.&lt;br/&gt;Possible Return values: 0 (Valid password), -1 (InValid password), -2 (User is locked), -3 (User must change password)</wsdl:documentation>
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginForAdm">
+      <wsdl:input message="tns:LoginForAdmSoapIn" />
+      <wsdl:output message="tns:LoginForAdmSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail to Users.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendToAddress, CC, Attach - Can accept more then one value delimited by (,)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt; Message Body can be Text or Html type. Set HTMLBody parameter with a Valid HTML Page</wsdl:documentation>
+      <wsdl:input message="tns:SendToSoapIn" />
+      <wsdl:output message="tns:SendToSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail to Users.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendToAddress, CC, BCC , Attach - Can accept more then one value delimited by (,)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt; Message Body can be Text or Html type. Set HTMLBody parameter with a Valid HTML Page</wsdl:documentation>
+      <wsdl:input name="BCC_x0020_option" message="tns:BCC_x0020_optionSoapIn" />
+      <wsdl:output name="BCC_x0020_option" message="tns:BCC_x0020_optionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail to User ID.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendToToUserId and CC accepts UserID and Domain delimited  by (,). It can accept more then one user delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameter Attach - Can accept more then one value delimited by (,)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt; Message Body can be Text or Html type. Set HTMLBody parameter with a Valid HTML Page</wsdl:documentation>
+      <wsdl:input message="tns:SendToUserIDSoapIn" />
+      <wsdl:output message="tns:SendToUserIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail to User ID.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendToToUserId, CC, BCC accepts UserID and Domain delimited  by (,). It can accept more then one user delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameter Attach - Can accept more then one value delimited by (,)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt; Message Body can be Text or Html type. Set HTMLBody parameter with a Valid HTML Page</wsdl:documentation>
+      <wsdl:input name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_" message="tns:BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_SoapIn" />
+      <wsdl:output name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_" message="tns:BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send IAI designed mail.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendTo and CC accepts  eMail addresses or UserID and Domain or delimited  by (,) . It can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameter Attach - Can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;HtmlBody accepts a Valid HTML body or text</wsdl:documentation>
+      <wsdl:input message="tns:SendIAIMailSoapIn" />
+      <wsdl:output message="tns:SendIAIMailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send IAI designed mail.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendTo, CC, BCC accepts  eMail addresses or UserID and Domain or delimited  by (,) . It can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameter Attach - Can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;HtmlBody accepts a Valid HTML body or text</wsdl:documentation>
+      <wsdl:input name="BCC_x0020_Option" message="tns:BCC_x0020_OptionSoapIn" />
+      <wsdl:output name="BCC_x0020_Option" message="tns:BCC_x0020_OptionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send IAI designed mail.&lt;br/&gt;&lt;b&gt;Parameters:&lt;/b&gt;&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameters SendTo, CC, BCC accepts  eMail addresses or UserID and Domain or delimited  by (,) . It can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;Parameter Attach - Can accept more then one value delimited by (;)&lt;br/&gt;&lt;b&gt;*&lt;/b&gt;HtmlBody accepts a Valid HTML body or text</wsdl:documentation>
+      <wsdl:input name="BCC_x002C__x0020_Header_x0020_image_x0020_Option" message="tns:BCC_x002C__x0020_Header_x0020_image_x0020_OptionSoapIn" />
+      <wsdl:output name="BCC_x002C__x0020_Header_x0020_image_x0020_Option" message="tns:BCC_x002C__x0020_Header_x0020_image_x0020_OptionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserIdFileStream">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Use This method to send to UserID e-mails with files attached as streams.</wsdl:documentation>
+      <wsdl:input message="tns:SendToUserIdFileStreamSoapIn" />
+      <wsdl:output message="tns:SendToUserIdFileStreamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendToUsersListFileStream">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Use This method to send to UserID e-mails with files attached as streams.</wsdl:documentation>
+      <wsdl:input message="tns:SendToUsersListFileStreamSoapIn" />
+      <wsdl:output message="tns:SendToUsersListFileStreamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsLocked">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if user account is Locked.</wsdl:documentation>
+      <wsdl:input message="tns:IsLockedSoapIn" />
+      <wsdl:output message="tns:IsLockedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllADProperties">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get ALL AD properties found for Requested User</wsdl:documentation>
+      <wsdl:input message="tns:GetAllADPropertiesSoapIn" />
+      <wsdl:output message="tns:GetAllADPropertiesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Change User's Active Directory password.&lt;br/&gt;&lt;b&gt;Available in external network only&lt;/b&gt;</wsdl:documentation>
+      <wsdl:input message="tns:ChangePasswordSoapIn" />
+      <wsdl:output message="tns:ChangePasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsUserAD">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get AD Common properties For Requested User</wsdl:documentation>
+      <wsdl:input message="tns:IsUserADSoapIn" />
+      <wsdl:output message="tns:IsUserADSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsSmartCardLogonRequired">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if SmartCardLogonRequired.&lt;br/&gt;Function Return values: True, False, Error</wsdl:documentation>
+      <wsdl:input message="tns:IsSmartCardLogonRequiredSoapIn" />
+      <wsdl:output message="tns:IsSmartCardLogonRequiredSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DomTrans">
+      <wsdl:input message="tns:DomTransSoapIn" />
+      <wsdl:output message="tns:DomTransSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LDAPLogin">
+      <wsdl:input message="tns:LDAPLoginSoapIn" />
+      <wsdl:output message="tns:LDAPLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingLDAP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Search AD property value by PropertyName built for comgate</wsdl:documentation>
+      <wsdl:input message="tns:GetADPropertyUsingLDAPSoapIn" />
+      <wsdl:output message="tns:GetADPropertyUsingLDAPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDataUsingLDAP">
+      <wsdl:input message="tns:GetUserDataUsingLDAPSoapIn" />
+      <wsdl:output message="tns:GetUserDataUsingLDAPSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="UserIDSoap" type="tns:UserIDSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetUserData">
+      <soap:operation soapAction="http://tempuri.org/GetUserData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingPropertyList">
+      <soap:operation soapAction="http://tempuri.org/GetADPropertyUsingPropertyList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADProperty">
+      <soap:operation soapAction="http://tempuri.org/GetADProperty" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersByADProperty">
+      <soap:operation soapAction="http://tempuri.org/GetGroupMembersByADProperty" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersUserIDAndDomain">
+      <soap:operation soapAction="http://tempuri.org/GetGroupMembersUserIDAndDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembers">
+      <soap:operation soapAction="http://tempuri.org/GetGroupMembers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroups">
+      <soap:operation soapAction="http://tempuri.org/GetGroups" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupsList">
+      <soap:operation soapAction="http://tempuri.org/GetGroupsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsDirectMember">
+      <soap:operation soapAction="http://tempuri.org/IsDirectMember" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsMember">
+      <soap:operation soapAction="http://tempuri.org/IsMember" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginForAdm">
+      <soap:operation soapAction="http://tempuri.org/LoginForAdm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <soap:operation soapAction="http://tempuri.org/SendTo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <soap:operation soapAction="http://tempuri.org/BCC option" style="document" />
+      <wsdl:input name="BCC_x0020_option">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_option">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <soap:operation soapAction="http://tempuri.org/SendToUserID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <soap:operation soapAction="http://tempuri.org/BCC option (add by userID)" style="document" />
+      <wsdl:input name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap:operation soapAction="http://tempuri.org/SendIAIMail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap:operation soapAction="http://tempuri.org/BCC Option" style="document" />
+      <wsdl:input name="BCC_x0020_Option">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_Option">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap:operation soapAction="http://tempuri.org/BCC, Header image Option" style="document" />
+      <wsdl:input name="BCC_x002C__x0020_Header_x0020_image_x0020_Option">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x002C__x0020_Header_x0020_image_x0020_Option">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserIdFileStream">
+      <soap:operation soapAction="http://tempuri.org/SendToUserIdFileStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUsersListFileStream">
+      <soap:operation soapAction="http://tempuri.org/SendToUsersListFileStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsLocked">
+      <soap:operation soapAction="http://tempuri.org/IsLocked" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllADProperties">
+      <soap:operation soapAction="http://tempuri.org/GetAllADProperties" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap:operation soapAction="http://tempuri.org/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsUserAD">
+      <soap:operation soapAction="http://tempuri.org/IsUserAD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsSmartCardLogonRequired">
+      <soap:operation soapAction="http://tempuri.org/IsSmartCardLogonRequired" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DomTrans">
+      <soap:operation soapAction="http://tempuri.org/DomTrans" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LDAPLogin">
+      <soap:operation soapAction="http://tempuri.org/LDAPLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingLDAP">
+      <soap:operation soapAction="http://tempuri.org/GetADPropertyUsingLDAP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDataUsingLDAP">
+      <soap:operation soapAction="http://tempuri.org/GetUserDataUsingLDAP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UserIDSoap12" type="tns:UserIDSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetUserData">
+      <soap12:operation soapAction="http://tempuri.org/GetUserData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingPropertyList">
+      <soap12:operation soapAction="http://tempuri.org/GetADPropertyUsingPropertyList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADProperty">
+      <soap12:operation soapAction="http://tempuri.org/GetADProperty" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersByADProperty">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupMembersByADProperty" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembersUserIDAndDomain">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupMembersUserIDAndDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupMembers">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupMembers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroups">
+      <soap12:operation soapAction="http://tempuri.org/GetGroups" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupsList">
+      <soap12:operation soapAction="http://tempuri.org/GetGroupsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsDirectMember">
+      <soap12:operation soapAction="http://tempuri.org/IsDirectMember" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsMember">
+      <soap12:operation soapAction="http://tempuri.org/IsMember" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginForAdm">
+      <soap12:operation soapAction="http://tempuri.org/LoginForAdm" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <soap12:operation soapAction="http://tempuri.org/SendTo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTo">
+      <soap12:operation soapAction="http://tempuri.org/BCC option" style="document" />
+      <wsdl:input name="BCC_x0020_option">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_option">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <soap12:operation soapAction="http://tempuri.org/SendToUserID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserID">
+      <soap12:operation soapAction="http://tempuri.org/BCC option (add by userID)" style="document" />
+      <wsdl:input name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_option_x0020__x0028_add_x0020_by_x0020_userID_x0029_">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap12:operation soapAction="http://tempuri.org/SendIAIMail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap12:operation soapAction="http://tempuri.org/BCC Option" style="document" />
+      <wsdl:input name="BCC_x0020_Option">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x0020_Option">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendIAIMail">
+      <soap12:operation soapAction="http://tempuri.org/BCC, Header image Option" style="document" />
+      <wsdl:input name="BCC_x002C__x0020_Header_x0020_image_x0020_Option">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="BCC_x002C__x0020_Header_x0020_image_x0020_Option">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUserIdFileStream">
+      <soap12:operation soapAction="http://tempuri.org/SendToUserIdFileStream" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendToUsersListFileStream">
+      <soap12:operation soapAction="http://tempuri.org/SendToUsersListFileStream" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsLocked">
+      <soap12:operation soapAction="http://tempuri.org/IsLocked" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllADProperties">
+      <soap12:operation soapAction="http://tempuri.org/GetAllADProperties" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap12:operation soapAction="http://tempuri.org/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsUserAD">
+      <soap12:operation soapAction="http://tempuri.org/IsUserAD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsSmartCardLogonRequired">
+      <soap12:operation soapAction="http://tempuri.org/IsSmartCardLogonRequired" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DomTrans">
+      <soap12:operation soapAction="http://tempuri.org/DomTrans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LDAPLogin">
+      <soap12:operation soapAction="http://tempuri.org/LDAPLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetADPropertyUsingLDAP">
+      <soap12:operation soapAction="http://tempuri.org/GetADPropertyUsingLDAP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDataUsingLDAP">
+      <soap12:operation soapAction="http://tempuri.org/GetUserDataUsingLDAP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="UserID">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Active Directory Web Service</wsdl:documentation>
+    <wsdl:port name="UserIDSoap" binding="tns:UserIDSoap">
+      <soap:address location="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UserIDSoap12" binding="tns:UserIDSoap12">
+      <soap12:address location="http://adservice.maman.iai/MamanStructures/ActiveDirectory2010WS/UserID.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

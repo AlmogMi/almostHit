@@ -1,0 +1,31 @@
+<div *ngIf="showMask$ | async" class="mask" (click)="closePanel()"></div>
+<div class="notifications-component">
+  <div role="button" class="notifications-trigger" (click)="toggle()">
+    <i class="icon-iai-bell"></i>
+      <span *ngIf="notificationsNotRead > 0" class="notifications-number">
+        <span>{{ notificationsNotRead }}</span>
+      </span>
+  </div>
+  
+  <div *ngIf="notificationsPanelContainerInDom" class="notifications-panel-container" [ngClass]="[showNotifications ? 'visible' : 'no-visible']">
+    <div class="arrow-up"></div>
+    <div class="notifications-panel">
+      <div class="notifications-header">
+        <span>יש לך <strong>{{  notificationsNotRead }} התראות</strong> חדשות</span>
+      </div>
+      <div class="notifications-body">
+        <a *ngFor="let notification of notifications" class="notification-item" [href]="notification.Url" (click)="sendNotificationRead(notification);closePanel();">
+          <span [class]="'ni-icon ' + notificationTypeUtils.getColor(notification.NotificationType)">
+            <i [class]="notificationTypeUtils.getIcon(notification.NotificationType)">
+            </i>
+          </span>
+          <div class="ni-text">
+            <strong>{{ notification.Title }}</strong>
+            <small>{{ notificationUtils.receiveTimeEgo(notification) }}</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+</div>

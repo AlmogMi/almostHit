@@ -1,0 +1,195 @@
+@import '../../main.scss';
+
+.safety-manager-content {
+    display: flex;
+    flex-direction: column;
+    // width: 100%;
+    // margin: 5px;
+
+
+
+    .content-container {
+        display: flex;
+        column-gap: 1rem;
+        height: 6.15rem;
+        align-items: center;
+
+        span {
+            width: fit-content;
+        }
+
+        .selecting-span {
+            display: flex;
+            width: 16rem;
+            justify-content: space-between;
+            align-items: center;
+
+        }
+
+        .inquiry-wrapper {
+            display: flex;
+            width: 90%;
+            column-gap: 4rem;
+            margin-right: 1rem;
+            // justify-content: space-evenly;
+        }
+    }
+}
+
+.field-radiobutton {
+
+
+    width: 95%;
+
+    padding: 1rem;
+}
+
+.field-checkbox {
+
+    // display: flex;
+    // padding: 1rem 2rem
+}
+
+.p-float-label {
+
+    >label {
+        // left: auto;
+
+        right: 1.6rem;
+        font-size: 13px;
+    }
+
+}
+
+
+:host ::ng-deep {
+
+    // .p-selectbutton{
+    //     width :40px;
+    // }
+
+    .p-panel {
+        .p-panel-content {
+
+
+            form {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+            }
+        }
+    }
+
+
+    .p-checkbox {
+
+        label {
+            // padding: 1rem 2rem;
+
+
+        }
+    }
+}
+
+/* #region tgl-knobs*/
+
+
+.toggle-button-cover {
+    display: table-cell;
+    position: relative;
+    width: 200px;
+    height: 140px;
+    box-sizing: border-box;
+}
+
+.button-cover,
+.knobs,
+.layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.rot-tgl-btn {
+    position: relative;
+    top: 50%;
+    width: 74px;
+    height: 36px;
+    margin: -20px auto 0 auto;
+    overflow: hidden;
+}
+
+.rot-tgl-btn.r,
+.rot-tgl-btn.r .layer {
+    border-radius: 100px;
+}
+
+.rot-tgl-btn-cb {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.knobs {
+    z-index: 2;
+}
+
+.layer {
+    width: 100%;
+    background-color: #ebf7fc;
+    transition: 0.3s ease all;
+    z-index: 1;
+}
+
+.rot-tgl-btn {
+    overflow: visible;
+}
+
+.rot-tgl-btn .knobs:before {
+    content: "כן";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 10px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1;
+    padding: 9px 4px;
+    background-color: #0ba818;
+    border-radius: 50%;
+}
+
+.rot-tgl-btn .layer,
+.rot-tgl-btn .knobs,
+.rot-tgl-btn .knobs:before {
+    transform: rotateZ(0);
+    transition: 0.4s cubic-bezier(0.18, 0.89, 0.35, 1.15) all;
+}
+
+.rot-tgl-btn .rot-tgl-btn-cb:checked+.knobs {
+    transform: rotateZ(-180deg);
+}
+
+.rot-tgl-btn .rot-tgl-btn-cb:checked+.knobs:before {
+    content: "לא";
+    background-color: #aa3128;
+    transform: rotateZ(180deg);
+}
+
+.rot-tgl-btn .rot-tgl-btn-cb:checked~.layer {
+    background-color: #fcebeb;
+    transform: rotateZ(180deg);
+}
+
+
+/*#endregion tgl-knobs*/

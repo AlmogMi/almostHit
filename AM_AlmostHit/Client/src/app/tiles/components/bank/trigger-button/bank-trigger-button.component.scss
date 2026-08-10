@@ -1,0 +1,39 @@
+@import 'src/styles/colors';
+$toolbarHeight: 48px;
+.bank-trigger {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: $toolbarHeight;
+    height: $toolbarHeight;
+    
+    border-left: 1px solid $grey;
+    &:hover {
+        background-color: $light-blue;
+        i {
+        opacity: 1;
+        }
+    }
+    i {
+        opacity: 0.5;
+        font-size: 1.3em;
+    }
+
+    &.active {
+        background-color: $dark-blue;
+        z-index: 5;
+    } 
+}
+
+.mask {
+    cursor: auto;
+    z-index: 4;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+  }

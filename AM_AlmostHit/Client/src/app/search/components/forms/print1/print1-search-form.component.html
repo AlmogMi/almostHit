@@ -1,0 +1,67 @@
+<div class="search-form-component search-form-container">
+  <form [formGroup]="printingFrm" (ngSubmit)="submitForm()">
+    <button type="reset" class="btn-link">נקה טופס</button>
+    <button type="button" class="btn-cancel" (click)="cancel()">בטל</button>
+    <button type="submit" class="btn-submit">חפש</button>
+    <div class="dropdown-container">
+      <label for="category" [class.visible]="!!category.value">תחום אחראי</label>
+      <p-dropdown [options]="categoryOptions"
+        formControlName="category"
+        name="category"
+        placeholder="תחום אחראי">
+      </p-dropdown>
+    </div>
+    <div class="dropdown-container">
+      <label for="interfaceResponsible" [class.visible]="!!interfaceResponsible.value">אחראי ממשק</label>
+      <p-dropdown [options]="interfaceResponsibleOptions"
+        formControlName="interfaceResponsible"
+        name="interfaceResponsible"
+        placeholder="אחראי ממשק">
+      </p-dropdown>
+    </div>
+    <div class="dropdown-container">
+      <label for="interfaceName" [class.visible]="!!interfaceName.value">שם ממשק</label>
+      <p-dropdown [options]="interfaceNameOptions"
+        formControlName="interfaceName"
+        name="interfaceName"
+        placeholder="שם ממשק">
+      </p-dropdown>
+    </div>
+    <div class="dropdown-container">
+      <label for="interfaceGroup" [class.visible]="!!interfaceGroup.value">קבוצת ממשקים</label>
+      <p-dropdown [options]="interfaceGroupOptions"
+        formControlName="interfaceGroup"
+        name="interfaceGroup"
+        placeholder="קבוצת ממשקים">
+      </p-dropdown>
+    </div>
+    <div class="dropdown-container">
+      <label for="interfaceDirection" [class.visible]="!!interfaceDirection.value">כיוון ממשק</label>
+      <p-dropdown [options]="interfaceDirectionOptions"
+        formControlName="interfaceDirection"
+        name="interfaceDirection"
+        placeholder="כיוון ממשק">
+      </p-dropdown>
+    </div>
+    <div class="calendar-group">
+      <div class="icon" (click)="cal.overlayVisible ? cal.onInputBlur($event) : cal.onInputClick($event)">
+        <i class="icon-iai-Group"></i>
+      </div>
+      <p-calendar #cal formControlName="dates"
+        name="dates"
+        selectionMode="range"
+        dateFormat="dd.mm.yy"
+        placeholder="תאריכים"
+        [locale]="he"
+        [showOtherMonths]="false"
+        [numberOfMonths]="2"
+        [inputStyle]="calendarInlineStyle">
+        <ng-template pTemplate="date" let-date>
+          <span class="calendar-cell" calCellClass [date]="date" [dates]="dates.value">
+            <span>{{date.day}}</span>
+          </span>
+        </ng-template>
+      </p-calendar>
+    </div>
+  </form>
+</div>

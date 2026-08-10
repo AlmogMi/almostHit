@@ -1,0 +1,28 @@
+<p-toast position="bottom-center"></p-toast>
+<p-toast position="top-right" key="custom"></p-toast>
+<p-toast position="bottom-center" key="confirm" (onClose)="onReject()" [style]="{width : '400px'}">
+  <ng-template let-message pTemplate="message">
+    <div class="ui-toast-confirm">
+      <div class="ui-toast-message-text-content">
+        <span class="ui-toast-summary">{{message.summary}}</span>
+        <span class="ui-toast-detail">{{message.detail}}</span>
+      </div>
+      <div class="ui-toast-buttons">
+        <button type="button" class="iai-btn" (click)="onConfirm()">אישור</button>
+        <button type="button" class="iai-btn" (click)="onReject()">ביטול</button>
+      </div>
+    </div>
+  </ng-template>
+</p-toast>
+
+
+
+<div class="buttons-container">
+  <button type="button" (click)="showSuccess()" class="iai-btn btn-secondary btn-success">Success</button>
+
+  <button type="button" (click)="showError()" class="iai-btn btn-secondary btn-error">Error</button>
+
+  <button type="button" (click)="showInfo()" class="iai-btn btn-secondary btn-info">Info</button>
+
+  <button type="button" (click)="showConfirm()" class="btn-primary">Confirm</button>
+</div>

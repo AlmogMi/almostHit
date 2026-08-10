@@ -1,0 +1,4254 @@
+@import "variables";
+
+@font-face {
+  font-family: '#{$icon-material-font-family}';
+  src:  url('#{$icon-material-font-path}/#{$icon-material-font-family}.eot?kyijsc');
+  src:  url('#{$icon-material-font-path}/#{$icon-material-font-family}.eot?kyijsc#iefix') format('embedded-opentype'),
+    url('#{$icon-material-font-path}/#{$icon-material-font-family}.ttf?kyijsc') format('truetype'),
+    url('#{$icon-material-font-path}/#{$icon-material-font-family}.woff?kyijsc') format('woff'),
+    url('#{$icon-material-font-path}/#{$icon-material-font-family}.svg?kyijsc##{$icon-material-font-family}') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="icon-material-"], [class*=" icon-material-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: '#{$icon-material-font-family}' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-material-3d_rotation {
+  &:before {
+    content: $icon-material-3d_rotation; 
+  }
+}
+.icon-material-ac_unit {
+  &:before {
+    content: $icon-material-ac_unit; 
+  }
+}
+.icon-material-alarm {
+  &:before {
+    content: $icon-material-alarm; 
+  }
+}
+.icon-material-access_alarms {
+  &:before {
+    content: $icon-material-access_alarms; 
+  }
+}
+.icon-material-schedule {
+  &:before {
+    content: $icon-material-schedule; 
+  }
+}
+.icon-material-accessibility {
+  &:before {
+    content: $icon-material-accessibility; 
+  }
+}
+.icon-material-accessible {
+  &:before {
+    content: $icon-material-accessible; 
+  }
+}
+.icon-material-account_balance {
+  &:before {
+    content: $icon-material-account_balance; 
+  }
+}
+.icon-material-account_balance_wallet {
+  &:before {
+    content: $icon-material-account_balance_wallet; 
+  }
+}
+.icon-material-account_box {
+  &:before {
+    content: $icon-material-account_box; 
+  }
+}
+.icon-material-account_circle {
+  &:before {
+    content: $icon-material-account_circle; 
+  }
+}
+.icon-material-adb {
+  &:before {
+    content: $icon-material-adb; 
+  }
+}
+.icon-material-add {
+  &:before {
+    content: $icon-material-add; 
+  }
+}
+.icon-material-add_a_photo {
+  &:before {
+    content: $icon-material-add_a_photo; 
+  }
+}
+.icon-material-alarm_add {
+  &:before {
+    content: $icon-material-alarm_add; 
+  }
+}
+.icon-material-add_alert {
+  &:before {
+    content: $icon-material-add_alert; 
+  }
+}
+.icon-material-add_box {
+  &:before {
+    content: $icon-material-add_box; 
+  }
+}
+.icon-material-add_circle {
+  &:before {
+    content: $icon-material-add_circle; 
+  }
+}
+.icon-material-control_point {
+  &:before {
+    content: $icon-material-control_point; 
+  }
+}
+.icon-material-add_location {
+  &:before {
+    content: $icon-material-add_location; 
+  }
+}
+.icon-material-add_shopping_cart {
+  &:before {
+    content: $icon-material-add_shopping_cart; 
+  }
+}
+.icon-material-queue {
+  &:before {
+    content: $icon-material-queue; 
+  }
+}
+.icon-material-add_to_queue {
+  &:before {
+    content: $icon-material-add_to_queue; 
+  }
+}
+.icon-material-adjust {
+  &:before {
+    content: $icon-material-adjust; 
+  }
+}
+.icon-material-airline_seat_flat {
+  &:before {
+    content: $icon-material-airline_seat_flat; 
+  }
+}
+.icon-material-airline_seat_flat_angled {
+  &:before {
+    content: $icon-material-airline_seat_flat_angled; 
+  }
+}
+.icon-material-airline_seat_individual_suite {
+  &:before {
+    content: $icon-material-airline_seat_individual_suite; 
+  }
+}
+.icon-material-airline_seat_legroom_extra {
+  &:before {
+    content: $icon-material-airline_seat_legroom_extra; 
+  }
+}
+.icon-material-airline_seat_legroom_normal {
+  &:before {
+    content: $icon-material-airline_seat_legroom_normal; 
+  }
+}
+.icon-material-airline_seat_legroom_reduced {
+  &:before {
+    content: $icon-material-airline_seat_legroom_reduced; 
+  }
+}
+.icon-material-airline_seat_recline_extra {
+  &:before {
+    content: $icon-material-airline_seat_recline_extra; 
+  }
+}
+.icon-material-airline_seat_recline_normal {
+  &:before {
+    content: $icon-material-airline_seat_recline_normal; 
+  }
+}
+.icon-material-flight {
+  &:before {
+    content: $icon-material-flight; 
+  }
+}
+.icon-material-airplanemode_inactive {
+  &:before {
+    content: $icon-material-airplanemode_inactive; 
+  }
+}
+.icon-material-airplay {
+  &:before {
+    content: $icon-material-airplay; 
+  }
+}
+.icon-material-airport_shuttle {
+  &:before {
+    content: $icon-material-airport_shuttle; 
+  }
+}
+.icon-material-alarm_off {
+  &:before {
+    content: $icon-material-alarm_off; 
+  }
+}
+.icon-material-alarm_on {
+  &:before {
+    content: $icon-material-alarm_on; 
+  }
+}
+.icon-material-album {
+  &:before {
+    content: $icon-material-album; 
+  }
+}
+.icon-material-all_inclusive {
+  &:before {
+    content: $icon-material-all_inclusive; 
+  }
+}
+.icon-material-all_out {
+  &:before {
+    content: $icon-material-all_out; 
+  }
+}
+.icon-material-android {
+  &:before {
+    content: $icon-material-android; 
+  }
+}
+.icon-material-announcement {
+  &:before {
+    content: $icon-material-announcement; 
+  }
+}
+.icon-material-apps {
+  &:before {
+    content: $icon-material-apps; 
+  }
+}
+.icon-material-archive {
+  &:before {
+    content: $icon-material-archive; 
+  }
+}
+.icon-material-arrow_back {
+  &:before {
+    content: $icon-material-arrow_back; 
+  }
+}
+.icon-material-arrow_downward {
+  &:before {
+    content: $icon-material-arrow_downward; 
+  }
+}
+.icon-material-arrow_drop_down {
+  &:before {
+    content: $icon-material-arrow_drop_down; 
+  }
+}
+.icon-material-arrow_drop_down_circle {
+  &:before {
+    content: $icon-material-arrow_drop_down_circle; 
+  }
+}
+.icon-material-arrow_drop_up {
+  &:before {
+    content: $icon-material-arrow_drop_up; 
+  }
+}
+.icon-material-arrow_forward {
+  &:before {
+    content: $icon-material-arrow_forward; 
+  }
+}
+.icon-material-arrow_upward {
+  &:before {
+    content: $icon-material-arrow_upward; 
+  }
+}
+.icon-material-art_track {
+  &:before {
+    content: $icon-material-art_track; 
+  }
+}
+.icon-material-aspect_ratio {
+  &:before {
+    content: $icon-material-aspect_ratio; 
+  }
+}
+.icon-material-poll {
+  &:before {
+    content: $icon-material-poll; 
+  }
+}
+.icon-material-assignment {
+  &:before {
+    content: $icon-material-assignment; 
+  }
+}
+.icon-material-assignment_ind {
+  &:before {
+    content: $icon-material-assignment_ind; 
+  }
+}
+.icon-material-assignment_late {
+  &:before {
+    content: $icon-material-assignment_late; 
+  }
+}
+.icon-material-assignment_return {
+  &:before {
+    content: $icon-material-assignment_return; 
+  }
+}
+.icon-material-assignment_returned {
+  &:before {
+    content: $icon-material-assignment_returned; 
+  }
+}
+.icon-material-assignment_turned_in {
+  &:before {
+    content: $icon-material-assignment_turned_in; 
+  }
+}
+.icon-material-assistant {
+  &:before {
+    content: $icon-material-assistant; 
+  }
+}
+.icon-material-flag {
+  &:before {
+    content: $icon-material-flag; 
+  }
+}
+.icon-material-attach_file {
+  &:before {
+    content: $icon-material-attach_file; 
+  }
+}
+.icon-material-attach_money {
+  &:before {
+    content: $icon-material-attach_money; 
+  }
+}
+.icon-material-attachment {
+  &:before {
+    content: $icon-material-attachment; 
+  }
+}
+.icon-material-audiotrack {
+  &:before {
+    content: $icon-material-audiotrack; 
+  }
+}
+.icon-material-autorenew {
+  &:before {
+    content: $icon-material-autorenew; 
+  }
+}
+.icon-material-av_timer {
+  &:before {
+    content: $icon-material-av_timer; 
+  }
+}
+.icon-material-backspace {
+  &:before {
+    content: $icon-material-backspace; 
+  }
+}
+.icon-material-cloud_upload {
+  &:before {
+    content: $icon-material-cloud_upload; 
+  }
+}
+.icon-material-battery_alert {
+  &:before {
+    content: $icon-material-battery_alert; 
+  }
+}
+.icon-material-battery_charging_full {
+  &:before {
+    content: $icon-material-battery_charging_full; 
+  }
+}
+.icon-material-battery_std {
+  &:before {
+    content: $icon-material-battery_std; 
+  }
+}
+.icon-material-battery_unknown {
+  &:before {
+    content: $icon-material-battery_unknown; 
+  }
+}
+.icon-material-beach_access {
+  &:before {
+    content: $icon-material-beach_access; 
+  }
+}
+.icon-material-beenhere {
+  &:before {
+    content: $icon-material-beenhere; 
+  }
+}
+.icon-material-block {
+  &:before {
+    content: $icon-material-block; 
+  }
+}
+.icon-material-bluetooth {
+  &:before {
+    content: $icon-material-bluetooth; 
+  }
+}
+.icon-material-bluetooth_searching {
+  &:before {
+    content: $icon-material-bluetooth_searching; 
+  }
+}
+.icon-material-bluetooth_connected {
+  &:before {
+    content: $icon-material-bluetooth_connected; 
+  }
+}
+.icon-material-bluetooth_disabled {
+  &:before {
+    content: $icon-material-bluetooth_disabled; 
+  }
+}
+.icon-material-blur_circular {
+  &:before {
+    content: $icon-material-blur_circular; 
+  }
+}
+.icon-material-blur_linear {
+  &:before {
+    content: $icon-material-blur_linear; 
+  }
+}
+.icon-material-blur_off {
+  &:before {
+    content: $icon-material-blur_off; 
+  }
+}
+.icon-material-blur_on {
+  &:before {
+    content: $icon-material-blur_on; 
+  }
+}
+.icon-material-class {
+  &:before {
+    content: $icon-material-class; 
+  }
+}
+.icon-material-turned_in {
+  &:before {
+    content: $icon-material-turned_in; 
+  }
+}
+.icon-material-turned_in_not {
+  &:before {
+    content: $icon-material-turned_in_not; 
+  }
+}
+.icon-material-border_all {
+  &:before {
+    content: $icon-material-border_all; 
+  }
+}
+.icon-material-border_bottom {
+  &:before {
+    content: $icon-material-border_bottom; 
+  }
+}
+.icon-material-border_clear {
+  &:before {
+    content: $icon-material-border_clear; 
+  }
+}
+.icon-material-border_color {
+  &:before {
+    content: $icon-material-border_color; 
+  }
+}
+.icon-material-border_horizontal {
+  &:before {
+    content: $icon-material-border_horizontal; 
+  }
+}
+.icon-material-border_inner {
+  &:before {
+    content: $icon-material-border_inner; 
+  }
+}
+.icon-material-border_left {
+  &:before {
+    content: $icon-material-border_left; 
+  }
+}
+.icon-material-border_outer {
+  &:before {
+    content: $icon-material-border_outer; 
+  }
+}
+.icon-material-border_right {
+  &:before {
+    content: $icon-material-border_right; 
+  }
+}
+.icon-material-border_style {
+  &:before {
+    content: $icon-material-border_style; 
+  }
+}
+.icon-material-border_top {
+  &:before {
+    content: $icon-material-border_top; 
+  }
+}
+.icon-material-border_vertical {
+  &:before {
+    content: $icon-material-border_vertical; 
+  }
+}
+.icon-material-branding_watermark {
+  &:before {
+    content: $icon-material-branding_watermark; 
+  }
+}
+.icon-material-brightness_1 {
+  &:before {
+    content: $icon-material-brightness_1; 
+  }
+}
+.icon-material-brightness_2 {
+  &:before {
+    content: $icon-material-brightness_2; 
+  }
+}
+.icon-material-brightness_3 {
+  &:before {
+    content: $icon-material-brightness_3; 
+  }
+}
+.icon-material-brightness_4 {
+  &:before {
+    content: $icon-material-brightness_4; 
+  }
+}
+.icon-material-brightness_low {
+  &:before {
+    content: $icon-material-brightness_low; 
+  }
+}
+.icon-material-brightness_medium {
+  &:before {
+    content: $icon-material-brightness_medium; 
+  }
+}
+.icon-material-brightness_high {
+  &:before {
+    content: $icon-material-brightness_high; 
+  }
+}
+.icon-material-brightness_auto {
+  &:before {
+    content: $icon-material-brightness_auto; 
+  }
+}
+.icon-material-broken_image {
+  &:before {
+    content: $icon-material-broken_image; 
+  }
+}
+.icon-material-brush {
+  &:before {
+    content: $icon-material-brush; 
+  }
+}
+.icon-material-bubble_chart {
+  &:before {
+    content: $icon-material-bubble_chart; 
+  }
+}
+.icon-material-bug_report {
+  &:before {
+    content: $icon-material-bug_report; 
+  }
+}
+.icon-material-build {
+  &:before {
+    content: $icon-material-build; 
+  }
+}
+.icon-material-burst_mode {
+  &:before {
+    content: $icon-material-burst_mode; 
+  }
+}
+.icon-material-domain {
+  &:before {
+    content: $icon-material-domain; 
+  }
+}
+.icon-material-business_center {
+  &:before {
+    content: $icon-material-business_center; 
+  }
+}
+.icon-material-cached {
+  &:before {
+    content: $icon-material-cached; 
+  }
+}
+.icon-material-cake {
+  &:before {
+    content: $icon-material-cake; 
+  }
+}
+.icon-material-phone {
+  &:before {
+    content: $icon-material-phone; 
+  }
+}
+.icon-material-call_end {
+  &:before {
+    content: $icon-material-call_end; 
+  }
+}
+.icon-material-call_made {
+  &:before {
+    content: $icon-material-call_made; 
+  }
+}
+.icon-material-merge_type {
+  &:before {
+    content: $icon-material-merge_type; 
+  }
+}
+.icon-material-call_missed {
+  &:before {
+    content: $icon-material-call_missed; 
+  }
+}
+.icon-material-call_missed_outgoing {
+  &:before {
+    content: $icon-material-call_missed_outgoing; 
+  }
+}
+.icon-material-call_received {
+  &:before {
+    content: $icon-material-call_received; 
+  }
+}
+.icon-material-call_split {
+  &:before {
+    content: $icon-material-call_split; 
+  }
+}
+.icon-material-call_to_action {
+  &:before {
+    content: $icon-material-call_to_action; 
+  }
+}
+.icon-material-camera {
+  &:before {
+    content: $icon-material-camera; 
+  }
+}
+.icon-material-photo_camera {
+  &:before {
+    content: $icon-material-photo_camera; 
+  }
+}
+.icon-material-camera_enhance {
+  &:before {
+    content: $icon-material-camera_enhance; 
+  }
+}
+.icon-material-camera_front {
+  &:before {
+    content: $icon-material-camera_front; 
+  }
+}
+.icon-material-camera_rear {
+  &:before {
+    content: $icon-material-camera_rear; 
+  }
+}
+.icon-material-camera_roll {
+  &:before {
+    content: $icon-material-camera_roll; 
+  }
+}
+.icon-material-cancel {
+  &:before {
+    content: $icon-material-cancel; 
+  }
+}
+.icon-material-redeem {
+  &:before {
+    content: $icon-material-redeem; 
+  }
+}
+.icon-material-card_membership {
+  &:before {
+    content: $icon-material-card_membership; 
+  }
+}
+.icon-material-card_travel {
+  &:before {
+    content: $icon-material-card_travel; 
+  }
+}
+.icon-material-casino {
+  &:before {
+    content: $icon-material-casino; 
+  }
+}
+.icon-material-cast {
+  &:before {
+    content: $icon-material-cast; 
+  }
+}
+.icon-material-cast_connected {
+  &:before {
+    content: $icon-material-cast_connected; 
+  }
+}
+.icon-material-center_focus_strong {
+  &:before {
+    content: $icon-material-center_focus_strong; 
+  }
+}
+.icon-material-center_focus_weak {
+  &:before {
+    content: $icon-material-center_focus_weak; 
+  }
+}
+.icon-material-change_history {
+  &:before {
+    content: $icon-material-change_history; 
+  }
+}
+.icon-material-chat {
+  &:before {
+    content: $icon-material-chat; 
+  }
+}
+.icon-material-chat_bubble {
+  &:before {
+    content: $icon-material-chat_bubble; 
+  }
+}
+.icon-material-chat_bubble_outline {
+  &:before {
+    content: $icon-material-chat_bubble_outline; 
+  }
+}
+.icon-material-check {
+  &:before {
+    content: $icon-material-check; 
+  }
+}
+.icon-material-check_box {
+  &:before {
+    content: $icon-material-check_box; 
+  }
+}
+.icon-material-check_box_outline_blank {
+  &:before {
+    content: $icon-material-check_box_outline_blank; 
+  }
+}
+.icon-material-check_circle {
+  &:before {
+    content: $icon-material-check_circle; 
+  }
+}
+.icon-material-navigate_before {
+  &:before {
+    content: $icon-material-navigate_before; 
+  }
+}
+.icon-material-navigate_next {
+  &:before {
+    content: $icon-material-navigate_next; 
+  }
+}
+.icon-material-child_care {
+  &:before {
+    content: $icon-material-child_care; 
+  }
+}
+.icon-material-child_friendly {
+  &:before {
+    content: $icon-material-child_friendly; 
+  }
+}
+.icon-material-chrome_reader_mode {
+  &:before {
+    content: $icon-material-chrome_reader_mode; 
+  }
+}
+.icon-material-close {
+  &:before {
+    content: $icon-material-close; 
+  }
+}
+.icon-material-clear_all {
+  &:before {
+    content: $icon-material-clear_all; 
+  }
+}
+.icon-material-closed_caption {
+  &:before {
+    content: $icon-material-closed_caption; 
+  }
+}
+.icon-material-wb_cloudy {
+  &:before {
+    content: $icon-material-wb_cloudy; 
+  }
+}
+.icon-material-cloud_circle {
+  &:before {
+    content: $icon-material-cloud_circle; 
+  }
+}
+.icon-material-cloud_done {
+  &:before {
+    content: $icon-material-cloud_done; 
+  }
+}
+.icon-material-cloud_download {
+  &:before {
+    content: $icon-material-cloud_download; 
+  }
+}
+.icon-material-cloud_off {
+  &:before {
+    content: $icon-material-cloud_off; 
+  }
+}
+.icon-material-cloud_queue {
+  &:before {
+    content: $icon-material-cloud_queue; 
+  }
+}
+.icon-material-code {
+  &:before {
+    content: $icon-material-code; 
+  }
+}
+.icon-material-photo_library {
+  &:before {
+    content: $icon-material-photo_library; 
+  }
+}
+.icon-material-collections_bookmark {
+  &:before {
+    content: $icon-material-collections_bookmark; 
+  }
+}
+.icon-material-palette {
+  &:before {
+    content: $icon-material-palette; 
+  }
+}
+.icon-material-colorize {
+  &:before {
+    content: $icon-material-colorize; 
+  }
+}
+.icon-material-comment {
+  &:before {
+    content: $icon-material-comment; 
+  }
+}
+.icon-material-compare {
+  &:before {
+    content: $icon-material-compare; 
+  }
+}
+.icon-material-compare_arrows {
+  &:before {
+    content: $icon-material-compare_arrows; 
+  }
+}
+.icon-material-laptop {
+  &:before {
+    content: $icon-material-laptop; 
+  }
+}
+.icon-material-confirmation_number {
+  &:before {
+    content: $icon-material-confirmation_number; 
+  }
+}
+.icon-material-contact_mail {
+  &:before {
+    content: $icon-material-contact_mail; 
+  }
+}
+.icon-material-contact_phone {
+  &:before {
+    content: $icon-material-contact_phone; 
+  }
+}
+.icon-material-contacts {
+  &:before {
+    content: $icon-material-contacts; 
+  }
+}
+.icon-material-content_copy {
+  &:before {
+    content: $icon-material-content_copy; 
+  }
+}
+.icon-material-content_cut {
+  &:before {
+    content: $icon-material-content_cut; 
+  }
+}
+.icon-material-content_paste {
+  &:before {
+    content: $icon-material-content_paste; 
+  }
+}
+.icon-material-control_point_duplicate {
+  &:before {
+    content: $icon-material-control_point_duplicate; 
+  }
+}
+.icon-material-copyright {
+  &:before {
+    content: $icon-material-copyright; 
+  }
+}
+.icon-material-mode_edit {
+  &:before {
+    content: $icon-material-mode_edit; 
+  }
+}
+.icon-material-create_new_folder {
+  &:before {
+    content: $icon-material-create_new_folder; 
+  }
+}
+.icon-material-payment {
+  &:before {
+    content: $icon-material-payment; 
+  }
+}
+.icon-material-crop {
+  &:before {
+    content: $icon-material-crop; 
+  }
+}
+.icon-material-crop_16_9 {
+  &:before {
+    content: $icon-material-crop_16_9; 
+  }
+}
+.icon-material-crop_3_2 {
+  &:before {
+    content: $icon-material-crop_3_2; 
+  }
+}
+.icon-material-crop_landscape {
+  &:before {
+    content: $icon-material-crop_landscape; 
+  }
+}
+.icon-material-crop_7_5 {
+  &:before {
+    content: $icon-material-crop_7_5; 
+  }
+}
+.icon-material-crop_din {
+  &:before {
+    content: $icon-material-crop_din; 
+  }
+}
+.icon-material-crop_free {
+  &:before {
+    content: $icon-material-crop_free; 
+  }
+}
+.icon-material-crop_original {
+  &:before {
+    content: $icon-material-crop_original; 
+  }
+}
+.icon-material-crop_portrait {
+  &:before {
+    content: $icon-material-crop_portrait; 
+  }
+}
+.icon-material-crop_rotate {
+  &:before {
+    content: $icon-material-crop_rotate; 
+  }
+}
+.icon-material-crop_square {
+  &:before {
+    content: $icon-material-crop_square; 
+  }
+}
+.icon-material-dashboard {
+  &:before {
+    content: $icon-material-dashboard; 
+  }
+}
+.icon-material-data_usage {
+  &:before {
+    content: $icon-material-data_usage; 
+  }
+}
+.icon-material-date_range {
+  &:before {
+    content: $icon-material-date_range; 
+  }
+}
+.icon-material-dehaze {
+  &:before {
+    content: $icon-material-dehaze; 
+  }
+}
+.icon-material-delete {
+  &:before {
+    content: $icon-material-delete; 
+  }
+}
+.icon-material-delete_forever {
+  &:before {
+    content: $icon-material-delete_forever; 
+  }
+}
+.icon-material-delete_sweep {
+  &:before {
+    content: $icon-material-delete_sweep; 
+  }
+}
+.icon-material-description {
+  &:before {
+    content: $icon-material-description; 
+  }
+}
+.icon-material-desktop_mac {
+  &:before {
+    content: $icon-material-desktop_mac; 
+  }
+}
+.icon-material-desktop_windows {
+  &:before {
+    content: $icon-material-desktop_windows; 
+  }
+}
+.icon-material-details {
+  &:before {
+    content: $icon-material-details; 
+  }
+}
+.icon-material-developer_board {
+  &:before {
+    content: $icon-material-developer_board; 
+  }
+}
+.icon-material-developer_mode {
+  &:before {
+    content: $icon-material-developer_mode; 
+  }
+}
+.icon-material-device_hub {
+  &:before {
+    content: $icon-material-device_hub; 
+  }
+}
+.icon-material-phonelink {
+  &:before {
+    content: $icon-material-phonelink; 
+  }
+}
+.icon-material-devices_other {
+  &:before {
+    content: $icon-material-devices_other; 
+  }
+}
+.icon-material-dialer_sip {
+  &:before {
+    content: $icon-material-dialer_sip; 
+  }
+}
+.icon-material-dialpad {
+  &:before {
+    content: $icon-material-dialpad; 
+  }
+}
+.icon-material-directions {
+  &:before {
+    content: $icon-material-directions; 
+  }
+}
+.icon-material-directions_bike {
+  &:before {
+    content: $icon-material-directions_bike; 
+  }
+}
+.icon-material-directions_boat {
+  &:before {
+    content: $icon-material-directions_boat; 
+  }
+}
+.icon-material-directions_bus {
+  &:before {
+    content: $icon-material-directions_bus; 
+  }
+}
+.icon-material-directions_car {
+  &:before {
+    content: $icon-material-directions_car; 
+  }
+}
+.icon-material-directions_railway {
+  &:before {
+    content: $icon-material-directions_railway; 
+  }
+}
+.icon-material-directions_run {
+  &:before {
+    content: $icon-material-directions_run; 
+  }
+}
+.icon-material-directions_transit {
+  &:before {
+    content: $icon-material-directions_transit; 
+  }
+}
+.icon-material-directions_walk {
+  &:before {
+    content: $icon-material-directions_walk; 
+  }
+}
+.icon-material-disc_full {
+  &:before {
+    content: $icon-material-disc_full; 
+  }
+}
+.icon-material-dns {
+  &:before {
+    content: $icon-material-dns; 
+  }
+}
+.icon-material-not_interested {
+  &:before {
+    content: $icon-material-not_interested; 
+  }
+}
+.icon-material-do_not_disturb_alt {
+  &:before {
+    content: $icon-material-do_not_disturb_alt; 
+  }
+}
+.icon-material-do_not_disturb_off {
+  &:before {
+    content: $icon-material-do_not_disturb_off; 
+  }
+}
+.icon-material-remove_circle {
+  &:before {
+    content: $icon-material-remove_circle; 
+  }
+}
+.icon-material-dock {
+  &:before {
+    content: $icon-material-dock; 
+  }
+}
+.icon-material-done {
+  &:before {
+    content: $icon-material-done; 
+  }
+}
+.icon-material-done_all {
+  &:before {
+    content: $icon-material-done_all; 
+  }
+}
+.icon-material-donut_large {
+  &:before {
+    content: $icon-material-donut_large; 
+  }
+}
+.icon-material-donut_small {
+  &:before {
+    content: $icon-material-donut_small; 
+  }
+}
+.icon-material-drafts {
+  &:before {
+    content: $icon-material-drafts; 
+  }
+}
+.icon-material-drag_handle {
+  &:before {
+    content: $icon-material-drag_handle; 
+  }
+}
+.icon-material-time_to_leave {
+  &:before {
+    content: $icon-material-time_to_leave; 
+  }
+}
+.icon-material-dvr {
+  &:before {
+    content: $icon-material-dvr; 
+  }
+}
+.icon-material-edit_location {
+  &:before {
+    content: $icon-material-edit_location; 
+  }
+}
+.icon-material-eject {
+  &:before {
+    content: $icon-material-eject; 
+  }
+}
+.icon-material-markunread {
+  &:before {
+    content: $icon-material-markunread; 
+  }
+}
+.icon-material-enhanced_encryption {
+  &:before {
+    content: $icon-material-enhanced_encryption; 
+  }
+}
+.icon-material-equalizer {
+  &:before {
+    content: $icon-material-equalizer; 
+  }
+}
+.icon-material-error {
+  &:before {
+    content: $icon-material-error; 
+  }
+}
+.icon-material-error_outline {
+  &:before {
+    content: $icon-material-error_outline; 
+  }
+}
+.icon-material-euro_symbol {
+  &:before {
+    content: $icon-material-euro_symbol; 
+  }
+}
+.icon-material-ev_station {
+  &:before {
+    content: $icon-material-ev_station; 
+  }
+}
+.icon-material-insert_invitation {
+  &:before {
+    content: $icon-material-insert_invitation; 
+  }
+}
+.icon-material-event_available {
+  &:before {
+    content: $icon-material-event_available; 
+  }
+}
+.icon-material-event_busy {
+  &:before {
+    content: $icon-material-event_busy; 
+  }
+}
+.icon-material-event_note {
+  &:before {
+    content: $icon-material-event_note; 
+  }
+}
+.icon-material-event_seat {
+  &:before {
+    content: $icon-material-event_seat; 
+  }
+}
+.icon-material-exit_to_app {
+  &:before {
+    content: $icon-material-exit_to_app; 
+  }
+}
+.icon-material-expand_less {
+  &:before {
+    content: $icon-material-expand_less; 
+  }
+}
+.icon-material-expand_more {
+  &:before {
+    content: $icon-material-expand_more; 
+  }
+}
+.icon-material-explicit {
+  &:before {
+    content: $icon-material-explicit; 
+  }
+}
+.icon-material-explore {
+  &:before {
+    content: $icon-material-explore; 
+  }
+}
+.icon-material-exposure {
+  &:before {
+    content: $icon-material-exposure; 
+  }
+}
+.icon-material-exposure_neg_1 {
+  &:before {
+    content: $icon-material-exposure_neg_1; 
+  }
+}
+.icon-material-exposure_neg_2 {
+  &:before {
+    content: $icon-material-exposure_neg_2; 
+  }
+}
+.icon-material-exposure_plus_1 {
+  &:before {
+    content: $icon-material-exposure_plus_1; 
+  }
+}
+.icon-material-exposure_plus_2 {
+  &:before {
+    content: $icon-material-exposure_plus_2; 
+  }
+}
+.icon-material-exposure_zero {
+  &:before {
+    content: $icon-material-exposure_zero; 
+  }
+}
+.icon-material-extension {
+  &:before {
+    content: $icon-material-extension; 
+  }
+}
+.icon-material-face {
+  &:before {
+    content: $icon-material-face; 
+  }
+}
+.icon-material-fast_forward {
+  &:before {
+    content: $icon-material-fast_forward; 
+  }
+}
+.icon-material-fast_rewind {
+  &:before {
+    content: $icon-material-fast_rewind; 
+  }
+}
+.icon-material-favorite {
+  &:before {
+    content: $icon-material-favorite; 
+  }
+}
+.icon-material-favorite_border {
+  &:before {
+    content: $icon-material-favorite_border; 
+  }
+}
+.icon-material-featured_play_list {
+  &:before {
+    content: $icon-material-featured_play_list; 
+  }
+}
+.icon-material-featured_video {
+  &:before {
+    content: $icon-material-featured_video; 
+  }
+}
+.icon-material-sms_failed {
+  &:before {
+    content: $icon-material-sms_failed; 
+  }
+}
+.icon-material-fiber_dvr {
+  &:before {
+    content: $icon-material-fiber_dvr; 
+  }
+}
+.icon-material-fiber_manual_record {
+  &:before {
+    content: $icon-material-fiber_manual_record; 
+  }
+}
+.icon-material-fiber_new {
+  &:before {
+    content: $icon-material-fiber_new; 
+  }
+}
+.icon-material-fiber_pin {
+  &:before {
+    content: $icon-material-fiber_pin; 
+  }
+}
+.icon-material-fiber_smart_record {
+  &:before {
+    content: $icon-material-fiber_smart_record; 
+  }
+}
+.icon-material-get_app {
+  &:before {
+    content: $icon-material-get_app; 
+  }
+}
+.icon-material-file_upload {
+  &:before {
+    content: $icon-material-file_upload; 
+  }
+}
+.icon-material-filter {
+  &:before {
+    content: $icon-material-filter; 
+  }
+}
+.icon-material-filter_1 {
+  &:before {
+    content: $icon-material-filter_1; 
+  }
+}
+.icon-material-filter_2 {
+  &:before {
+    content: $icon-material-filter_2; 
+  }
+}
+.icon-material-filter_3 {
+  &:before {
+    content: $icon-material-filter_3; 
+  }
+}
+.icon-material-filter_4 {
+  &:before {
+    content: $icon-material-filter_4; 
+  }
+}
+.icon-material-filter_5 {
+  &:before {
+    content: $icon-material-filter_5; 
+  }
+}
+.icon-material-filter_6 {
+  &:before {
+    content: $icon-material-filter_6; 
+  }
+}
+.icon-material-filter_7 {
+  &:before {
+    content: $icon-material-filter_7; 
+  }
+}
+.icon-material-filter_8 {
+  &:before {
+    content: $icon-material-filter_8; 
+  }
+}
+.icon-material-filter_9 {
+  &:before {
+    content: $icon-material-filter_9; 
+  }
+}
+.icon-material-filter_9_plus {
+  &:before {
+    content: $icon-material-filter_9_plus; 
+  }
+}
+.icon-material-filter_b_and_w {
+  &:before {
+    content: $icon-material-filter_b_and_w; 
+  }
+}
+.icon-material-filter_center_focus {
+  &:before {
+    content: $icon-material-filter_center_focus; 
+  }
+}
+.icon-material-filter_drama {
+  &:before {
+    content: $icon-material-filter_drama; 
+  }
+}
+.icon-material-filter_frames {
+  &:before {
+    content: $icon-material-filter_frames; 
+  }
+}
+.icon-material-terrain {
+  &:before {
+    content: $icon-material-terrain; 
+  }
+}
+.icon-material-filter_list {
+  &:before {
+    content: $icon-material-filter_list; 
+  }
+}
+.icon-material-filter_none {
+  &:before {
+    content: $icon-material-filter_none; 
+  }
+}
+.icon-material-filter_tilt_shift {
+  &:before {
+    content: $icon-material-filter_tilt_shift; 
+  }
+}
+.icon-material-filter_vintage {
+  &:before {
+    content: $icon-material-filter_vintage; 
+  }
+}
+.icon-material-find_in_page {
+  &:before {
+    content: $icon-material-find_in_page; 
+  }
+}
+.icon-material-find_replace {
+  &:before {
+    content: $icon-material-find_replace; 
+  }
+}
+.icon-material-fingerprint {
+  &:before {
+    content: $icon-material-fingerprint; 
+  }
+}
+.icon-material-first_page {
+  &:before {
+    content: $icon-material-first_page; 
+  }
+}
+.icon-material-fitness_center {
+  &:before {
+    content: $icon-material-fitness_center; 
+  }
+}
+.icon-material-flare {
+  &:before {
+    content: $icon-material-flare; 
+  }
+}
+.icon-material-flash_auto {
+  &:before {
+    content: $icon-material-flash_auto; 
+  }
+}
+.icon-material-flash_off {
+  &:before {
+    content: $icon-material-flash_off; 
+  }
+}
+.icon-material-flash_on {
+  &:before {
+    content: $icon-material-flash_on; 
+  }
+}
+.icon-material-flight_land {
+  &:before {
+    content: $icon-material-flight_land; 
+  }
+}
+.icon-material-flight_takeoff {
+  &:before {
+    content: $icon-material-flight_takeoff; 
+  }
+}
+.icon-material-flip {
+  &:before {
+    content: $icon-material-flip; 
+  }
+}
+.icon-material-flip_to_back {
+  &:before {
+    content: $icon-material-flip_to_back; 
+  }
+}
+.icon-material-flip_to_front {
+  &:before {
+    content: $icon-material-flip_to_front; 
+  }
+}
+.icon-material-folder {
+  &:before {
+    content: $icon-material-folder; 
+  }
+}
+.icon-material-folder_open {
+  &:before {
+    content: $icon-material-folder_open; 
+  }
+}
+.icon-material-folder_shared {
+  &:before {
+    content: $icon-material-folder_shared; 
+  }
+}
+.icon-material-folder_special {
+  &:before {
+    content: $icon-material-folder_special; 
+  }
+}
+.icon-material-font_download {
+  &:before {
+    content: $icon-material-font_download; 
+  }
+}
+.icon-material-format_align_center {
+  &:before {
+    content: $icon-material-format_align_center; 
+  }
+}
+.icon-material-format_align_justify {
+  &:before {
+    content: $icon-material-format_align_justify; 
+  }
+}
+.icon-material-format_align_left {
+  &:before {
+    content: $icon-material-format_align_left; 
+  }
+}
+.icon-material-format_align_right {
+  &:before {
+    content: $icon-material-format_align_right; 
+  }
+}
+.icon-material-format_bold {
+  &:before {
+    content: $icon-material-format_bold; 
+  }
+}
+.icon-material-format_clear {
+  &:before {
+    content: $icon-material-format_clear; 
+  }
+}
+.icon-material-format_color_fill {
+  &:before {
+    content: $icon-material-format_color_fill; 
+  }
+}
+.icon-material-format_color_reset {
+  &:before {
+    content: $icon-material-format_color_reset; 
+  }
+}
+.icon-material-format_color_text {
+  &:before {
+    content: $icon-material-format_color_text; 
+  }
+}
+.icon-material-format_indent_decrease {
+  &:before {
+    content: $icon-material-format_indent_decrease; 
+  }
+}
+.icon-material-format_indent_increase {
+  &:before {
+    content: $icon-material-format_indent_increase; 
+  }
+}
+.icon-material-format_italic {
+  &:before {
+    content: $icon-material-format_italic; 
+  }
+}
+.icon-material-format_line_spacing {
+  &:before {
+    content: $icon-material-format_line_spacing; 
+  }
+}
+.icon-material-format_list_bulleted {
+  &:before {
+    content: $icon-material-format_list_bulleted; 
+  }
+}
+.icon-material-format_list_numbered {
+  &:before {
+    content: $icon-material-format_list_numbered; 
+  }
+}
+.icon-material-format_paint {
+  &:before {
+    content: $icon-material-format_paint; 
+  }
+}
+.icon-material-format_quote {
+  &:before {
+    content: $icon-material-format_quote; 
+  }
+}
+.icon-material-format_shapes {
+  &:before {
+    content: $icon-material-format_shapes; 
+  }
+}
+.icon-material-format_size {
+  &:before {
+    content: $icon-material-format_size; 
+  }
+}
+.icon-material-format_strikethrough {
+  &:before {
+    content: $icon-material-format_strikethrough; 
+  }
+}
+.icon-material-format_textdirection_l_to_r {
+  &:before {
+    content: $icon-material-format_textdirection_l_to_r; 
+  }
+}
+.icon-material-format_textdirection_r_to_l {
+  &:before {
+    content: $icon-material-format_textdirection_r_to_l; 
+  }
+}
+.icon-material-format_underlined {
+  &:before {
+    content: $icon-material-format_underlined; 
+  }
+}
+.icon-material-question_answer {
+  &:before {
+    content: $icon-material-question_answer; 
+  }
+}
+.icon-material-forward {
+  &:before {
+    content: $icon-material-forward; 
+  }
+}
+.icon-material-forward_10 {
+  &:before {
+    content: $icon-material-forward_10; 
+  }
+}
+.icon-material-forward_30 {
+  &:before {
+    content: $icon-material-forward_30; 
+  }
+}
+.icon-material-forward_5 {
+  &:before {
+    content: $icon-material-forward_5; 
+  }
+}
+.icon-material-free_breakfast {
+  &:before {
+    content: $icon-material-free_breakfast; 
+  }
+}
+.icon-material-fullscreen {
+  &:before {
+    content: $icon-material-fullscreen; 
+  }
+}
+.icon-material-fullscreen_exit {
+  &:before {
+    content: $icon-material-fullscreen_exit; 
+  }
+}
+.icon-material-functions {
+  &:before {
+    content: $icon-material-functions; 
+  }
+}
+.icon-material-g_translate {
+  &:before {
+    content: $icon-material-g_translate; 
+  }
+}
+.icon-material-games {
+  &:before {
+    content: $icon-material-games; 
+  }
+}
+.icon-material-gavel {
+  &:before {
+    content: $icon-material-gavel; 
+  }
+}
+.icon-material-gesture {
+  &:before {
+    content: $icon-material-gesture; 
+  }
+}
+.icon-material-gif {
+  &:before {
+    content: $icon-material-gif; 
+  }
+}
+.icon-material-goat {
+  &:before {
+    content: $icon-material-goat; 
+  }
+}
+.icon-material-golf_course {
+  &:before {
+    content: $icon-material-golf_course; 
+  }
+}
+.icon-material-my_location {
+  &:before {
+    content: $icon-material-my_location; 
+  }
+}
+.icon-material-location_searching {
+  &:before {
+    content: $icon-material-location_searching; 
+  }
+}
+.icon-material-location_disabled {
+  &:before {
+    content: $icon-material-location_disabled; 
+  }
+}
+.icon-material-star {
+  &:before {
+    content: $icon-material-star; 
+  }
+}
+.icon-material-gradient {
+  &:before {
+    content: $icon-material-gradient; 
+  }
+}
+.icon-material-grain {
+  &:before {
+    content: $icon-material-grain; 
+  }
+}
+.icon-material-graphic_eq {
+  &:before {
+    content: $icon-material-graphic_eq; 
+  }
+}
+.icon-material-grid_off {
+  &:before {
+    content: $icon-material-grid_off; 
+  }
+}
+.icon-material-grid_on {
+  &:before {
+    content: $icon-material-grid_on; 
+  }
+}
+.icon-material-people {
+  &:before {
+    content: $icon-material-people; 
+  }
+}
+.icon-material-group_add {
+  &:before {
+    content: $icon-material-group_add; 
+  }
+}
+.icon-material-group_work {
+  &:before {
+    content: $icon-material-group_work; 
+  }
+}
+.icon-material-hd {
+  &:before {
+    content: $icon-material-hd; 
+  }
+}
+.icon-material-hdr_off {
+  &:before {
+    content: $icon-material-hdr_off; 
+  }
+}
+.icon-material-hdr_on {
+  &:before {
+    content: $icon-material-hdr_on; 
+  }
+}
+.icon-material-hdr_strong {
+  &:before {
+    content: $icon-material-hdr_strong; 
+  }
+}
+.icon-material-hdr_weak {
+  &:before {
+    content: $icon-material-hdr_weak; 
+  }
+}
+.icon-material-headset {
+  &:before {
+    content: $icon-material-headset; 
+  }
+}
+.icon-material-headset_mic {
+  &:before {
+    content: $icon-material-headset_mic; 
+  }
+}
+.icon-material-healing {
+  &:before {
+    content: $icon-material-healing; 
+  }
+}
+.icon-material-hearing {
+  &:before {
+    content: $icon-material-hearing; 
+  }
+}
+.icon-material-help {
+  &:before {
+    content: $icon-material-help; 
+  }
+}
+.icon-material-help_outline {
+  &:before {
+    content: $icon-material-help_outline; 
+  }
+}
+.icon-material-high_quality {
+  &:before {
+    content: $icon-material-high_quality; 
+  }
+}
+.icon-material-highlight {
+  &:before {
+    content: $icon-material-highlight; 
+  }
+}
+.icon-material-highlight_off {
+  &:before {
+    content: $icon-material-highlight_off; 
+  }
+}
+.icon-material-restore {
+  &:before {
+    content: $icon-material-restore; 
+  }
+}
+.icon-material-home {
+  &:before {
+    content: $icon-material-home; 
+  }
+}
+.icon-material-hot_tub {
+  &:before {
+    content: $icon-material-hot_tub; 
+  }
+}
+.icon-material-local_hotel {
+  &:before {
+    content: $icon-material-local_hotel; 
+  }
+}
+.icon-material-hourglass_empty {
+  &:before {
+    content: $icon-material-hourglass_empty; 
+  }
+}
+.icon-material-hourglass_full {
+  &:before {
+    content: $icon-material-hourglass_full; 
+  }
+}
+.icon-material-http {
+  &:before {
+    content: $icon-material-http; 
+  }
+}
+.icon-material-lock {
+  &:before {
+    content: $icon-material-lock; 
+  }
+}
+.icon-material-photo {
+  &:before {
+    content: $icon-material-photo; 
+  }
+}
+.icon-material-image_aspect_ratio {
+  &:before {
+    content: $icon-material-image_aspect_ratio; 
+  }
+}
+.icon-material-import_contacts {
+  &:before {
+    content: $icon-material-import_contacts; 
+  }
+}
+.icon-material-import_export {
+  &:before {
+    content: $icon-material-import_export; 
+  }
+}
+.icon-material-important_devices {
+  &:before {
+    content: $icon-material-important_devices; 
+  }
+}
+.icon-material-inbox {
+  &:before {
+    content: $icon-material-inbox; 
+  }
+}
+.icon-material-indeterminate_check_box {
+  &:before {
+    content: $icon-material-indeterminate_check_box; 
+  }
+}
+.icon-material-info {
+  &:before {
+    content: $icon-material-info; 
+  }
+}
+.icon-material-info_outline {
+  &:before {
+    content: $icon-material-info_outline; 
+  }
+}
+.icon-material-input {
+  &:before {
+    content: $icon-material-input; 
+  }
+}
+.icon-material-insert_comment {
+  &:before {
+    content: $icon-material-insert_comment; 
+  }
+}
+.icon-material-insert_drive_file {
+  &:before {
+    content: $icon-material-insert_drive_file; 
+  }
+}
+.icon-material-tag_faces {
+  &:before {
+    content: $icon-material-tag_faces; 
+  }
+}
+.icon-material-link {
+  &:before {
+    content: $icon-material-link; 
+  }
+}
+.icon-material-invert_colors {
+  &:before {
+    content: $icon-material-invert_colors; 
+  }
+}
+.icon-material-invert_colors_off {
+  &:before {
+    content: $icon-material-invert_colors_off; 
+  }
+}
+.icon-material-iso {
+  &:before {
+    content: $icon-material-iso; 
+  }
+}
+.icon-material-keyboard {
+  &:before {
+    content: $icon-material-keyboard; 
+  }
+}
+.icon-material-keyboard_arrow_down {
+  &:before {
+    content: $icon-material-keyboard_arrow_down; 
+  }
+}
+.icon-material-keyboard_arrow_left {
+  &:before {
+    content: $icon-material-keyboard_arrow_left; 
+  }
+}
+.icon-material-keyboard_arrow_right {
+  &:before {
+    content: $icon-material-keyboard_arrow_right; 
+  }
+}
+.icon-material-keyboard_arrow_up {
+  &:before {
+    content: $icon-material-keyboard_arrow_up; 
+  }
+}
+.icon-material-keyboard_backspace {
+  &:before {
+    content: $icon-material-keyboard_backspace; 
+  }
+}
+.icon-material-keyboard_capslock {
+  &:before {
+    content: $icon-material-keyboard_capslock; 
+  }
+}
+.icon-material-keyboard_hide {
+  &:before {
+    content: $icon-material-keyboard_hide; 
+  }
+}
+.icon-material-keyboard_return {
+  &:before {
+    content: $icon-material-keyboard_return; 
+  }
+}
+.icon-material-keyboard_tab {
+  &:before {
+    content: $icon-material-keyboard_tab; 
+  }
+}
+.icon-material-keyboard_voice {
+  &:before {
+    content: $icon-material-keyboard_voice; 
+  }
+}
+.icon-material-kitchen {
+  &:before {
+    content: $icon-material-kitchen; 
+  }
+}
+.icon-material-label {
+  &:before {
+    content: $icon-material-label; 
+  }
+}
+.icon-material-label_outline {
+  &:before {
+    content: $icon-material-label_outline; 
+  }
+}
+.icon-material-language {
+  &:before {
+    content: $icon-material-language; 
+  }
+}
+.icon-material-laptop_chromebook {
+  &:before {
+    content: $icon-material-laptop_chromebook; 
+  }
+}
+.icon-material-laptop_mac {
+  &:before {
+    content: $icon-material-laptop_mac; 
+  }
+}
+.icon-material-laptop_windows {
+  &:before {
+    content: $icon-material-laptop_windows; 
+  }
+}
+.icon-material-last_page {
+  &:before {
+    content: $icon-material-last_page; 
+  }
+}
+.icon-material-open_in_new {
+  &:before {
+    content: $icon-material-open_in_new; 
+  }
+}
+.icon-material-layers {
+  &:before {
+    content: $icon-material-layers; 
+  }
+}
+.icon-material-layers_clear {
+  &:before {
+    content: $icon-material-layers_clear; 
+  }
+}
+.icon-material-leak_add {
+  &:before {
+    content: $icon-material-leak_add; 
+  }
+}
+.icon-material-leak_remove {
+  &:before {
+    content: $icon-material-leak_remove; 
+  }
+}
+.icon-material-lens {
+  &:before {
+    content: $icon-material-lens; 
+  }
+}
+.icon-material-library_books {
+  &:before {
+    content: $icon-material-library_books; 
+  }
+}
+.icon-material-library_music {
+  &:before {
+    content: $icon-material-library_music; 
+  }
+}
+.icon-material-lightbulb_outline {
+  &:before {
+    content: $icon-material-lightbulb_outline; 
+  }
+}
+.icon-material-line_style {
+  &:before {
+    content: $icon-material-line_style; 
+  }
+}
+.icon-material-line_weight {
+  &:before {
+    content: $icon-material-line_weight; 
+  }
+}
+.icon-material-linear_scale {
+  &:before {
+    content: $icon-material-linear_scale; 
+  }
+}
+.icon-material-linked_camera {
+  &:before {
+    content: $icon-material-linked_camera; 
+  }
+}
+.icon-material-list {
+  &:before {
+    content: $icon-material-list; 
+  }
+}
+.icon-material-live_help {
+  &:before {
+    content: $icon-material-live_help; 
+  }
+}
+.icon-material-live_tv {
+  &:before {
+    content: $icon-material-live_tv; 
+  }
+}
+.icon-material-local_play {
+  &:before {
+    content: $icon-material-local_play; 
+  }
+}
+.icon-material-local_airport {
+  &:before {
+    content: $icon-material-local_airport; 
+  }
+}
+.icon-material-local_atm {
+  &:before {
+    content: $icon-material-local_atm; 
+  }
+}
+.icon-material-local_bar {
+  &:before {
+    content: $icon-material-local_bar; 
+  }
+}
+.icon-material-local_cafe {
+  &:before {
+    content: $icon-material-local_cafe; 
+  }
+}
+.icon-material-local_car_wash {
+  &:before {
+    content: $icon-material-local_car_wash; 
+  }
+}
+.icon-material-local_convenience_store {
+  &:before {
+    content: $icon-material-local_convenience_store; 
+  }
+}
+.icon-material-restaurant_menu {
+  &:before {
+    content: $icon-material-restaurant_menu; 
+  }
+}
+.icon-material-local_drink {
+  &:before {
+    content: $icon-material-local_drink; 
+  }
+}
+.icon-material-local_florist {
+  &:before {
+    content: $icon-material-local_florist; 
+  }
+}
+.icon-material-local_gas_station {
+  &:before {
+    content: $icon-material-local_gas_station; 
+  }
+}
+.icon-material-shopping_cart {
+  &:before {
+    content: $icon-material-shopping_cart; 
+  }
+}
+.icon-material-local_hospital {
+  &:before {
+    content: $icon-material-local_hospital; 
+  }
+}
+.icon-material-local_laundry_service {
+  &:before {
+    content: $icon-material-local_laundry_service; 
+  }
+}
+.icon-material-local_library {
+  &:before {
+    content: $icon-material-local_library; 
+  }
+}
+.icon-material-local_mall {
+  &:before {
+    content: $icon-material-local_mall; 
+  }
+}
+.icon-material-theaters {
+  &:before {
+    content: $icon-material-theaters; 
+  }
+}
+.icon-material-local_offer {
+  &:before {
+    content: $icon-material-local_offer; 
+  }
+}
+.icon-material-local_parking {
+  &:before {
+    content: $icon-material-local_parking; 
+  }
+}
+.icon-material-local_pharmacy {
+  &:before {
+    content: $icon-material-local_pharmacy; 
+  }
+}
+.icon-material-local_pizza {
+  &:before {
+    content: $icon-material-local_pizza; 
+  }
+}
+.icon-material-print {
+  &:before {
+    content: $icon-material-print; 
+  }
+}
+.icon-material-local_shipping {
+  &:before {
+    content: $icon-material-local_shipping; 
+  }
+}
+.icon-material-local_taxi {
+  &:before {
+    content: $icon-material-local_taxi; 
+  }
+}
+.icon-material-location_city {
+  &:before {
+    content: $icon-material-location_city; 
+  }
+}
+.icon-material-location_off {
+  &:before {
+    content: $icon-material-location_off; 
+  }
+}
+.icon-material-room {
+  &:before {
+    content: $icon-material-room; 
+  }
+}
+.icon-material-lock_open {
+  &:before {
+    content: $icon-material-lock_open; 
+  }
+}
+.icon-material-lock_outline {
+  &:before {
+    content: $icon-material-lock_outline; 
+  }
+}
+.icon-material-looks {
+  &:before {
+    content: $icon-material-looks; 
+  }
+}
+.icon-material-looks_3 {
+  &:before {
+    content: $icon-material-looks_3; 
+  }
+}
+.icon-material-looks_4 {
+  &:before {
+    content: $icon-material-looks_4; 
+  }
+}
+.icon-material-looks_5 {
+  &:before {
+    content: $icon-material-looks_5; 
+  }
+}
+.icon-material-looks_6 {
+  &:before {
+    content: $icon-material-looks_6; 
+  }
+}
+.icon-material-looks_one {
+  &:before {
+    content: $icon-material-looks_one; 
+  }
+}
+.icon-material-looks_two {
+  &:before {
+    content: $icon-material-looks_two; 
+  }
+}
+.icon-material-sync {
+  &:before {
+    content: $icon-material-sync; 
+  }
+}
+.icon-material-loupe {
+  &:before {
+    content: $icon-material-loupe; 
+  }
+}
+.icon-material-low_priority {
+  &:before {
+    content: $icon-material-low_priority; 
+  }
+}
+.icon-material-loyalty {
+  &:before {
+    content: $icon-material-loyalty; 
+  }
+}
+.icon-material-mail_outline {
+  &:before {
+    content: $icon-material-mail_outline; 
+  }
+}
+.icon-material-map {
+  &:before {
+    content: $icon-material-map; 
+  }
+}
+.icon-material-markunread_mailbox {
+  &:before {
+    content: $icon-material-markunread_mailbox; 
+  }
+}
+.icon-material-memory {
+  &:before {
+    content: $icon-material-memory; 
+  }
+}
+.icon-material-menu {
+  &:before {
+    content: $icon-material-menu; 
+  }
+}
+.icon-material-message {
+  &:before {
+    content: $icon-material-message; 
+  }
+}
+.icon-material-mic {
+  &:before {
+    content: $icon-material-mic; 
+  }
+}
+.icon-material-mic_none {
+  &:before {
+    content: $icon-material-mic_none; 
+  }
+}
+.icon-material-mic_off {
+  &:before {
+    content: $icon-material-mic_off; 
+  }
+}
+.icon-material-mms {
+  &:before {
+    content: $icon-material-mms; 
+  }
+}
+.icon-material-mode_comment {
+  &:before {
+    content: $icon-material-mode_comment; 
+  }
+}
+.icon-material-monetization_on {
+  &:before {
+    content: $icon-material-monetization_on; 
+  }
+}
+.icon-material-money_off {
+  &:before {
+    content: $icon-material-money_off; 
+  }
+}
+.icon-material-monochrome_photos {
+  &:before {
+    content: $icon-material-monochrome_photos; 
+  }
+}
+.icon-material-mood_bad {
+  &:before {
+    content: $icon-material-mood_bad; 
+  }
+}
+.icon-material-more {
+  &:before {
+    content: $icon-material-more; 
+  }
+}
+.icon-material-more_horiz {
+  &:before {
+    content: $icon-material-more_horiz; 
+  }
+}
+.icon-material-more_vert {
+  &:before {
+    content: $icon-material-more_vert; 
+  }
+}
+.icon-material-motorcycle {
+  &:before {
+    content: $icon-material-motorcycle; 
+  }
+}
+.icon-material-mouse {
+  &:before {
+    content: $icon-material-mouse; 
+  }
+}
+.icon-material-move_to_inbox {
+  &:before {
+    content: $icon-material-move_to_inbox; 
+  }
+}
+.icon-material-movie_creation {
+  &:before {
+    content: $icon-material-movie_creation; 
+  }
+}
+.icon-material-movie_filter {
+  &:before {
+    content: $icon-material-movie_filter; 
+  }
+}
+.icon-material-multiline_chart {
+  &:before {
+    content: $icon-material-multiline_chart; 
+  }
+}
+.icon-material-music_note {
+  &:before {
+    content: $icon-material-music_note; 
+  }
+}
+.icon-material-music_video {
+  &:before {
+    content: $icon-material-music_video; 
+  }
+}
+.icon-material-nature {
+  &:before {
+    content: $icon-material-nature; 
+  }
+}
+.icon-material-nature_people {
+  &:before {
+    content: $icon-material-nature_people; 
+  }
+}
+.icon-material-navigation {
+  &:before {
+    content: $icon-material-navigation; 
+  }
+}
+.icon-material-near_me {
+  &:before {
+    content: $icon-material-near_me; 
+  }
+}
+.icon-material-network_cell {
+  &:before {
+    content: $icon-material-network_cell; 
+  }
+}
+.icon-material-network_check {
+  &:before {
+    content: $icon-material-network_check; 
+  }
+}
+.icon-material-network_locked {
+  &:before {
+    content: $icon-material-network_locked; 
+  }
+}
+.icon-material-network_wifi {
+  &:before {
+    content: $icon-material-network_wifi; 
+  }
+}
+.icon-material-new_releases {
+  &:before {
+    content: $icon-material-new_releases; 
+  }
+}
+.icon-material-next_week {
+  &:before {
+    content: $icon-material-next_week; 
+  }
+}
+.icon-material-nfc {
+  &:before {
+    content: $icon-material-nfc; 
+  }
+}
+.icon-material-no_encryption {
+  &:before {
+    content: $icon-material-no_encryption; 
+  }
+}
+.icon-material-signal_cellular_no_sim {
+  &:before {
+    content: $icon-material-signal_cellular_no_sim; 
+  }
+}
+.icon-material-note {
+  &:before {
+    content: $icon-material-note; 
+  }
+}
+.icon-material-note_add {
+  &:before {
+    content: $icon-material-note_add; 
+  }
+}
+.icon-material-notifications {
+  &:before {
+    content: $icon-material-notifications; 
+  }
+}
+.icon-material-notifications_active {
+  &:before {
+    content: $icon-material-notifications_active; 
+  }
+}
+.icon-material-notifications_none {
+  &:before {
+    content: $icon-material-notifications_none; 
+  }
+}
+.icon-material-notifications_off {
+  &:before {
+    content: $icon-material-notifications_off; 
+  }
+}
+.icon-material-notifications_paused {
+  &:before {
+    content: $icon-material-notifications_paused; 
+  }
+}
+.icon-material-offline_pin {
+  &:before {
+    content: $icon-material-offline_pin; 
+  }
+}
+.icon-material-ondemand_video {
+  &:before {
+    content: $icon-material-ondemand_video; 
+  }
+}
+.icon-material-opacity {
+  &:before {
+    content: $icon-material-opacity; 
+  }
+}
+.icon-material-open_in_browser {
+  &:before {
+    content: $icon-material-open_in_browser; 
+  }
+}
+.icon-material-open_with {
+  &:before {
+    content: $icon-material-open_with; 
+  }
+}
+.icon-material-pages {
+  &:before {
+    content: $icon-material-pages; 
+  }
+}
+.icon-material-pageview {
+  &:before {
+    content: $icon-material-pageview; 
+  }
+}
+.icon-material-pan_tool {
+  &:before {
+    content: $icon-material-pan_tool; 
+  }
+}
+.icon-material-panorama {
+  &:before {
+    content: $icon-material-panorama; 
+  }
+}
+.icon-material-radio_button_unchecked {
+  &:before {
+    content: $icon-material-radio_button_unchecked; 
+  }
+}
+.icon-material-panorama_horizontal {
+  &:before {
+    content: $icon-material-panorama_horizontal; 
+  }
+}
+.icon-material-panorama_vertical {
+  &:before {
+    content: $icon-material-panorama_vertical; 
+  }
+}
+.icon-material-panorama_wide_angle {
+  &:before {
+    content: $icon-material-panorama_wide_angle; 
+  }
+}
+.icon-material-party_mode {
+  &:before {
+    content: $icon-material-party_mode; 
+  }
+}
+.icon-material-pause {
+  &:before {
+    content: $icon-material-pause; 
+  }
+}
+.icon-material-pause_circle_filled {
+  &:before {
+    content: $icon-material-pause_circle_filled; 
+  }
+}
+.icon-material-pause_circle_outline {
+  &:before {
+    content: $icon-material-pause_circle_outline; 
+  }
+}
+.icon-material-people_outline {
+  &:before {
+    content: $icon-material-people_outline; 
+  }
+}
+.icon-material-perm_camera_mic {
+  &:before {
+    content: $icon-material-perm_camera_mic; 
+  }
+}
+.icon-material-perm_contact_calendar {
+  &:before {
+    content: $icon-material-perm_contact_calendar; 
+  }
+}
+.icon-material-perm_data_setting {
+  &:before {
+    content: $icon-material-perm_data_setting; 
+  }
+}
+.icon-material-perm_device_information {
+  &:before {
+    content: $icon-material-perm_device_information; 
+  }
+}
+.icon-material-person_outline {
+  &:before {
+    content: $icon-material-person_outline; 
+  }
+}
+.icon-material-perm_media {
+  &:before {
+    content: $icon-material-perm_media; 
+  }
+}
+.icon-material-perm_phone_msg {
+  &:before {
+    content: $icon-material-perm_phone_msg; 
+  }
+}
+.icon-material-perm_scan_wifi {
+  &:before {
+    content: $icon-material-perm_scan_wifi; 
+  }
+}
+.icon-material-person {
+  &:before {
+    content: $icon-material-person; 
+  }
+}
+.icon-material-person_add {
+  &:before {
+    content: $icon-material-person_add; 
+  }
+}
+.icon-material-person_pin {
+  &:before {
+    content: $icon-material-person_pin; 
+  }
+}
+.icon-material-person_pin_circle {
+  &:before {
+    content: $icon-material-person_pin_circle; 
+  }
+}
+.icon-material-personal_video {
+  &:before {
+    content: $icon-material-personal_video; 
+  }
+}
+.icon-material-pets {
+  &:before {
+    content: $icon-material-pets; 
+  }
+}
+.icon-material-phone_android {
+  &:before {
+    content: $icon-material-phone_android; 
+  }
+}
+.icon-material-phone_bluetooth_speaker {
+  &:before {
+    content: $icon-material-phone_bluetooth_speaker; 
+  }
+}
+.icon-material-phone_forwarded {
+  &:before {
+    content: $icon-material-phone_forwarded; 
+  }
+}
+.icon-material-phone_in_talk {
+  &:before {
+    content: $icon-material-phone_in_talk; 
+  }
+}
+.icon-material-phone_iphone {
+  &:before {
+    content: $icon-material-phone_iphone; 
+  }
+}
+.icon-material-phone_locked {
+  &:before {
+    content: $icon-material-phone_locked; 
+  }
+}
+.icon-material-phone_missed {
+  &:before {
+    content: $icon-material-phone_missed; 
+  }
+}
+.icon-material-phone_paused {
+  &:before {
+    content: $icon-material-phone_paused; 
+  }
+}
+.icon-material-phonelink_erase {
+  &:before {
+    content: $icon-material-phonelink_erase; 
+  }
+}
+.icon-material-phonelink_lock {
+  &:before {
+    content: $icon-material-phonelink_lock; 
+  }
+}
+.icon-material-phonelink_off {
+  &:before {
+    content: $icon-material-phonelink_off; 
+  }
+}
+.icon-material-phonelink_ring {
+  &:before {
+    content: $icon-material-phonelink_ring; 
+  }
+}
+.icon-material-phonelink_setup {
+  &:before {
+    content: $icon-material-phonelink_setup; 
+  }
+}
+.icon-material-photo_album {
+  &:before {
+    content: $icon-material-photo_album; 
+  }
+}
+.icon-material-photo_filter {
+  &:before {
+    content: $icon-material-photo_filter; 
+  }
+}
+.icon-material-photo_size_select_actual {
+  &:before {
+    content: $icon-material-photo_size_select_actual; 
+  }
+}
+.icon-material-photo_size_select_large {
+  &:before {
+    content: $icon-material-photo_size_select_large; 
+  }
+}
+.icon-material-photo_size_select_small {
+  &:before {
+    content: $icon-material-photo_size_select_small; 
+  }
+}
+.icon-material-picture_as_pdf {
+  &:before {
+    content: $icon-material-picture_as_pdf; 
+  }
+}
+.icon-material-picture_in_picture {
+  &:before {
+    content: $icon-material-picture_in_picture; 
+  }
+}
+.icon-material-picture_in_picture_alt {
+  &:before {
+    content: $icon-material-picture_in_picture_alt; 
+  }
+}
+.icon-material-pie_chart {
+  &:before {
+    content: $icon-material-pie_chart; 
+  }
+}
+.icon-material-pie_chart_outlined {
+  &:before {
+    content: $icon-material-pie_chart_outlined; 
+  }
+}
+.icon-material-pin_drop {
+  &:before {
+    content: $icon-material-pin_drop; 
+  }
+}
+.icon-material-play_arrow {
+  &:before {
+    content: $icon-material-play_arrow; 
+  }
+}
+.icon-material-play_circle_filled {
+  &:before {
+    content: $icon-material-play_circle_filled; 
+  }
+}
+.icon-material-play_circle_outline {
+  &:before {
+    content: $icon-material-play_circle_outline; 
+  }
+}
+.icon-material-play_for_work {
+  &:before {
+    content: $icon-material-play_for_work; 
+  }
+}
+.icon-material-playlist_add {
+  &:before {
+    content: $icon-material-playlist_add; 
+  }
+}
+.icon-material-playlist_add_check {
+  &:before {
+    content: $icon-material-playlist_add_check; 
+  }
+}
+.icon-material-playlist_play {
+  &:before {
+    content: $icon-material-playlist_play; 
+  }
+}
+.icon-material-plus_one {
+  &:before {
+    content: $icon-material-plus_one; 
+  }
+}
+.icon-material-polymer {
+  &:before {
+    content: $icon-material-polymer; 
+  }
+}
+.icon-material-pool {
+  &:before {
+    content: $icon-material-pool; 
+  }
+}
+.icon-material-portable_wifi_off {
+  &:before {
+    content: $icon-material-portable_wifi_off; 
+  }
+}
+.icon-material-portrait {
+  &:before {
+    content: $icon-material-portrait; 
+  }
+}
+.icon-material-power {
+  &:before {
+    content: $icon-material-power; 
+  }
+}
+.icon-material-power_input {
+  &:before {
+    content: $icon-material-power_input; 
+  }
+}
+.icon-material-power_settings_new {
+  &:before {
+    content: $icon-material-power_settings_new; 
+  }
+}
+.icon-material-pregnant_woman {
+  &:before {
+    content: $icon-material-pregnant_woman; 
+  }
+}
+.icon-material-present_to_all {
+  &:before {
+    content: $icon-material-present_to_all; 
+  }
+}
+.icon-material-priority_high {
+  &:before {
+    content: $icon-material-priority_high; 
+  }
+}
+.icon-material-public {
+  &:before {
+    content: $icon-material-public; 
+  }
+}
+.icon-material-publish {
+  &:before {
+    content: $icon-material-publish; 
+  }
+}
+.icon-material-queue_music {
+  &:before {
+    content: $icon-material-queue_music; 
+  }
+}
+.icon-material-queue_play_next {
+  &:before {
+    content: $icon-material-queue_play_next; 
+  }
+}
+.icon-material-radio {
+  &:before {
+    content: $icon-material-radio; 
+  }
+}
+.icon-material-radio_button_checked {
+  &:before {
+    content: $icon-material-radio_button_checked; 
+  }
+}
+.icon-material-rate_review {
+  &:before {
+    content: $icon-material-rate_review; 
+  }
+}
+.icon-material-receipt {
+  &:before {
+    content: $icon-material-receipt; 
+  }
+}
+.icon-material-recent_actors {
+  &:before {
+    content: $icon-material-recent_actors; 
+  }
+}
+.icon-material-record_voice_over {
+  &:before {
+    content: $icon-material-record_voice_over; 
+  }
+}
+.icon-material-redo {
+  &:before {
+    content: $icon-material-redo; 
+  }
+}
+.icon-material-refresh {
+  &:before {
+    content: $icon-material-refresh; 
+  }
+}
+.icon-material-remove {
+  &:before {
+    content: $icon-material-remove; 
+  }
+}
+.icon-material-remove_circle_outline {
+  &:before {
+    content: $icon-material-remove_circle_outline; 
+  }
+}
+.icon-material-remove_from_queue {
+  &:before {
+    content: $icon-material-remove_from_queue; 
+  }
+}
+.icon-material-visibility {
+  &:before {
+    content: $icon-material-visibility; 
+  }
+}
+.icon-material-remove_shopping_cart {
+  &:before {
+    content: $icon-material-remove_shopping_cart; 
+  }
+}
+.icon-material-reorder {
+  &:before {
+    content: $icon-material-reorder; 
+  }
+}
+.icon-material-repeat {
+  &:before {
+    content: $icon-material-repeat; 
+  }
+}
+.icon-material-repeat_one {
+  &:before {
+    content: $icon-material-repeat_one; 
+  }
+}
+.icon-material-replay {
+  &:before {
+    content: $icon-material-replay; 
+  }
+}
+.icon-material-replay_10 {
+  &:before {
+    content: $icon-material-replay_10; 
+  }
+}
+.icon-material-replay_30 {
+  &:before {
+    content: $icon-material-replay_30; 
+  }
+}
+.icon-material-replay_5 {
+  &:before {
+    content: $icon-material-replay_5; 
+  }
+}
+.icon-material-reply {
+  &:before {
+    content: $icon-material-reply; 
+  }
+}
+.icon-material-reply_all {
+  &:before {
+    content: $icon-material-reply_all; 
+  }
+}
+.icon-material-report {
+  &:before {
+    content: $icon-material-report; 
+  }
+}
+.icon-material-warning {
+  &:before {
+    content: $icon-material-warning; 
+  }
+}
+.icon-material-restaurant {
+  &:before {
+    content: $icon-material-restaurant; 
+  }
+}
+.icon-material-restore_page {
+  &:before {
+    content: $icon-material-restore_page; 
+  }
+}
+.icon-material-ring_volume {
+  &:before {
+    content: $icon-material-ring_volume; 
+  }
+}
+.icon-material-room_service {
+  &:before {
+    content: $icon-material-room_service; 
+  }
+}
+.icon-material-rotate_90_degrees_ccw {
+  &:before {
+    content: $icon-material-rotate_90_degrees_ccw; 
+  }
+}
+.icon-material-rotate_left {
+  &:before {
+    content: $icon-material-rotate_left; 
+  }
+}
+.icon-material-rotate_right {
+  &:before {
+    content: $icon-material-rotate_right; 
+  }
+}
+.icon-material-rounded_corner {
+  &:before {
+    content: $icon-material-rounded_corner; 
+  }
+}
+.icon-material-router {
+  &:before {
+    content: $icon-material-router; 
+  }
+}
+.icon-material-rowing {
+  &:before {
+    content: $icon-material-rowing; 
+  }
+}
+.icon-material-rss_feed {
+  &:before {
+    content: $icon-material-rss_feed; 
+  }
+}
+.icon-material-rv_hookup {
+  &:before {
+    content: $icon-material-rv_hookup; 
+  }
+}
+.icon-material-satellite {
+  &:before {
+    content: $icon-material-satellite; 
+  }
+}
+.icon-material-save {
+  &:before {
+    content: $icon-material-save; 
+  }
+}
+.icon-material-scanner {
+  &:before {
+    content: $icon-material-scanner; 
+  }
+}
+.icon-material-school {
+  &:before {
+    content: $icon-material-school; 
+  }
+}
+.icon-material-screen_lock_landscape {
+  &:before {
+    content: $icon-material-screen_lock_landscape; 
+  }
+}
+.icon-material-screen_lock_portrait {
+  &:before {
+    content: $icon-material-screen_lock_portrait; 
+  }
+}
+.icon-material-screen_lock_rotation {
+  &:before {
+    content: $icon-material-screen_lock_rotation; 
+  }
+}
+.icon-material-screen_rotation {
+  &:before {
+    content: $icon-material-screen_rotation; 
+  }
+}
+.icon-material-screen_share {
+  &:before {
+    content: $icon-material-screen_share; 
+  }
+}
+.icon-material-sd_storage {
+  &:before {
+    content: $icon-material-sd_storage; 
+  }
+}
+.icon-material-search {
+  &:before {
+    content: $icon-material-search; 
+  }
+}
+.icon-material-security {
+  &:before {
+    content: $icon-material-security; 
+  }
+}
+.icon-material-select_all {
+  &:before {
+    content: $icon-material-select_all; 
+  }
+}
+.icon-material-send {
+  &:before {
+    content: $icon-material-send; 
+  }
+}
+.icon-material-sentiment_dissatisfied {
+  &:before {
+    content: $icon-material-sentiment_dissatisfied; 
+  }
+}
+.icon-material-sentiment_neutral {
+  &:before {
+    content: $icon-material-sentiment_neutral; 
+  }
+}
+.icon-material-sentiment_satisfied {
+  &:before {
+    content: $icon-material-sentiment_satisfied; 
+  }
+}
+.icon-material-sentiment_very_dissatisfied {
+  &:before {
+    content: $icon-material-sentiment_very_dissatisfied; 
+  }
+}
+.icon-material-sentiment_very_satisfied {
+  &:before {
+    content: $icon-material-sentiment_very_satisfied; 
+  }
+}
+.icon-material-settings {
+  &:before {
+    content: $icon-material-settings; 
+  }
+}
+.icon-material-settings_applications {
+  &:before {
+    content: $icon-material-settings_applications; 
+  }
+}
+.icon-material-settings_backup_restore {
+  &:before {
+    content: $icon-material-settings_backup_restore; 
+  }
+}
+.icon-material-settings_bluetooth {
+  &:before {
+    content: $icon-material-settings_bluetooth; 
+  }
+}
+.icon-material-settings_brightness {
+  &:before {
+    content: $icon-material-settings_brightness; 
+  }
+}
+.icon-material-settings_cell {
+  &:before {
+    content: $icon-material-settings_cell; 
+  }
+}
+.icon-material-settings_ethernet {
+  &:before {
+    content: $icon-material-settings_ethernet; 
+  }
+}
+.icon-material-settings_input_antenna {
+  &:before {
+    content: $icon-material-settings_input_antenna; 
+  }
+}
+.icon-material-settings_input_composite {
+  &:before {
+    content: $icon-material-settings_input_composite; 
+  }
+}
+.icon-material-settings_input_hdmi {
+  &:before {
+    content: $icon-material-settings_input_hdmi; 
+  }
+}
+.icon-material-settings_input_svideo {
+  &:before {
+    content: $icon-material-settings_input_svideo; 
+  }
+}
+.icon-material-settings_overscan {
+  &:before {
+    content: $icon-material-settings_overscan; 
+  }
+}
+.icon-material-settings_phone {
+  &:before {
+    content: $icon-material-settings_phone; 
+  }
+}
+.icon-material-settings_power {
+  &:before {
+    content: $icon-material-settings_power; 
+  }
+}
+.icon-material-settings_remote {
+  &:before {
+    content: $icon-material-settings_remote; 
+  }
+}
+.icon-material-settings_system_daydream {
+  &:before {
+    content: $icon-material-settings_system_daydream; 
+  }
+}
+.icon-material-settings_voice {
+  &:before {
+    content: $icon-material-settings_voice; 
+  }
+}
+.icon-material-share {
+  &:before {
+    content: $icon-material-share; 
+  }
+}
+.icon-material-shop {
+  &:before {
+    content: $icon-material-shop; 
+  }
+}
+.icon-material-shop_two {
+  &:before {
+    content: $icon-material-shop_two; 
+  }
+}
+.icon-material-shopping_basket {
+  &:before {
+    content: $icon-material-shopping_basket; 
+  }
+}
+.icon-material-short_text {
+  &:before {
+    content: $icon-material-short_text; 
+  }
+}
+.icon-material-show_chart {
+  &:before {
+    content: $icon-material-show_chart; 
+  }
+}
+.icon-material-shuffle {
+  &:before {
+    content: $icon-material-shuffle; 
+  }
+}
+.icon-material-signal_cellular_4_bar {
+  &:before {
+    content: $icon-material-signal_cellular_4_bar; 
+  }
+}
+.icon-material-signal_cellular_connected_no_internet_4_bar {
+  &:before {
+    content: $icon-material-signal_cellular_connected_no_internet_4_bar; 
+  }
+}
+.icon-material-signal_cellular_null {
+  &:before {
+    content: $icon-material-signal_cellular_null; 
+  }
+}
+.icon-material-signal_cellular_off {
+  &:before {
+    content: $icon-material-signal_cellular_off; 
+  }
+}
+.icon-material-signal_wifi_4_bar {
+  &:before {
+    content: $icon-material-signal_wifi_4_bar; 
+  }
+}
+.icon-material-signal_wifi_4_bar_lock {
+  &:before {
+    content: $icon-material-signal_wifi_4_bar_lock; 
+  }
+}
+.icon-material-signal_wifi_off {
+  &:before {
+    content: $icon-material-signal_wifi_off; 
+  }
+}
+.icon-material-sim_card {
+  &:before {
+    content: $icon-material-sim_card; 
+  }
+}
+.icon-material-sim_card_alert {
+  &:before {
+    content: $icon-material-sim_card_alert; 
+  }
+}
+.icon-material-skip_next {
+  &:before {
+    content: $icon-material-skip_next; 
+  }
+}
+.icon-material-skip_previous {
+  &:before {
+    content: $icon-material-skip_previous; 
+  }
+}
+.icon-material-slideshow {
+  &:before {
+    content: $icon-material-slideshow; 
+  }
+}
+.icon-material-slow_motion_video {
+  &:before {
+    content: $icon-material-slow_motion_video; 
+  }
+}
+.icon-material-stay_primary_portrait {
+  &:before {
+    content: $icon-material-stay_primary_portrait; 
+  }
+}
+.icon-material-smoke_free {
+  &:before {
+    content: $icon-material-smoke_free; 
+  }
+}
+.icon-material-smoking_rooms {
+  &:before {
+    content: $icon-material-smoking_rooms; 
+  }
+}
+.icon-material-textsms {
+  &:before {
+    content: $icon-material-textsms; 
+  }
+}
+.icon-material-snooze {
+  &:before {
+    content: $icon-material-snooze; 
+  }
+}
+.icon-material-sort {
+  &:before {
+    content: $icon-material-sort; 
+  }
+}
+.icon-material-sort_by_alpha {
+  &:before {
+    content: $icon-material-sort_by_alpha; 
+  }
+}
+.icon-material-spa {
+  &:before {
+    content: $icon-material-spa; 
+  }
+}
+.icon-material-space_bar {
+  &:before {
+    content: $icon-material-space_bar; 
+  }
+}
+.icon-material-speaker {
+  &:before {
+    content: $icon-material-speaker; 
+  }
+}
+.icon-material-speaker_group {
+  &:before {
+    content: $icon-material-speaker_group; 
+  }
+}
+.icon-material-speaker_notes {
+  &:before {
+    content: $icon-material-speaker_notes; 
+  }
+}
+.icon-material-speaker_notes_off {
+  &:before {
+    content: $icon-material-speaker_notes_off; 
+  }
+}
+.icon-material-speaker_phone {
+  &:before {
+    content: $icon-material-speaker_phone; 
+  }
+}
+.icon-material-spellcheck {
+  &:before {
+    content: $icon-material-spellcheck; 
+  }
+}
+.icon-material-star_border {
+  &:before {
+    content: $icon-material-star_border; 
+  }
+}
+.icon-material-star_half {
+  &:before {
+    content: $icon-material-star_half; 
+  }
+}
+.icon-material-stars {
+  &:before {
+    content: $icon-material-stars; 
+  }
+}
+.icon-material-stay_primary_landscape {
+  &:before {
+    content: $icon-material-stay_primary_landscape; 
+  }
+}
+.icon-material-stop {
+  &:before {
+    content: $icon-material-stop; 
+  }
+}
+.icon-material-stop_screen_share {
+  &:before {
+    content: $icon-material-stop_screen_share; 
+  }
+}
+.icon-material-storage {
+  &:before {
+    content: $icon-material-storage; 
+  }
+}
+.icon-material-store_mall_directory {
+  &:before {
+    content: $icon-material-store_mall_directory; 
+  }
+}
+.icon-material-straighten {
+  &:before {
+    content: $icon-material-straighten; 
+  }
+}
+.icon-material-streetview {
+  &:before {
+    content: $icon-material-streetview; 
+  }
+}
+.icon-material-strikethrough_s {
+  &:before {
+    content: $icon-material-strikethrough_s; 
+  }
+}
+.icon-material-style {
+  &:before {
+    content: $icon-material-style; 
+  }
+}
+.icon-material-subdirectory_arrow_left {
+  &:before {
+    content: $icon-material-subdirectory_arrow_left; 
+  }
+}
+.icon-material-subdirectory_arrow_right {
+  &:before {
+    content: $icon-material-subdirectory_arrow_right; 
+  }
+}
+.icon-material-subject {
+  &:before {
+    content: $icon-material-subject; 
+  }
+}
+.icon-material-subscriptions {
+  &:before {
+    content: $icon-material-subscriptions; 
+  }
+}
+.icon-material-subtitles {
+  &:before {
+    content: $icon-material-subtitles; 
+  }
+}
+.icon-material-subway {
+  &:before {
+    content: $icon-material-subway; 
+  }
+}
+.icon-material-supervisor_account {
+  &:before {
+    content: $icon-material-supervisor_account; 
+  }
+}
+.icon-material-surround_sound {
+  &:before {
+    content: $icon-material-surround_sound; 
+  }
+}
+.icon-material-swap_calls {
+  &:before {
+    content: $icon-material-swap_calls; 
+  }
+}
+.icon-material-swap_horiz {
+  &:before {
+    content: $icon-material-swap_horiz; 
+  }
+}
+.icon-material-swap_vert {
+  &:before {
+    content: $icon-material-swap_vert; 
+  }
+}
+.icon-material-swap_vertical_circle {
+  &:before {
+    content: $icon-material-swap_vertical_circle; 
+  }
+}
+.icon-material-switch_camera {
+  &:before {
+    content: $icon-material-switch_camera; 
+  }
+}
+.icon-material-switch_video {
+  &:before {
+    content: $icon-material-switch_video; 
+  }
+}
+.icon-material-sync_disabled {
+  &:before {
+    content: $icon-material-sync_disabled; 
+  }
+}
+.icon-material-sync_problem {
+  &:before {
+    content: $icon-material-sync_problem; 
+  }
+}
+.icon-material-system_update {
+  &:before {
+    content: $icon-material-system_update; 
+  }
+}
+.icon-material-system_update_alt {
+  &:before {
+    content: $icon-material-system_update_alt; 
+  }
+}
+.icon-material-tab {
+  &:before {
+    content: $icon-material-tab; 
+  }
+}
+.icon-material-tab_unselected {
+  &:before {
+    content: $icon-material-tab_unselected; 
+  }
+}
+.icon-material-tablet {
+  &:before {
+    content: $icon-material-tablet; 
+  }
+}
+.icon-material-tablet_android {
+  &:before {
+    content: $icon-material-tablet_android; 
+  }
+}
+.icon-material-tablet_mac {
+  &:before {
+    content: $icon-material-tablet_mac; 
+  }
+}
+.icon-material-tap_and_play {
+  &:before {
+    content: $icon-material-tap_and_play; 
+  }
+}
+.icon-material-text_fields {
+  &:before {
+    content: $icon-material-text_fields; 
+  }
+}
+.icon-material-text_format {
+  &:before {
+    content: $icon-material-text_format; 
+  }
+}
+.icon-material-texture {
+  &:before {
+    content: $icon-material-texture; 
+  }
+}
+.icon-material-thumb_down {
+  &:before {
+    content: $icon-material-thumb_down; 
+  }
+}
+.icon-material-thumb_up {
+  &:before {
+    content: $icon-material-thumb_up; 
+  }
+}
+.icon-material-thumbs_up_down {
+  &:before {
+    content: $icon-material-thumbs_up_down; 
+  }
+}
+.icon-material-timelapse {
+  &:before {
+    content: $icon-material-timelapse; 
+  }
+}
+.icon-material-timeline {
+  &:before {
+    content: $icon-material-timeline; 
+  }
+}
+.icon-material-timer {
+  &:before {
+    content: $icon-material-timer; 
+  }
+}
+.icon-material-timer_10 {
+  &:before {
+    content: $icon-material-timer_10; 
+  }
+}
+.icon-material-timer_3 {
+  &:before {
+    content: $icon-material-timer_3; 
+  }
+}
+.icon-material-timer_off {
+  &:before {
+    content: $icon-material-timer_off; 
+  }
+}
+.icon-material-title {
+  &:before {
+    content: $icon-material-title; 
+  }
+}
+.icon-material-toc {
+  &:before {
+    content: $icon-material-toc; 
+  }
+}
+.icon-material-today {
+  &:before {
+    content: $icon-material-today; 
+  }
+}
+.icon-material-toll {
+  &:before {
+    content: $icon-material-toll; 
+  }
+}
+.icon-material-tonality {
+  &:before {
+    content: $icon-material-tonality; 
+  }
+}
+.icon-material-touch_app {
+  &:before {
+    content: $icon-material-touch_app; 
+  }
+}
+.icon-material-toys {
+  &:before {
+    content: $icon-material-toys; 
+  }
+}
+.icon-material-track_changes {
+  &:before {
+    content: $icon-material-track_changes; 
+  }
+}
+.icon-material-traffic {
+  &:before {
+    content: $icon-material-traffic; 
+  }
+}
+.icon-material-train {
+  &:before {
+    content: $icon-material-train; 
+  }
+}
+.icon-material-tram {
+  &:before {
+    content: $icon-material-tram; 
+  }
+}
+.icon-material-transfer_within_a_station {
+  &:before {
+    content: $icon-material-transfer_within_a_station; 
+  }
+}
+.icon-material-transform {
+  &:before {
+    content: $icon-material-transform; 
+  }
+}
+.icon-material-translate {
+  &:before {
+    content: $icon-material-translate; 
+  }
+}
+.icon-material-trending_down {
+  &:before {
+    content: $icon-material-trending_down; 
+  }
+}
+.icon-material-trending_flat {
+  &:before {
+    content: $icon-material-trending_flat; 
+  }
+}
+.icon-material-trending_up {
+  &:before {
+    content: $icon-material-trending_up; 
+  }
+}
+.icon-material-tune {
+  &:before {
+    content: $icon-material-tune; 
+  }
+}
+.icon-material-tv {
+  &:before {
+    content: $icon-material-tv; 
+  }
+}
+.icon-material-unarchive {
+  &:before {
+    content: $icon-material-unarchive; 
+  }
+}
+.icon-material-undo {
+  &:before {
+    content: $icon-material-undo; 
+  }
+}
+.icon-material-unfold_less {
+  &:before {
+    content: $icon-material-unfold_less; 
+  }
+}
+.icon-material-unfold_more {
+  &:before {
+    content: $icon-material-unfold_more; 
+  }
+}
+.icon-material-update {
+  &:before {
+    content: $icon-material-update; 
+  }
+}
+.icon-material-usb {
+  &:before {
+    content: $icon-material-usb; 
+  }
+}
+.icon-material-verified_user {
+  &:before {
+    content: $icon-material-verified_user; 
+  }
+}
+.icon-material-vertical_align_bottom {
+  &:before {
+    content: $icon-material-vertical_align_bottom; 
+  }
+}
+.icon-material-vertical_align_center {
+  &:before {
+    content: $icon-material-vertical_align_center; 
+  }
+}
+.icon-material-vertical_align_top {
+  &:before {
+    content: $icon-material-vertical_align_top; 
+  }
+}
+.icon-material-vibration {
+  &:before {
+    content: $icon-material-vibration; 
+  }
+}
+.icon-material-video_call {
+  &:before {
+    content: $icon-material-video_call; 
+  }
+}
+.icon-material-video_label {
+  &:before {
+    content: $icon-material-video_label; 
+  }
+}
+.icon-material-video_library {
+  &:before {
+    content: $icon-material-video_library; 
+  }
+}
+.icon-material-videocam {
+  &:before {
+    content: $icon-material-videocam; 
+  }
+}
+.icon-material-videocam_off {
+  &:before {
+    content: $icon-material-videocam_off; 
+  }
+}
+.icon-material-videogame_asset {
+  &:before {
+    content: $icon-material-videogame_asset; 
+  }
+}
+.icon-material-view_agenda {
+  &:before {
+    content: $icon-material-view_agenda; 
+  }
+}
+.icon-material-view_array {
+  &:before {
+    content: $icon-material-view_array; 
+  }
+}
+.icon-material-view_carousel {
+  &:before {
+    content: $icon-material-view_carousel; 
+  }
+}
+.icon-material-view_column {
+  &:before {
+    content: $icon-material-view_column; 
+  }
+}
+.icon-material-view_comfy {
+  &:before {
+    content: $icon-material-view_comfy; 
+  }
+}
+.icon-material-view_compact {
+  &:before {
+    content: $icon-material-view_compact; 
+  }
+}
+.icon-material-view_day {
+  &:before {
+    content: $icon-material-view_day; 
+  }
+}
+.icon-material-view_headline {
+  &:before {
+    content: $icon-material-view_headline; 
+  }
+}
+.icon-material-view_list {
+  &:before {
+    content: $icon-material-view_list; 
+  }
+}
+.icon-material-view_module {
+  &:before {
+    content: $icon-material-view_module; 
+  }
+}
+.icon-material-view_quilt {
+  &:before {
+    content: $icon-material-view_quilt; 
+  }
+}
+.icon-material-view_stream {
+  &:before {
+    content: $icon-material-view_stream; 
+  }
+}
+.icon-material-view_week {
+  &:before {
+    content: $icon-material-view_week; 
+  }
+}
+.icon-material-vignette {
+  &:before {
+    content: $icon-material-vignette; 
+  }
+}
+.icon-material-visibility_off {
+  &:before {
+    content: $icon-material-visibility_off; 
+  }
+}
+.icon-material-voice_chat {
+  &:before {
+    content: $icon-material-voice_chat; 
+  }
+}
+.icon-material-voicemail {
+  &:before {
+    content: $icon-material-voicemail; 
+  }
+}
+.icon-material-volume_down {
+  &:before {
+    content: $icon-material-volume_down; 
+  }
+}
+.icon-material-volume_mute {
+  &:before {
+    content: $icon-material-volume_mute; 
+  }
+}
+.icon-material-volume_off {
+  &:before {
+    content: $icon-material-volume_off; 
+  }
+}
+.icon-material-volume_up {
+  &:before {
+    content: $icon-material-volume_up; 
+  }
+}
+.icon-material-vpn_key {
+  &:before {
+    content: $icon-material-vpn_key; 
+  }
+}
+.icon-material-vpn_lock {
+  &:before {
+    content: $icon-material-vpn_lock; 
+  }
+}
+.icon-material-wallpaper {
+  &:before {
+    content: $icon-material-wallpaper; 
+  }
+}
+.icon-material-watch {
+  &:before {
+    content: $icon-material-watch; 
+  }
+}
+.icon-material-watch_later {
+  &:before {
+    content: $icon-material-watch_later; 
+  }
+}
+.icon-material-wb_auto {
+  &:before {
+    content: $icon-material-wb_auto; 
+  }
+}
+.icon-material-wb_incandescent {
+  &:before {
+    content: $icon-material-wb_incandescent; 
+  }
+}
+.icon-material-wb_iridescent {
+  &:before {
+    content: $icon-material-wb_iridescent; 
+  }
+}
+.icon-material-wb_sunny {
+  &:before {
+    content: $icon-material-wb_sunny; 
+  }
+}
+.icon-material-wc {
+  &:before {
+    content: $icon-material-wc; 
+  }
+}
+.icon-material-web {
+  &:before {
+    content: $icon-material-web; 
+  }
+}
+.icon-material-web_asset {
+  &:before {
+    content: $icon-material-web_asset; 
+  }
+}
+.icon-material-weekend {
+  &:before {
+    content: $icon-material-weekend; 
+  }
+}
+.icon-material-whatshot {
+  &:before {
+    content: $icon-material-whatshot; 
+  }
+}
+.icon-material-widgets {
+  &:before {
+    content: $icon-material-widgets; 
+  }
+}
+.icon-material-wifi {
+  &:before {
+    content: $icon-material-wifi; 
+  }
+}
+.icon-material-wifi_lock {
+  &:before {
+    content: $icon-material-wifi_lock; 
+  }
+}
+.icon-material-wifi_tethering {
+  &:before {
+    content: $icon-material-wifi_tethering; 
+  }
+}
+.icon-material-work {
+  &:before {
+    content: $icon-material-work; 
+  }
+}
+.icon-material-wrap_text {
+  &:before {
+    content: $icon-material-wrap_text; 
+  }
+}
+.icon-material-youtube_searched_for {
+  &:before {
+    content: $icon-material-youtube_searched_for; 
+  }
+}
+.icon-material-zoom_in {
+  &:before {
+    content: $icon-material-zoom_in; 
+  }
+}
+.icon-material-zoom_out {
+  &:before {
+    content: $icon-material-zoom_out; 
+  }
+}
+.icon-material-zoom_out_map {
+  &:before {
+    content: $icon-material-zoom_out_map; 
+  }
+}
+

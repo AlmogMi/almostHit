@@ -1,0 +1,87 @@
+<p-panel [toggleable]="true" [collapsed]="false" class="p-p-3">
+    <ng-template pTemplate="header">
+        <h2>
+            פרטי העובד, תיאור האירוע
+        </h2>
+
+        <button [disabled]="!myForm?.valid" *ngIf="!myForm.disabled" pButton pRipple icon="pi pi-check" label="אשר" 
+            class=" p-button-rounded p-button-raised p-button-text p-buttדon-success p-button-sm" (click)="onApprove()">
+        </button>
+
+
+    </ng-template>
+    <ng-template pTemplate="content">
+        <form [formGroup]="myForm">
+            <span class="controlls">
+                <span >
+                    <span class="p-float-label">
+                        <p-autoComplete formControlName="IncidentEmpID" [suggestions]="generalFilResult"
+                            (completeMethod)="filterAutoCom($event,allEmps,'FullName','EmployeeID')" field="FullName"
+                            datakey="EmployeeID" [forceSelection]="true" (ngModelChange)="check()">
+                        </p-autoComplete>
+                        <label for="IncidentEmpID">בחר עובד</label>
+                    </span>
+                    <span class="p-d-flex" *ngIf="myForm.value?.IncidentEmpID">
+                        <span class=" ">
+                            <h4> מספר אישי</h4>
+                            <p> {{myForm.controls.IncidentEmpID.value.EmployeeID}} </p>
+    
+                        </span>
+                        <span class=" p-mx-3">
+                            <h4> שם עובד</h4>
+                            <p> {{myForm.controls.IncidentEmpID.value.FullName}} </p>
+    
+                        </span>
+                        <span class="p-mx-3">
+                            <h4> מפעל</h4>
+                            <p> {{myForm.controls.IncidentEmpID.value.Mifal}} </p>
+    
+                        </span>
+                    </span>
+                </span>
+
+
+                <!-- <span class="" *ngIf="myForm.value?.IncidentEmpID">
+                    <span class=" p-mx-3">
+                        <h4> מספר אישי</h4>
+                        <p> {{myForm.controls.IncidentEmpID.value.EmployeeID}} </p>
+
+                    </span>
+                    <span class=" p-mx-3">
+                        <h4> שם עובד</h4>
+                        <p> {{myForm.controls.IncidentEmpID.value.FullName}} </p>
+
+                    </span>
+                    <span class="p-mx-3">
+                        <h4> מפעל</h4>
+                        <p> {{myForm.controls.IncidentEmpID.value.Mifal}} </p>
+
+                    </span>
+
+                </span> -->
+                <span>
+                    <h5> תאריך ושעת גילוי האירוע </h5>
+                    <p-calendar  formControlName="IncidentDate" [disabled]="myForm.disabled" readonlyInput="true" [maxDate]="dateTime" [showIcon]="true" [showTime]="true"
+                        dateFormat="dd/mm/yy">
+                    </p-calendar>
+                </span>
+                <span>
+                    <h5> נסיבות האירוע </h5>
+                    <textarea  formControlName="IncidentDesc"  [attr.disabled]="myForm.get('IncidentDesc').disabled ?true :null"  [rows]="2" [cols]="20" readonlyInput="true" autoResize="true"
+                        label="נסיבות האירוע">
+
+                        </textarea>
+                </span>
+                <span>
+                    <h5> מקום האירוע </h5>
+                    <textarea formControlName="IncidentPlace" [attr.disabled]="myForm.get('IncidentPlace').disabled ?true :null" [rows]="2" [cols]="20" readonlyInput="true" autoResize="true">
+
+                        </textarea>
+                </span>
+            </span>
+
+        </form>
+
+
+    </ng-template>
+</p-panel>

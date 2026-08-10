@@ -1,0 +1,72 @@
+@import 'src/styles/colors';
+.search-form-container {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  width: calc(100% - 144px);
+  height: 100%;
+  margin-right: 144px;
+  form {
+    margin-left: 114px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    .btn-link {
+      margin-right: 14px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: underline;
+      background-color: transparent;
+      border: none;
+      outline: unset;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      margin-right: 8px;
+      width: 64px;
+      height: 30px;
+      border: none;
+      border-radius: 26px;
+      background-color: $black;
+      font-size: 15px;
+      text-align: center;
+      color: #fff;
+      outline: unset;
+      cursor: pointer;
+    }
+    .btn-submit {
+      margin-right: 18px;
+      width: 68px;
+      height: 30px;
+      border: none;
+      border-radius: 26px;
+      background-color: $light-blue;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      color: #fff;
+      outline: unset;
+      cursor: pointer;
+    }
+    .form-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 133px;
+      margin-right: 15px;
+    }
+
+  }
+}
+
+@media screen and (max-width: 1480px) {
+  .search-form-container {
+    margin-right: 154px;
+    form {
+      margin-left: 2vw;
+      .dropdown-container {
+        width: 9vw;
+      }
+    }
+  }
+}

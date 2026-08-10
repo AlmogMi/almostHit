@@ -1,0 +1,11 @@
+.doughnut-chart-wrapper {
+    .chart-element-wrapper {
+        p-chart div:first-of-type{
+            margin: auto !important;
+
+            canvas {
+                margin: auto;
+            }
+        }
+    }
+}

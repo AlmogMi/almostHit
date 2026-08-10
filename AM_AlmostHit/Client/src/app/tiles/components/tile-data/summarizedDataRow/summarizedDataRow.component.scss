@@ -1,0 +1,23 @@
+.wrapper{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.space{
+  float: auto;
+}
+.row{
+  display: flex;   
+  height: 60px; 
+  margin-top: auto;
+}
+.single{
+  flex: 1;
+  text-align: center;
+  border-top-width: 4px;
+  border-top-style: solid;
+  height: 100%;
+}
+.count{
+  font-size: 2.5em;
+}

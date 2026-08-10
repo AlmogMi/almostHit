@@ -1,0 +1,14 @@
+.container{
+    display: flex;
+      text-align: center;
+      flex-direction: column;
+      padding: 10px;
+  }
+  .value{
+    font-size: 3em;
+    flex: 1;
+  }
+  .description{
+    flex: 0;
+    height: 10px
+  }

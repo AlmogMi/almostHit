@@ -1,0 +1,317 @@
+@import 'src/styles/colors';
+
+@keyframes grow {
+    from { width: 35px; }
+    to { width: 144px; }
+}
+
+@keyframes shrink {
+    from { width: 144px; }
+    to { width: 35px; }
+}
+
+@mixin sidebarAnimation($animation) {
+    animation-name: $animation;
+    animation-duration: 300ms;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: forwards;
+}
+
+.side-bar-right {
+    position: fixed;
+    top: 48px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 48px);
+    background-color: #FFFFFF;
+    box-shadow: -1px 2px 4px 0 rgba(0,0,0,0.23);
+    overflow-x: hidden;
+    &.open {
+        @include sidebarAnimation(grow);
+    }
+    &.close {
+        @include sidebarAnimation(shrink);
+    }
+    .menu-icon-container {  
+        margin-top: 4px;
+        .menu-icon {
+            font-size: 22px;
+            padding: 0px 8px;
+            color: $black;
+            cursor: pointer;
+            &:hover {
+                color: $light-blue;
+            }
+        }
+        .pin-icon {
+            position: absolute;
+            top: 10px;
+            left: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            color: rgba(0,0,0,0.23);
+            &:hover {
+                color: $light-blue;
+            }
+        }
+        .pinned {
+            color: $black;
+        }
+    }
+    .main-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        height: 31px;
+        font-size: 13px;
+        color: $dark-blue;
+        cursor: pointer;
+        // margin-bottom: 5px;
+        border-right: 3px solid transparent;
+
+        &:hover {
+            border-right: 3px solid $grey-light;
+            background-color: whitesmoke;
+        }
+
+        &.selected {
+            border-right: 3px solid $light-blue;
+            background-color: whitesmoke;
+        }
+
+        p {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            padding: 0px 7px;
+            opacity: .7;
+        }
+        @keyframes bloup {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .icon-iai-plus, .icon-iai-minus {
+            font-size: 7px;
+            opacity: 0;
+            position: absolute;
+            top: calc(25% - 3.5px);
+            left: 0;
+            animation-name: bloup;
+            animation-duration: 300ms;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+            animation-timing-function: step-end;
+        }
+    }
+
+    .menu-expansion {
+        padding-bottom: 14px;
+        // background-color: whitesmoke;
+        &.no-pad {
+            padding: 0;
+        }
+        .menu-expansion-item {
+            display: block;
+            font-size: 13px;
+            color: $dark-blue;
+            cursor: pointer;
+            padding-right: 32px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            white-space: nowrap;
+            &:hover,
+            &.selected  {
+                color: $light-blue;
+                background-color: whitesmoke;
+            }
+        }
+    }
+
+    .bottom-part {
+        // position: absolute;
+        // top: 150%;
+        // left: 0;
+        // right: 0;
+        padding: 14px;
+        font-size: 12px;
+        line-height: 25px;
+        .bottom-row {
+            color: $grey-light;
+            cursor: pointer;
+        }
+        .bottom-row:hover {
+            color: $blue;
+            opacity: 1;
+        }
+    }
+}
+
+@keyframes floatingActionMovesLeft {
+    from { right: 11px; }
+    to { right: 122px; }
+}
+
+@keyframes floatingActionMovesRight {
+    from { right: 122px; }
+    to { right: 11px; }
+}
+
+@keyframes extraMenuMovesLeft {
+    from { right: 71px; }
+    to { right: 180px; }
+    
+}
+
+@keyframes extraMenuMovesRight {
+    from { right: 180px; }
+    to { right: 71px; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; visibility: visible; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}
+
+.floating-action {
+    cursor: pointer;
+    position: fixed;
+    height: 45px;
+    width: 45px;
+    bottom: 23px;
+    text-align: center;
+    background-color: #00AFFD;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,0.4);
+    padding-top: 10px;
+    z-index: 5;
+    &.goLeft {
+        @include sidebarAnimation(floatingActionMovesLeft);
+        right: 122px;
+    }
+    &.goRight {
+        @include sidebarAnimation(floatingActionMovesRight);
+        right: 11px;
+    }
+    &:hover {
+        background-color: $dark-blue;
+        i {
+            opacity: 1;
+        }
+    }
+    i {
+        font-size: 25.24px;
+        opacity: 0.7;
+        color: #ffffff;
+    }
+}
+.extra-menu {
+    position: fixed;
+    bottom: 23px;
+    width: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+    z-index: 6;
+    opacity: 0;
+    &.left {
+        right: 180px;
+    }
+    &.right {
+        right: 71px;
+    }
+    &.fade-in {
+        @include sidebarAnimation(fadeIn);
+        animation-fill-mode: forwards;
+    }
+    &.fade-out {
+        @include sidebarAnimation(fadeOut);
+        animation-fill-mode: forwards;
+
+    }
+    .extra-menu-item {
+        cursor: pointer;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        color: $grey-dark;
+        width: 100%;
+        .icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 9px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #8d9aa8;
+            i {
+                color: #fff;
+            }
+        }
+        &:hover {
+            color: #fff;
+            background-color: $light-blue;
+            .icon {
+                background-color: #fff;
+                i {
+                    color: $light-blue;
+                }
+            }
+        }
+    }
+    .arrow-right {
+        position: absolute;
+        bottom: 15px;
+        left: 125px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-left: 8px solid #fff;
+    }
+}
+
+.side-bar-right.close {
+    .popup-tree-trigger {
+        display: none;
+    }
+}
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+    .side-bar-right {
+        &.open {
+            animation: none !important;
+            width: 144px;
+        }
+        &.close {
+            animation: none !important;
+            width: 35px;
+        }
+    }
+
+
+    .floating-action {
+        &.goLeft {
+            animation: none !important;
+            right: 122px;
+        }
+        &.goRight {
+            animation: none !important;
+            right: 11px;
+        }
+    }
+}

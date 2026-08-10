@@ -1,0 +1,69 @@
+<p-card [styleClass]="styleCard()">
+    <p-header>
+        <span class="gridster-item-content" *ngIf="isFullPage()">
+            {{tile.Name}}
+        </span>
+        <a (click)="E($event)" class="gridster-item-content" *ngIf="!isFullPage()">
+            {{tile.Name}}
+        </a>
+
+        <i *ngIf="isFullPage() else regularTile" class="icon-iai-close1x" (click)="close()"></i>
+        <ng-template #regularTile>
+
+            <div class="spinner-wrapper" *ngIf="loading">
+                <div class="spinner spinner2"></div>
+            </div>
+            <i class="icon-drag icon-material-open_with drag-handler"></i>
+        </ng-template>
+        <tile-menu *ngIf="!isFullPage()" (refresh)="refreshData()" [tile]="tile" (tileChanged)="updateWidget($event)"></tile-menu>
+
+    </p-header>
+    <div class="gridster-item-content" style="width:100%; height:100%;" [style.overflow-y]="isFullPage() ? 'auto' : 'none'">
+        <ndc-dynamic [ndcDynamicComponent]="component" [ndcDynamicInputs]="{tileId: tile?.ID}" [ndcDynamicOutputs]="outputs"></ndc-dynamic>
+    </div>
+</p-card>
+
+<!-- 
+
+<p-sidebar [(visible)]="disp" [modal]="false" [showCloseIcon]="false" 
+    [style]="menuStyle()" position="right"> 
+    <nav class="main-menu" [ngClass]="menuClass()" (mouseleave)="closeDotsMenu()" (mouseenter)="openDotsMenu(true)">
+        <ul>
+            <li>
+                <a>
+                    <i class="fa fa-info ka ka-2x"></i>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <i class="fa fa-exchange ka ka-2x"></i>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <i class="fa fa-expand ka ka-2x"></i>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <i class="fa fa-link ka ka-2x"></i>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <i class="fa fa-cubes ka ka-2x"></i>
+                </a>
+            </li>
+            <li>
+                <a (click)="refreshData()">
+                    <i class="fa fa-refresh ka ka-2x" ></i>
+                </a>
+            </li>
+            <li>
+                <a>
+                    <i class="fa fa-times ka ka-2x"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</p-sidebar> -->

@@ -1,0 +1,263 @@
+.main {
+
+    padding: 25px;
+    max-height: 100vh;
+    justify-content: space-around;
+    overflow-y: scroll;
+    padding-block: 4rem;
+}
+
+.disabled-icon {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.panel-content {
+    flex: align-items-center gap-2
+}
+
+.fade-in-out {
+    transition: opacity 0.5s, visibility .5s;
+    opacity: 0;
+    visibility: hidden;
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+}
+
+
+.clickable {
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    color: var(--data-color, black);
+    // color: #4b16bc;
+
+    width: var(--width, 16px);
+    font-size: var(--size, 16px);
+    height: var(--height, 16px);
+
+    &:hover {
+        color: var(--data-hover-color, black);
+        border-color: var(--data-hover-border-color, black);
+    }
+}
+
+
+//#region button
+
+
+//#endregion
+
+
+/*#region Scroller*/
+@mixin scroller {
+    --width: 0.25rem;
+
+    &::-webkit-scrollbar {
+        width: var(--width);
+        background-color: transparent; // rgb(255 255 255 / 10%);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-image: linear-gradient(45deg, #00aeff, #a68eff);
+        border-radius: 10px;
+
+    }
+}
+
+/*#endregion*/
+
+
+
+/*#region fixing the table identation with scroll=true*/
+:host ::ng-deep {
+    .table-correction {
+
+
+        .p-datatable {
+
+            --_headline-identation: 0.25rem;
+            // background-color: transparent;
+
+
+            td {
+                font-size: 0.85rem;
+            }
+
+
+
+
+            .ng-template-caption {}
+
+            // .p-datatable-scrollable-header {
+            //     // background-color: $header-row-bgcolor;
+            // }
+
+            .p-datatable-header {
+
+
+                display: flex;
+                justify-content: space-between;
+
+                flex-direction: row;
+                margin-left: var(--_headline-identation);
+
+
+
+                >tr {
+
+                    border-width: 0px;
+
+
+                    >th {
+                        position: -webkit-sticky;
+                        position: sticky;
+                        // background-color: transparent;
+                        text-align: right;
+                        // background-color: transparent;
+                        // color: $table-text-color;
+                    }
+
+                    >td {
+                        // border-color: rgba($table-text-color , 0.2);
+
+                    }
+
+                }
+
+
+            }
+
+
+            .p-datatable-wrapper {
+                margin-left: 4px;
+
+            }
+
+            .p-datatable-scrollable-wrapper {
+                .p-datatable-scrollable-view {
+                    .p-datatable-scrollable-header {
+                        margin-left: var(--_headline-identation);
+                        // background-color: transparent;
+
+                        .p-datatable-scrollable-header-box {
+                            padding-right: 0 !important;
+
+
+                        }
+                    }
+
+                    .p-datatable-scrollable-body {
+                        @include scroller;
+
+
+                    }
+                }
+
+            }
+
+
+            .p-datatable-thead {
+
+
+                >tr {
+                    // background-color: red;
+                    // color: $table-text-color;
+                    // border: 1px solid;
+                    // border-color: rgba($menu-wave-color , 0.2);
+
+                    >th {
+
+                        // background-color: $header-row-bgcolor;
+                        // color:$header-row-bgcolor;
+
+                    }
+
+                    >td {}
+
+                    &:nth-child(odd) {}
+                }
+            }
+
+            .p-datatable-tbody {
+                margin-left: var(--_headline-identation);
+                // border-bottom: 5px solid #31687C;
+
+                >tr {
+                    // background-color: red;
+                    // background-color: transparent;
+                    // color: $table-text-color;
+                    // border: 1px solid;
+                    // border-color: rgba($menu-wave-color , 0.2);
+
+                    &:hover {
+                        // border:2px solid red;
+                        // background-color: $opener-wrapper;
+
+                        // box-shadow: 0px 10px 10px -10px #4a6878,
+                        //     0px -10px 10px -10px #4a6878,
+                        //     inset 10px 0px 20px -10px #4a6878,
+                        //     inset -10px 0px 20px -10px #4a6878,
+                        //     10px 10px 10px -10px #4a6878;
+                    }
+
+                    >th {
+                        // text-align: right;
+                        // background-color: transparent;
+                        // color: $table-text-color;
+
+                    }
+
+                    >td {
+                        // border-color: rgba($table-text-color , 0.2);
+                        // text-align: right;
+                        // border-inline: none;
+                        // border-block: 1px solid rgba($table-text-color , 0.2);
+
+                        // .same-line-btns {
+                        //     display: flex;
+                        //     // justify-content: center;
+                        //     // padding: 0px;
+                        //     gap: 1rem;
+
+                        //     &.cntrl {
+                        //         flex-direction: row;
+                        //     }
+                        // }
+
+                        // .take-all-cell {
+                        //     padding: 0px;
+                        // }
+                    }
+
+                }
+
+
+                tr:nth-child(odd) {
+                    // background-color: $row-odd-color;
+                }
+
+            }
+        }
+
+
+
+
+    }
+}
+
+/*#endregion*/
+
+
+
+/* #region Cards styles*/
+
+:host ::ng-deep {}
+
+
+
+/*#endregion Cards styles*/

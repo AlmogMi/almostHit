@@ -1,0 +1,131 @@
+<p-panel [toggleable]="true" [collapsed]="false" class="p-p-3">
+    <ng-template pTemplate="header">
+        <h4>
+            טיפול באירוע - פעילות מתקנת
+        </h4>
+
+    </ng-template>
+
+    <span>
+
+        <p-table #dt [value]="fixActions" [scrollable]="true" dataKey="ACTID" scrollHeight="1000px" [rowHover]="true" editMode="row" 
+        [filterDelay]="0">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="FixActID">
+                        <div class="flex justify-content-between align-items-center">
+                            מספר פעילות מתקנת
+                            <!-- <p-sortIcon field="FixActID"></p-sortIcon>
+                            <p-columnFilter type="text" field="ACTID" display="menu" class="ml-auto"
+                            [showMatchModes]="false" [showApplyButton]="false" [showOperator]="false">
+                        </p-columnFilter> -->
+                        </div>
+                    </th>
+                    <th pSortableColumn="EmpFullName">
+                        <div class="flex justify-content-between align-items-center">
+                            שם העובד לביצוע הפעילות
+                            <p-sortIcon field="EmpFullName"></p-sortIcon>
+                            <p-columnFilter field="EmpFullName" matchMode="contains" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="true" class="ml-auto">
+                          
+                                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                    <p-multiSelect  [options]="filteredValues.EmpFullName" placeholder="Any" (onChange)="filter($event.value)"  >
+                                    
+                                    </p-multiSelect>
+                                </ng-template>
+                            </p-columnFilter>
+                        </div>
+                    </th>
+                    <th pSortableColumn="TODO">
+                        <div class="flex justify-content-between align-items-center">
+                            תיאור המשימה
+                            <p-sortIcon field="TODO"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="FixActEmpRemarks">
+                        <div class="flex justify-content-between align-items-center">
+                            הערות מבצע הפעילות
+                            <p-sortIcon field="FixActEmpRemarks"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="DeadLine">
+                        <div class="flex justify-content-between align-items-center">
+                            תאריך היעד לביצוע
+                            <p-sortIcon field="DeadLine"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="Status">
+                        <div class="flex justify-content-between align-items-center">
+                            סטטוס
+                            <p-sortIcon field="Status"></p-sortIcon>
+                        </div>
+                        <p-columnFilter field="Status" matchMode="contains" display="menu" [showMatchModes]="false" [showOperator]="false" [showAddButton]="true" class="ml-auto">
+                          
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-multiSelect  [options]="filteredValues.Status" placeholder="Any" (onChange)="filter($event.value)"  >
+                                
+                                </p-multiSelect>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-fixAction let-editing="editing">
+
+                <tr [pEditableRow]="fixAction" [ngClass]= "getRowClasses(fixAction)">
+                    <td>{{ fixAction.ACTID}}</td>
+                    <td>{{ fixAction.EmpFullName}}</td>
+                    <td>{{ fixAction.TODO}}</td>
+
+                    <td>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="fixAction.FixActEmpRemarks" />
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{fixAction.FixActEmpRemarks}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td>{{ fixAction.DeadLine}}</td>
+                    <td>{{FixActionStaus[fixAction.Status] | enumDesc: FixActionStausDescriptions }}</td>
+                    <td>
+                        <div class="flex align-items-center justify-content-center gap-2">
+
+                            <button
+                                *ngIf="!editing && (fixAction.EmployeeID?.substring(2) == currentUser.NumberID) && (fixAction.Status == FixActionStaus[FixActionStaus.Open].toString())"
+                                pButton pRipple type="button" pInitEditableRow icon="pi pi-pencil"
+                                (click)="onRowEditInit(fixAction)" class="p-button-rounded p-button-text">
+                            </button>
+                            <button *ngIf="editing" pButton pRipple type="button" pSaveEditableRow icon="pi pi-check"
+                                (click)="onRowEditSave(fixAction)" class="p-button-rounded p-button-text">
+                            </button>
+                            <button *ngIf="editing" pButton pRipple type="button" pCancelEditableRow icon="pi pi-times"
+                                (click)="onRowEditCancel(fixAction,ri)" class="p-button-rounded p-button-text">
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+            </ng-template>
+        </p-table>
+    </span>
+    <div class="p-m-3">
+        <!-- Button to Open Dialog -->
+        <!-- <button pButton type="button" label="Open Yes/No Dialog" (click)="openDialog()"></button> -->
+
+        <!-- Dialog -->
+        <p-dialog [(visible)]="displayDialog" [modal]="true" [closable]="false" header="סגירת משימה">
+            <p>האם להמשיך?</p>
+            <p>פעולה זו תסגור את המשימה</p>
+            <ng-template pTemplate="footer">
+                <button pButton type="button" label="כן" class="p-button-secondary" (click)="onYes()"></button>
+                <button pButton type="button" label="לא" class="p-button-secondary" (click)="onNo()"></button>
+                <button pButton type="button" label="ביטול" class="p-button-secondary" (click)="onNo()"></button>
+            </ng-template>
+        </p-dialog>
+
+
+    </div>
+
+</p-panel>

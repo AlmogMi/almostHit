@@ -1,0 +1,73 @@
+<div class="iai-toolbar bg-black">
+    <span class="left-side">
+        <!-- <i class="icon-iai-logo-iai iai-logo" [routerLink]="['home']"></i> -->
+        <img class="icon-iai-logo-iai iai-logo" src="assets\img\icon-itc-title.svg" [routerLink]="['home']">
+        <!-- <div class="title" [routerLink]="['home']">
+            <span class="pill">בלמ'ס</span>
+            <span>{{ appName }}</span>
+        </div> -->
+        <!-- <iai-notifications></iai-notifications> -->
+        <!-- <iai-like-comments></iai-like-comments> -->
+        <!-- <tile-bank-trigger-button></tile-bank-trigger-button> -->
+        <!-- <iai-search-trigger-button></iai-search-trigger-button> -->
+
+
+    </span>
+    <span class="edi-title"  [routerLink]="['home']">
+        <!-- <span>בלמ'ס</span> -->
+        <h1>{{ appName }}</h1>
+    </span>
+    <span class="right-side bg-black">
+        <div class="user-section" role="button" (click)="showUserPanel=!showUserPanel">
+            <img class="user-avatar" [src]="(userImage$ | async) || ''" alt="">
+            <span role="button" class="username" *ngIf="userDetails$ | async as userDetails"> {{ userDetails.FirstName
+                }} {{ userDetails.LastName }}</span>
+            <i class="icon-iai-down"></i>
+        </div>
+    </span>
+
+</div>
+<div class="toolbar-extention">
+    <tile-bank-store></tile-bank-store>
+    <iai-search-toolbar></iai-search-toolbar>
+</div>
+<!-- <ng-container *ngIf="showUserPanel">
+    <div class="mask" (click)="showUserPanel=false"></div>
+    <div class="user-panel">
+        <section>
+            <div class="info">
+                <span class="main">ימי חופש</span>
+                <span class="secondary">יצאת ל 32 ימי מחלה</span>
+            </div>
+            <span class="pill bg-scarlet">
+                <span>4-</span>
+            </span>
+        </section>
+        <section>
+            <div class="info">
+                <span class="main">ייתרת ימי מחלה</span>
+                <span class="secondary">נוצלו 25</span>
+            </div>
+            <span class="pill bg-blue">
+                <span>200</span>
+            </span>
+        </section>
+        <section>
+            <div class="info">
+                <span class="main">נקודות זכות</span>
+                <span class="secondary">נוצלו 255 נקודות זכות</span>
+            </div>
+            <span class="pill bg-blue">
+                <span>8</span>
+            </span>
+        </section>
+        <section>
+            <div class="info">
+                <span class="main">קרדיט</span>
+            </div>
+            <span class="pill bg-frog-green">
+                <span>55</span>
+            </span>
+        </section>
+    </div>
+</ng-container> -->

@@ -1,0 +1,14 @@
+<iai-sidebar class="do-not-print"></iai-sidebar>
+<app-side-bar-right class="do-not-print" #sbr></app-side-bar-right>
+<div class="main-layout" [ngClass]="{
+    'p-35': (!sbr.isOpened && sbr.hasBeenOpened), 
+    'p-144': sbr.isOpened
+}">
+    <iai-toolbar class="do-not-print"></iai-toolbar>
+
+    <span class="app-body">
+        <router-outlet>
+        </router-outlet>
+        
+    </span>
+</div>

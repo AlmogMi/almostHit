@@ -1,0 +1,82 @@
+
+
+  <div #sidebar class="side-bar-right" [ngClass]="{'open': isOpened, 'close': (!isOpened && hasBeenOpened)}" (mouseenter)="open()" (mouseleave)="close()"> 
+  <div class="top-part">
+    <div  class="menu-icon-container">
+      <i *ngIf="isOpened" class="icon-iai-pin1x pin-icon" (click)="toggleLock()" [ngClass]="{'pinned':locked}"></i>
+        <i class="menu-icon icon-material-menu" (click)="cancelLock()"></i>
+    </div>
+ 
+    <div *ngFor="let route of (routes$ | async) as routes">
+      <div class="main-row" pTooltip="&nbsp;&nbsp;{{route.data?.label}}&nbsp;&nbsp;" (click)="route.isOpened=!route.isOpened" showDelay="100"
+        [tooltipDisabled]="isOpened" 
+        [routerLink]="!route.children? route.url : null" 
+        [routerLinkActive] = "!route.children? 'selected' : ''"
+        [attr.routerLinkActive]="activeRouteUrl.startsWith(route.url)"
+        [class.selected]="activeRouteUrl.startsWith(route.url)">
+        <p [class]="route.data?.icon"></p>
+        <!-- <div>
+          <span>{{activeRouteUrl }}</span>
+          <span>{{getRouteUrl(route) }}</span>
+          <span>{{activeRouteUrl.startsWith(getRouteUrl(route)) }}</span>
+        </div> -->
+        <span [hidden]="!isOpened">{{route.data?.label}}</span>
+        <ng-container *ngIf="route.children && isOpened">
+          <p [ngClass]="route.isOpened ? 'icon-iai-minus' : 'icon-iai-plus'"></p>
+        </ng-container>
+      </div>
+      <div *ngIf="route.children" class="menu-expansion" [class.no-pad]="!route.isOpened || !isOpened">
+        <ng-container *ngIf="isOpened && route.isOpened">
+          <a *ngFor="let routeChild of route.children" class="menu-expansion-item" 
+          [routerLink]="routeChild.url"
+          [routerLinkActive] = "'selected'"
+          [attr.routerLinkActive]="routeChild.url === activeRouteUrl"
+          >{{routeChild.data?.label}}</a>
+        </ng-container>
+      </div>
+
+
+</div>
+
+    <!-- <div class="main-row" routerLink="/home" routerLinkActive="selected" pTooltip="&nbsp;&nbsp;בית&nbsp;&nbsp;"
+      showDelay="100" [tooltipDisabled]="isOpened" [style.marginTop.px]="[isOpened ? '0' : '32']">
+      <p class="icon-iai-home"></p>
+      <span [hidden]="!isOpened">בית</span>
+    </div> -->
+  </div>
+  <div class="bottom-part" *ngIf="isOpened">
+
+    <!-- <div class="bottom-row">
+      <span>תאריכון</span>
+    </div>
+    <div class="bottom-row">
+      <span>טבלה עם בחירה מרובה</span>
+    </div> -->
+    <div class="bottom-row" routerLink="examples/direction-approval">
+      <span>בר התקדמות</span>
+    </div>
+   <!-- <div class="bottom-row">
+      <span>גיידים מעטפת</span>
+    </div>
+    <div class="bottom-row">
+      <span>גיידים עמוד הבית</span>
+    </div>
+    <div class="bottom-row">
+      <span>גיידים חיפוש</span>
+    </div> -->
+  </div>
+</div>
+<div class="floating-action" [ngClass]="[isOpened ? 'goLeft': 'goRight']"  role="button" (click)="toggleExtraMenu()">
+  <i class="icon-iai-more-options"></i>
+</div>
+<div *ngIf="extraMenuItems && extraMenuItems.length > 0 " class="extra-menu" [ngClass]="[isOpened ? 'left' : 'right', showExtraMenu ? 'fade-in' : 'fade-out']">
+  <div *ngFor="let menuItem of extraMenuItems" class="extra-menu-item" (click)="menuItem.onClick(event)">
+    <span class="icon">
+      <i [class]="menuItem.icon"></i>
+    </span>
+    <span>{{ menuItem.label }}</span>
+  </div>
+  <div class="arrow-right"></div>
+</div>
+
+<div class="iai-mask" style="opacity:0" *ngIf="showExtraMenu" (click)="hideExtraMenu()"></div>

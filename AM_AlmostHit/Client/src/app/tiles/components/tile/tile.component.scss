@@ -1,0 +1,207 @@
+@import 'src/styles/colors';
+
+$toolbarHeight: 48px;
+
+p-card {
+	p-header{
+		a {
+			color: #fff;
+			cursor: pointer;
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+		tile-menu {
+			position: absolute;
+			left: 4px;
+			top: 10px;
+		}
+		.spinner-wrapper{
+			position: absolute;
+			top: 10px;
+			left: 48px;
+			z-index: 2;
+			.spinner{
+				// Common styles
+				width: 18px;
+				height: 18px;
+				
+				// Individual styles
+			  
+				&.spinner2{
+				  border: 2px solid transparent;
+				  border-top-color: rgba(#fff, .5);
+				  border-bottom-color: rgba(#fff, .5);
+				  border-radius: 50%;
+				  animation: rotation .8s ease infinite;
+				}
+				
+			  }
+		}
+		.icon-drag {
+			position: absolute;
+			top: 10px;
+			left: 24px;
+			font-size: 16px;
+		}
+	}
+}
+
+
+
+	
+//   i.icon-iai-dots{
+//     right:5px;
+//     top:14px;
+//     left: auto;
+//   }
+//   i.icon-material-zoom_out_map{
+//     left:5px;
+//     cursor: move;
+//     font-size: 1em;
+//     top: 10px;
+//   }
+//}
+nav {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+	nav ul, nav li {
+		outline: 0;
+		margin: 0;
+    padding: 0;
+    list-style: none;
+	}
+
+	.main-menu li:hover > a, nav.main-menu li.active > a, .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus, .dropdown-menu > .active > a, .dropdown-menu > .active > a:hover, .dropdown-menu > .active > a:focus, .no-touch .dashboard-page nav.dashboard-menu ul li:hover a, .dashboard-page nav.dashboard-menu ul li.active a {
+		color: #efefef;
+		background-color: #999;
+		transition: all 0.3s ease-in;
+	}
+
+.main-menu {
+	display: block;
+	background: #efefef;
+	border-right: 1px solid #e5e5e5;
+	position: absolute;
+	height: 100%;
+	top: 0;
+	bottom: 0;
+	/*top: 35px;
+	height: calc(100%-35px);*/
+	/*right: -37px;*/
+	width: 100%;
+	overflow: hidden;
+	-moz-transition: all linear 0.5s;
+	-o-transition: all linear 0.5s;
+	-webkit-transition: all linear 0.5s;
+	transition: all linear 0.5s;
+	z-index: 2;
+	opacity: 0.9;
+}
+
+.mainMenuSmall {
+	/*right:-73px;
+	width: 72px;*/
+}
+
+
+.main-menu > ul {
+	margin: 4px 0;
+}
+
+.mainMenuSmall > ul {
+	-moz-column-count: 2;
+	-webkit-column-count: 2;
+	column-count: 2;
+	-moz-column-gap: 2px;
+	-webkit-column-gap: 2px;
+	column-gap: 2px;
+	max-height: 100%;
+	direction: ltr;
+}
+
+.main-menu li {
+	position: relative;
+	display: inline-block;
+	width: 36px;
+	background-color: #efefef;
+}
+
+	.main-menu li > a {
+		position: relative;
+		display: table;
+		border-collapse: collapse;
+		border-spacing: 0;
+		color: #999;
+		font-family: arial;
+		font-size: 14px;
+		text-decoration: none;
+		-moz-transform: translateZ(0) scale(1,1);
+		-ms-transform: translateZ(0) scale(1,1);
+		-o-transform: translateZ(0) scale(1,1);
+		-webkit-transform: translateZ(0) scale(1,1);
+		transform: translateZ(0) scale(1,1);
+		-webkit-transition: all 0.3s ease-in;
+		-moz-transition: all 0.3s ease-in;
+		-o-transition: all .1s linear;
+    transition: all 0.3s ease-in;
+    cursor: pointer;
+	}
+
+  .main-menu li:hover > a, nav.main-menu li.active > a, .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus, .dropdown-menu > .active > a, .dropdown-menu > .active > a:hover, .dropdown-menu > .active > a:focus, .no-touch .dashboard-page nav.dashboard-menu ul li:hover a, .dashboard-page nav.dashboard-menu ul li.active a {
+		color: #efefef;
+		background-color: #999;
+		transition: all 0.3s ease-in;
+	}
+.main-menu .nav-icon {
+	position: relative;
+	display: table-cell;
+	width: 36px;
+	height: 35px;
+	text-align: center;
+	vertical-align: middle;
+	font-size: 18px;
+}
+
+.main-menu .nav-text {
+	position: relative;
+	display: table-cell;
+	vertical-align: middle;
+	width: 0px;
+	font-family: 'Titillium Web', sans-serif;
+}
+
+.main-menu > ul.logout {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+}
+.ka {
+	position: relative;
+	display: table-cell !important;
+	width: 36px;
+	height: 33px;
+	text-align: center;
+	vertical-align: middle;
+	font-size: 20px;
+}
+
+.ka-2x {
+	font-size: 1.8em;
+}
+
+
+
+@keyframes rotation{
+	from{
+		transform: rotate(0deg);
+	}
+	to{
+		transform: rotate(360deg);
+	}
+}  
+  

@@ -1,0 +1,109 @@
+<div *ngIf="newSapInt" class="frm-container">
+  <form [formGroup]="frm" (ngSubmit)="submit(frm.value)" novalidate autocomplete="off">
+    <div class="form-row">
+      <div class="form-group">
+        <span class="ui-float-label">
+          <input formControlName="InterfaceGroup" type="text" required="required"
+            pInputText>
+          <label for="InterfaceGroup">קבוצת ממשקים</label>
+          <button *ngIf="InterfaceGroup.touched && InterfaceGroup.value" class="btn-erase" (click)="InterfaceGroup.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InterfaceGroup.touched && InterfaceGroup.dirty && InterfaceGroup.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+
+      <div class="form-group">
+        <span class="ui-float-label">
+
+          <input formControlName="InterfaceName" type="text"
+            required="required" pInputText>
+
+          <label for="InterfaceName">שם ממשק</label>
+          <button *ngIf="InterfaceName.touched && !!InterfaceName.value" class="btn-erase" (click)="InterfaceName.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InterfaceName.touched && InterfaceName.dirty && InterfaceName.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+      <div class="form-group">
+          <span class="ui-float-label">
+  
+            <input formControlName="InterfaceDesc" type="text"
+              required="required" pInputText>
+  
+            <label for="InterfaceDesc">תיאור ממשק</label>
+            <button *ngIf="InterfaceDesc.touched && !!InterfaceDesc.value" class="btn-erase" (click)="InterfaceDesc.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>
+          <span *ngIf="InterfaceDesc.touched && InterfaceDesc.dirty && InterfaceDesc.invalid" class="form-control-feedback error">שדה חובה</span>
+        </div>
+
+
+      <div class="form-group">
+        <span class="ui-float-label">
+          <p-dropdown formControlName="InterfaceDirection" [options]="interfaceDirectionOptions"
+            [showClear]="true" placeholder=" " [style]="{'width':'100%','height':'32px'}" required="required">
+            <ng-template let-item pTemplate="selectedItem">
+              <div class="iai-dd-option-selected">{{item.label}}</div>
+            </ng-template>
+            <ng-template let-option pTemplate="item">
+              <div class="iai-dd-option">{{option.label}}</div>
+            </ng-template>
+          </p-dropdown>
+          <label for="InterfaceDirection">כיוון הממשק</label>
+          <button *ngIf="InterfaceDirection.touched && InterfaceDirection.value" class="btn-erase" (click)="InterfaceDirection.setValue(null)">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InterfaceDirection.touched && InterfaceDirection.dirty && InterfaceDirection.invalid" class="form-control-feedback error">שדה חובה</span>
+
+      </div>
+
+
+
+    </div>
+    <div class="form-section-name">
+      <div class="main">פרטי אחראים</div>
+      <div class="secondary"></div>
+    </div>
+    <div class="form-row" style="flex-wrap: wrap">
+      <div class="form-group">
+        <span class="ui-float-label">
+          <input formControlName="InterfaceResponsible" type="text"
+            required="required" pInputText>
+          <label for="InterfaceResponsible">אחראי ממשק</label>
+          <button *ngIf="InterfaceResponsible.touched && !!InterfaceResponsible.value" class="btn-erase" (click)="InterfaceResponsible.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="InterfaceResponsible.touched && InterfaceResponsible.dirty && InterfaceResponsible.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+      <div class="form-group">
+        <span class="ui-float-label">
+          <input formControlName="CategoryResponsible" type="text"
+            required="required" pInputText>
+          <label for="CategoryResponsible">אחראי קטגוריה</label>
+          <button *ngIf="CategoryResponsible.touched && !!CategoryResponsible.value" class="btn-erase" (click)="CategoryResponsible.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>
+        <span *ngIf="CategoryResponsible.touched && CategoryResponsible.dirty && CategoryResponsible.invalid" class="form-control-feedback error">שדה חובה</span>
+      </div>
+    </div>
+    <p>להאמית קרהשק סכעיט דז מא, מנכם למטכין נשואי מנורךגולר מונפרר סוברט לורם שבצק יהול, לכנוץ בעריר גק ליץ, ושבעגט. צש בליא,
+      מנסוטו צמלח לביקו ננבי, צמוקו בלוקריה שיצמה ברורק. הועניב היושבב שערש שמחויט - שלושע ותלברו חשלו שעותלשך וחאית נובש
+      ערששף. זותה מנק הבקיץ אפאח דלאמת יבש, כאנה ניצאחו נמרגי שהכים תוק, הדש שנרא התידם הכייר וק.</p>
+    <div class="buttons">
+      <button type="submit" class="btn-primary" [disabled]="frm.pristine || frm.invalid">שמור</button>
+      <button type="button" class="btn-dark" (click)="close()">בטל</button>
+    </div>
+  </form>
+
+  <div class="form-notifications valid" 
+  *ngIf="frm.invalid && (frm.dirty || frm.touched)"
+  [ngClass]="[(frm.invalid && (frm.dirty || frm.touched)) ? 'opened' : 'closed' ]">
+    <span>יש למלא את השדות המסומנים</span>
+  </div>
+</div>

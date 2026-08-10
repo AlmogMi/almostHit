@@ -1,0 +1,9 @@
+<div class="wrapper">
+  <div class="space"></div>
+  <div class="row" *ngIf="tileData?.Summarized">
+    <div *ngFor="let item of tileData?.Summarized?.collection" class="single" [ngStyle]="{'border-top-color' : item.borderTop , 'background-color' : item.backgroundColor}">
+        <div class="">{{item.countDesc}}</div>
+        <div class="count">{{item.count}}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+
+<ng-container *ngIf="tileData">
+<!-- <iai-simple-number *ngSwitchCase="'A'" [value]="tileData?.summarized?.value" [description]="tileData?.summarized?.description"></iai-simple-number>   -->
+<!-- <iai-summarized-row *ngSwitchCase="'B'">
+</iai-summarized-row> -->
+  <iai-doughnut-chart  [chartData]="tileData?.chartData" [chartOptions]="tileData?.chartOptions"></iai-doughnut-chart>
+</ng-container>

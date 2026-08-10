@@ -1,0 +1,36 @@
+@import './colors';
+
+.ui-chkbox {
+  width: 15px !important;
+  height: 15px !important;
+}
+.ui-chkbox-box {
+  width: 15px !important;
+  height: 15px !important;
+  &.ui-state-active {
+    border-color: $light-blue !important;
+    background-color: $light-blue !important;
+  }
+  &.ui-state-focus {
+    box-shadow: none !important;
+  }
+}
+.ui-chkbox-icon {
+  font-size: 15px !important;
+  left: 1px;
+  bottom: 1px;
+}
+
+.ui-chkbox-label {
+  color: $greyish-brown;
+  margin: 0 8px 0 0 !important;
+  font-size: 15px !important;
+  &.ui-label-active {
+    color: $grey-dark !important;
+    font-weight: bold !important;
+  }
+  &.ui-label-disabled {
+    color: #c9c9c9 !important;
+    font-weight: normal !important;
+  }
+}

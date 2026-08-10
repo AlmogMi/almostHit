@@ -1,0 +1,220 @@
+<div class="frm-container">
+  <div class="info">
+
+    <div>
+      <span>מספר כניסות</span>
+      <iai-pill-badge [value]="5" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+    <div>
+      <span>בשנה האחרונה</span>
+      <iai-pill-badge [value]="5" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+    <div>
+      <span>סטטוס</span>
+      <iai-pill-badge value="נכנס" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+    <div>
+      <span>ת.פתיחה</span>
+      <iai-pill-badge value="8:00 | 13.01.18" bgColor="#8d9aa8" [height]="21"></iai-pill-badge>
+    </div>
+  </div>
+  <form [formGroup]="frm"  novalidate autocomplete="off">
+    <div class="form-row row-reverse">
+      <div class="dropdown-container">
+        <label for="prop6" [class.visible]="!!prop6.value">ביקור יזום ע״י</label>
+        <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="ביקור יזום ע״י" formControlName="prop6" [style]="{'width':'100%','height':'32px'}">
+          <ng-template let-item pTemplate="selectedItem">
+            <div class="iai-dd-option-selected">{{item.label}}</div>
+          </ng-template>
+          <ng-template let-option pTemplate="item">
+            <div class="iai-dd-option">{{option.label}}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="prop5" [class.visible]="!!prop5.value">מפעל</label>
+        <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="מפעל" formControlName="prop5" [style]="{'width':'100%','height':'32px'}">
+          <ng-template let-item pTemplate="selectedItem">
+            <div class="iai-dd-option-selected">{{item.label}}</div>
+          </ng-template>
+          <ng-template let-option pTemplate="item">
+            <div class="iai-dd-option">{{option.label}}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="prop4" [class.visible]="!!prop4.value">ביקור יזום ע״י</label>
+        <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="ביקור יזום ע״י" formControlName="prop4" [style]="{'width':'100%','height':'32px'}">
+          <ng-template let-item pTemplate="selectedItem">
+            <div class="iai-dd-option-selected">{{item.label}}</div>
+          </ng-template>
+          <ng-template let-option pTemplate="item">
+            <div class="iai-dd-option">{{option.label}}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="prop3" [class.visible]="!!prop3.value">ממן</label>
+        <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="ממן" formControlName="prop3" [style]="{'width':'100%','height':'32px'}">
+          <ng-template let-item pTemplate="selectedItem">
+            <div class="iai-dd-option-selected">{{item.label}}</div>
+          </ng-template>
+          <ng-template let-option pTemplate="item">
+            <div class="iai-dd-option">{{option.label}}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+      <div class="dropdown-container">
+        <label for="prop2" [class.visible]="!!prop2.value">ביקור יזום ע״י</label>
+        <p-dropdown [options]="selectOptions" [showClear]="true" placeholder="ביקור יזום ע״י" formControlName="prop2" [style]="{'width':'100%','height':'32px'}">
+          <ng-template let-item pTemplate="selectedItem">
+            <div class="iai-dd-option-selected">{{item.label}}</div>
+          </ng-template>
+          <ng-template let-option pTemplate="item">
+            <div class="iai-dd-option">{{option.label}}</div>
+          </ng-template>
+        </p-dropdown>
+      </div>
+      <div class="calendar-group">
+        <div class="icon" (click)="cal.overlayVisible ? cal.onInputBlur($event) : cal.onInputClick($event)">
+          <i class="icon-iai-Group"></i>
+        </div>
+        <p-calendar #cal formControlName="prop1"
+          name="prop1"
+          selectionMode="range"
+          dateFormat="dd.mm.yy"
+          placeholder="תאריכים"
+          [locale]="he"
+          [showOtherMonths]="false"
+          [numberOfMonths]="2"
+          [inputStyle]="calendarInlineStyle"
+          rangeRequired="rangeRequired">
+          <ng-template pTemplate="date" let-date>
+            <span class="calendar-cell" calCellClass [date]="date" [dates]="prop1.value">
+              <span>{{date.day}}</span>
+            </span>
+          </ng-template>
+        </p-calendar>
+      </div>
+    </div>
+    <div class="form-section-name">
+      <div class="main">פרטי המבקר ותנאיו</div>
+      <div class="secondary">מלל שרוצים</div>
+    </div>
+    <div class="form-row" style="flex-wrap: wrap">
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="name" type="text" formControlName="name" pInputText>
+          <label for="name">שם</label>
+          <button *ngIf="name.dirty && !!name.value" class="btn-erase" (click)="name.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="idNum" type="text" formControlName="idNum" pInputText>
+          <label for="name">תעודת זהות</label>
+          <button *ngIf="idNum.dirty && !!idNum.value" class="btn-erase" (click)="idNum.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="company" type="text" formControlName="company" pInputText>
+          <label for="company">חברה</label>
+          <button *ngIf="company.dirty && !!company.value" class="btn-erase" (click)="company.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="name2" type="text" formControlName="name2" pInputText>
+          <label for="name2">שם</label>
+          <button *ngIf="name2.dirty && !!name2.value" class="btn-erase" (click)="name2.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="idNum2" type="text" formControlName="idNum2" pInputText>
+          <label for="idNum2">תעודת זהות</label>
+          <button *ngIf="idNum2.dirty && !!idNum2.value" class="btn-erase" (click)="idNum2.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+      <div class="form-group mb-21">
+        <span class="ui-float-label">
+          <input id="company2" type="text" formControlName="company2" pInputText>
+          <label for="company2">חברה</label>
+          <button *ngIf="company2.dirty && !!company2.value" class="btn-erase" (click)="company2.setValue('')">
+            <i class="icon-iai-close1x"></i>
+          </button>
+        </span>        
+      </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="name3" type="text" formControlName="name3" pInputText>
+            <label for="name3">שם</label>
+            <button *ngIf="name3.dirty && !!name3.value" class="btn-erase" (click)="name3.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="idNum3" type="text" formControlName="idNum3" pInputText>
+            <label for="idNum3">תעודת זהות</label>
+            <button *ngIf="idNum3.dirty && !!idNum3.value" class="btn-erase" (click)="idNum3.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="company3" type="text" formControlName="company3" pInputText>
+            <label for="company3">חברה</label>
+            <button *ngIf="company3.dirty && !!company3.value" class="btn-erase" (click)="company3.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="name4" type="text" formControlName="name4" pInputText>
+            <label for="name4">שם</label>
+            <button *ngIf="name4.dirty && !!name4.value" class="btn-erase" (click)="name4.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="idNum4" type="text" formControlName="idNum4" pInputText>
+            <label for="idNum4">תעודת זהות</label>
+            <button *ngIf="idNum4.dirty && !!idNum4.value" class="btn-erase" (click)="idNum4.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+        <div class="form-group mb-21">
+          <span class="ui-float-label">
+            <input id="company4" type="text" formControlName="company4" pInputText>
+            <label for="company4">חברה</label>
+            <button *ngIf="company4.dirty && !!company4.value" class="btn-erase" (click)="company4.setValue('')">
+              <i class="icon-iai-close1x"></i>
+            </button>
+          </span>        
+        </div>
+      </div>
+      <p>להאמית קרהשק סכעיט דז מא, מנכם למטכין נשואי מנורךגולר מונפרר סוברט לורם שבצק יהול, לכנוץ בעריר גק ליץ, ושבעגט. צש בליא, מנסוטו צמלח לביקו ננבי, צמוקו בלוקריה שיצמה ברורק. הועניב היושבב שערש שמחויט - שלושע ותלברו חשלו שעותלשך וחאית נובש ערששף. זותה מנק הבקיץ אפאח דלאמת יבש, כאנה ניצאחו נמרגי שהכים תוק, הדש שנרא התידם הכייר וק.</p>
+      <div class="buttons">
+        <button type="submit" class="btn-primary">שמור</button>
+        <button type="button" class="btn-dark">בטל</button>
+      </div>
+  </form>
+</div>

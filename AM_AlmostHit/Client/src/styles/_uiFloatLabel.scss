@@ -1,0 +1,96 @@
+@import './colors';
+
+@mixin floatingLabel {
+  top: 0 !important;
+  padding: 0 4px;
+  background-color: #fff;
+  font-size: 11px !important;
+  color: #616870 !important;
+}
+
+.ui-float-label {
+  label {
+    left: unset !important;
+    right: 9px;
+    font-size: 15px;
+    color: $greyish-brown !important;
+  }
+  button.btn-erase {
+    position: absolute;
+    top: 9px;
+    right: calc(100% - 24px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f3f3;
+    i {
+      color: #737373;
+      font-size: 7px;
+    }
+    &:hover {
+      cursor: pointer;
+      border: 1px solid #737373;
+    }
+  }
+  input, p-dropdown, p-calendar, p-autoComplete {
+    &:disabled {
+      ~ label {
+        color: #9b9b9b !important;
+      }
+    }
+    &:focus, &:hover, &.ui-inputwrapper-focus,
+    &.ui-state-filled, &.ui-inputwrapper-filled {
+      ~ label {
+        @include floatingLabel();
+      }
+    }
+    &.ng-touched.ng-invalid {
+      ~ label {
+        color: $scarlet !important;
+      }
+    }
+  }
+}
+
+.search-form-component {
+  .ui-float-label {
+    label {
+      color: rgba(255,255,255,0.64) !important;
+    }
+    input, p-dropdown, p-calendar, p-autoComplete {
+      &:focus, &:hover, &.ui-state-filled, 
+      &.ui-inputwrapper-filled, &.ui-inputwrapper-focus {
+        ~ label {
+          background-color: $dark-blue !important;
+          color: #fff !important;
+        }
+      }
+    }
+  }
+}
+
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ui-float-label {
+    label {
+      left: auto !important;
+    }
+    button.btn-erase {
+      i {
+        position: relative;
+        right: -2px;
+      }
+      &:hover {
+        i {
+          right: -3px;
+        }
+      }
+    }
+  }
+}

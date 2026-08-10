@@ -1,0 +1,77 @@
+<p-panel [toggleable]="true" [collapsed]="!isSafetyManagerStatus" class="p-p-3">
+    <ng-template pTemplate="header">
+        <h2> טיפול באירוע - ממונה בטיחות </h2>
+       
+        <button *ngIf="isSafetyManager" pButton pRipple icon="pi pi-check" label="אשר" [disabled] = "checkIfCanApprove()"
+            class=" p-button-rounded p-button-raised p-button-text p-buttדon-success p-button-sm" (click)="onApprove()">
+        </button>
+        
+    </ng-template>
+
+
+    <ng-template pTemplate="content">
+        <div class="safety-manager-content">
+            <!-- <div class="p-float-label"> -->
+            <h4> בירור נסיבות האירוע </h4>
+
+
+            <span class="content-container">
+
+                <span class="selecting-span">
+                    <h5> האם דרוש תחקיר </h5>
+                    <p-selectButton [options]="NeedInquery" optionLabel="label" optionValue="code"
+                        [(ngModel)]="currIncident.isNeedInquiry" (onOptionClick)="needInqueryClicked($event)" [disabled] = "!isSafetyManagerStatus">
+
+                    </p-selectButton>
+                </span>
+
+                <!-- <span [ngClass]="{'show':addAppForm.controls.IsNiud.value}" class=" p-mr-4 fade-in-out"> -->
+
+                <span class="fade-in-out"  [ngClass]="{'show':isNeedInquiry}" >
+                    <a href="http://mmniwebapp11.maman.iai/Inqn02/homes/homeUser" target="_blank">מערכת חקירים</a>
+                </span>            
+                <span class="inquiry-wrapper fade-in-out"  [ngClass]="{'show':!isNeedInquiry}">
+                    <span>
+                        <h5> גורם\סיבות שורש </h5>
+                        <textarea [rows]="2" [cols]="20" readonlyInput="true" autoResize="true" label="גורם\סיבות שורש "
+                            [(ngModel)]="currIncident.RootCause">
+                        </textarea>
+
+                    </span>
+
+                    <!--  -->
+                    <span>
+                        <h5> בחירת אחראי לבירור </h5>
+                        <span class="p-float-label">
+                            <p-autoComplete [suggestions]="generalFilResult" [(ngModel)]="currIncident.ResponsibleEmpID"
+                                (completeMethod)="filterAutoCom($event,allEmps,'FullName','EmployeeID')"
+                                field="FullName" datakey="EmployeeID" [forceSelection]="true">
+                            </p-autoComplete>
+
+                        </span>
+                    </span>
+                    <span class="p-d-flex " *ngIf="currIncident.ResponsibleEmpID">
+                        <div class="">
+                            <h4> מספר אישי</h4>
+                            <p> {{currIncident.ResponsibleEmpID?.EmployeeID}} </p>
+                        </div>
+
+                        <div class=" p-mx-3">
+                            <h4> שם עובד</h4>
+                            <p> {{currIncident.ResponsibleEmpID?.FullName}} </p>
+                        </div>
+
+                        <div class=" p-mx-3">
+                            <h4> מפעל</h4>
+                            <p> {{currIncident.ResponsibleEmpID?.Mifal}} </p>
+                        </div>
+                    </span>
+
+                </span>
+
+            </span>
+        </div>
+
+    </ng-template>
+
+</p-panel>

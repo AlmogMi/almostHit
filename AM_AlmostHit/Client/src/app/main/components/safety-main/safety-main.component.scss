@@ -1,0 +1,10 @@
+:host ::ng-deep .p-button {
+    margin-right: .5rem;
+}
+.mainSafetyContainer
+{
+    display: grid;
+    grid-template-rows:.5fr 1fr 5fr ;
+
+    gap: 3rem;
+}

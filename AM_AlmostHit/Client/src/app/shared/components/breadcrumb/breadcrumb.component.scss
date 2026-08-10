@@ -1,0 +1,27 @@
+:host {
+  width: 100%;
+}
+
+.breadcrumb {
+  background-color: #fff;
+  color: #9b9b9b;
+  font-size: 11px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  .path-item {
+    display: flex;
+    align-items: center;
+    span {
+      margin: 0 9px;
+      cursor: pointer;
+      &.active {
+        color: #303d4b;
+        font-weight: 600;
+      }
+    }
+    i {
+      color: #9b9b9b;
+    }
+  }
+}

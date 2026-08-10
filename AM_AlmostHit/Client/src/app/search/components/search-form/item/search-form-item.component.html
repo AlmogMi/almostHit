@@ -1,0 +1,29 @@
+<ng-container [formGroup]="form">
+  <div class="input-container-dark">
+    <span class="ui-float-label">
+      <ng-container [ngSwitch]="searchItem.controlType">
+        <input *ngSwitchCase="'textbox'" #searchItem.key [id]="searchItem.key" [type]="searchItem.type" [formControlName]="searchItem.key"
+          pInputText>
+        <p-dropdown *ngSwitchCase="'dropdown'" 
+        [id]="searchItem.key" 
+        [formControlName]="searchItem.key" 
+        [options]="searchItem.options"
+        [style]="{'height':'32px'}"
+          [autoWidth]="false" placeholder=" " >
+        </p-dropdown>
+        <p-calendar *ngSwitchCase="'date'" [id]="searchItem.key" [formControlName]="searchItem.key" [selectionMode]="searchItem.selectionMode"
+          dateFormat="dd.mm.yy" placeholder=" " [locale]="he" [showOtherMonths]="false" [numberOfMonths]="searchItem.selectionMode == 'range' ? 2 : 1"
+          >
+          <ng-template pTemplate="date" let-date>
+            <span class="calendar-cell" calCellClass [date]="searchItem.value" [dates]="searchItem.value">
+              <span>{{date.day}}</span>
+            </span>
+          </ng-template>
+        </p-calendar>
+
+      </ng-container>
+
+      <label [for]="searchItem.key">{{searchItem.label }}</label>
+    </span>
+  </div>
+</ng-container>

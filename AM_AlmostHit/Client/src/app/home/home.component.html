@@ -1,0 +1,198 @@
+<div class="home-component">
+  <div class="header">
+    <div class="summary-row" *ngFor="let item of smallCards">
+      <div class="value" [style.backgroundColor]="item.thumbnailColor">
+        <span>{{item.value}}</span>
+      </div>
+      <div class="info">
+        <div class="main">{{item.title}}</div>
+        <div class="secondary">{{item.subTitle}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="p-grid dashboard">
+    <div class="p-col-fixed">
+      <p-card styleClass="card">
+        <p-header>
+          נכסים שלי
+          <span class="p-subheader">26 נכסים</span>
+          <i class="icon-iai-dots"></i>
+        </p-header>
+        <iai-doughnut-chart></iai-doughnut-chart>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="card">
+        <p-header>
+          בקשותיך
+          <span class="p-subheader">3</span>
+          <i class="icon-iai-dots"></i>
+          <button>כפתור</button>
+        </p-header>
+        <div class="user-requests">
+          <iai-user-request *ngFor="let request of userRequests; last as isLast" [showBorderBottom]="isLast ? false : true" [userRequest]="request"></iai-user-request>
+        </div>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="card">
+        <p-header>
+          הסיכומים שלך          
+          <i class="icon-iai-dots"></i>
+        </p-header>
+        <div class="summary">
+          <div class="summary-row">
+            <iai-pill-badge [value]="-4" [bgClass]="'bg-scarlet'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">ימי חופש</div>
+              <div class="secondary">יצאה ל 32 ימי מחלה במשך שנתיים</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="200" [bgClass]="'bg-blue'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">ייתרת ימי מחלה</div>
+              <div class="secondary">נוצלו 25</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="8" [bgClass]="'bg-blue'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">נקודות זכות</div>
+              <div class="secondary">נוצלו 255 נקודות זכות</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="55" [bgClass]="'bg-frog-green'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">קרדיט</div>
+            </div>
+          </div>
+        </div>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="stick">
+        <p-header>
+          מדבקה
+          <span class="triangle"></span>
+        </p-header>
+        <div class="summary">
+          <div class="sticker-item">
+            <div class="info">
+              <div class="main purple">יומולדת לשאול שאולי</div>
+              <div class="secondary">18.05.19</div>
+            </div>
+            <div class="sticker-icon">
+              <i class="icon-iai-cake purple"></i>
+            </div>
+          </div>
+          <div class="sticker-item">
+            <div class="info">
+              <div class="main light-green">הרמת כוסית חנוכה</div>
+              <div class="secondary">02.12.18  |  14:55  |  במעודון טילים</div>
+            </div>
+            <div class="sticker-icon">
+              <i class="icon-iai-party light-green"></i>
+            </div>
+          </div>
+          <div class="sticker-item">
+            <div class="info">
+              <div class="main squash">הרצאת אלקטרוניקה</div>
+              <div class="secondary">18.05.19</div>
+            </div>
+            <div class="sticker-icon">
+              <i class="icon-iai-conference squash"></i>
+            </div>
+          </div>
+          <div class="sticker-item">
+            <div class="info">
+              <div class="main light-green">הרמת כוסית סוף שנה</div>
+              <div class="secondary">30.12.18  |  12:30  |  במעודון טייסת</div>
+            </div>
+            <div class="sticker-icon">
+              <i class="icon-iai-cake light-green"></i>
+            </div>
+          </div>                              
+        </div>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="stick">
+        <p-header>
+          יתרות שלי
+          <span class="triangle"></span>
+        </p-header>
+        <div class="summary">
+          <div class="summary-row">
+            <iai-pill-badge [value]="1075.7" [bgClass]="'bg-frog-green'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">יתרה מחלה</div>
+              <div class="secondary">יצאה ל 32 ימי מחלה במשך שנתיים</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="-88.7" [bgClass]="'bg-scarlet'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">יתרת חופשה</div>
+              <div class="secondary">נוצלו 25</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="-13" [bgClass]="'bg-scarlet'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">נקודות זכות</div>
+              <div class="secondary">נוצלו 255 נקודות זכות</div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <iai-pill-badge [value]="15" [bgClass]="'bg-frog-green'"></iai-pill-badge>
+            <div class="info">
+              <div class="main">קרדיט</div>
+            </div>
+          </div>
+        </div>        
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="empty">
+        <p-header>
+          כותרת
+          <i class="icon-iai-dots"></i>
+        </p-header>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="empty">
+        <p-header>
+          כותרת
+          <i class="icon-iai-dots"></i>
+        </p-header>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="empty">
+        <p-header>
+          כותרת
+          <i class="icon-iai-dots"></i>
+        </p-header>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="empty">
+        <p-header>
+          כותרת
+          <i class="icon-iai-dots"></i>
+        </p-header>
+      </p-card>
+    </div>
+    <div class="p-col-fixed">
+      <p-card styleClass="empty">
+        <p-header>
+          כותרת
+          <i class="icon-iai-dots"></i>
+        </p-header>
+      </p-card>
+    </div>
+  </div>
+</div>

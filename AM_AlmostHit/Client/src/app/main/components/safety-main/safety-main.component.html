@@ -1,0 +1,35 @@
+<span class="mainSafetyContainer">
+
+    <span>
+
+
+        <button pButton type="button" label="רשימת הדיווחים" class="p-button-link" class="p-button-lg"
+            (click)="allInsidens()">
+        </button>
+
+    </span>
+
+    <span class="progress-container">
+        <!-- <p-card> -->
+        <!-- <span> -->
+        <iai-user-request [userRequest]="incStatus" [fullPageDisplay]="true"
+            (activeIndexChange)="handleIndexChange($event)"></iai-user-request>
+
+        <!-- </span> -->
+        <!-- </p-card> -->
+    </span>
+
+
+    <span>
+        <app-new-safety-incident></app-new-safety-incident>
+        <app-safety-manager
+            *ngIf="SafetyIncidentStatus[currnetIncident?.IncidentStatus] >= SafetyIncidentStatus.SafetyManager.toString()"></app-safety-manager>
+        <app-safety-responsible
+            *ngIf="SafetyIncidentStatus[currnetIncident?.IncidentStatus] >= SafetyIncidentStatus.Responsible.toString()"
+             (statusChanged) = "handleStatusChanged($event)"></app-safety-responsible>
+        <!-- <app-fix-action
+            *ngIf="SafetyIncidentStatus[currnetIncident?.IncidentStatus] >= SafetyIncidentStatus.FixAction.toString()"></app-fix-action> -->
+        <!-- <app-table-of-incidents></app-table-of-incidents> -->
+
+    </span>
+</span>

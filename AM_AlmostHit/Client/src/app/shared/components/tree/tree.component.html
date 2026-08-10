@@ -1,0 +1,53 @@
+<div class="tree-wrapper">
+  <div class="units-type-container">
+    <p> מצב בחירה </p>
+    <div class="form-group">
+      <p-radioButton [value]="OrgUnitType.E" [(ngModel)]="unitsType"
+        [label]="OrgUnitTypeUtils.description(OrgUnitType.E)" labelStyleClass="ml-32" (onClick)="resetTree()">
+      </p-radioButton>
+      <p-radioButton [value]="OrgUnitType.O" [(ngModel)]="unitsType"
+        [label]="OrgUnitTypeUtils.description(OrgUnitType.O)" labelStyleClass="ml-32" (onClick)="resetTree()">
+      </p-radioButton>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <div class="form-group">
+      <span class="ui-float-label">
+        <p-autoComplete id="inputSearch" [(ngModel)]="autoCompleteText" (ngModelChange)="autoCompleteSelected($event)"
+          [suggestions]="autoCompleteData" (completeMethod)="getAutoComplete($event.query)" field="label"
+          [forceSelection]="true"></p-autoComplete>
+        <label for="inputSearch">חיפוש</label>
+      </span>
+    </div>
+    <a (click)="cleanAutoComplete()">נקה</a>
+  </div>
+  <div class="p-tree-container">
+    <!-- <button type="button" (click)="dropup()">
+      <i class="icon-iai-plus"></i>
+    </button> -->
+    <p-tree [value]="treeData" (onNodeExpand)="loadChildrenData($event.node)" [(selection)]="selected"
+      selectionMode="multiple">
+      <ng-template let-node pTemplate="default">
+        <div (dblclick)="selectNodes()">
+          <a href='{{node.hintLink}}' target="_blank" class="hint-link">
+            {{node.hintLabel}}
+            <span class="ui-treenode-icon pi pi-external-link" *ngIf="node.hintLink"></span>
+          </a>
+          {{node.label}}
+          <span class="ui-treenode-icon {{node.icon}}"></span>
+        </div>
+      </ng-template>
+    </p-tree>
+  </div>
+
+  <div class="buttons-container">
+    <button class="btn-primary" (click)="selectNodes()">בחר</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let unit of selected">
+      {{unit.label}}
+    </li>
+  </ul>
+</div>

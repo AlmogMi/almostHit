@@ -1,0 +1,135 @@
+<div class="search-result-table-container" [class.items-selected]="!!selectedItems.length">
+  <div class="header">
+    <div class="main">
+      <span class="title">מנהלי ממשק תע״א</span>
+      <span class="results-number">{{searchResults.length}} תוצאות</span>
+      <div class="search-input">
+        <input type="text" placeholder="חיפוש">
+        <i class="icon-iai-search"></i>
+      </div>
+    </div>
+    <button class="new-line">
+      <span>שורה חדשה</span>
+      <i class="icon-iai-plus"></i>
+    </button>
+    <button class="settings">
+      <i class="icon-iai-wheel"></i>
+    </button>
+  </div>
+  <div class="table">
+    <p-table [columns]="cols" [value]="searchResults" [(selection)]="selectedItems" dataKey="Id" tableStyleClass="iai-table">
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          <th class="check-cell">
+            <div class="col-header">
+              <span style="left:10px">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </span>
+            </div>
+          </th>
+          <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+            <div class="col-header">
+              <span>{{col.header}}</span>
+            </div>
+            <p-sortIcon [field]="col.field"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-item let-columns="columns" let-expanded="expanded">
+        <tr [pSelectableRow]="item" [class.expanded]="expanded" [class.error]="item.hasError">
+          <td class="check-cell">
+            <p-tableCheckbox [value]="item" styleClass="checkbox-table"></p-tableCheckbox>
+          </td>
+          <td *ngFor="let col of columns" [pRowToggler]="item">
+            <div [class.error]="(col.field == 'InProgress') && (item[col.field] < 0)">{{item[col.field]}}</div>
+          </td>
+          <td class="options">
+            <span role="button">
+              <i class="icon-iai-lock"></i>
+            </span>
+            <span role="button">
+              <i class="icon-iai-edit"></i>
+            </span>
+            <span role="button">
+              <i class="icon-iai-trash"></i>
+            </span>
+            <a href="#" [pRowToggler]="item">
+              <i [ngClass]="expanded ? 'icon-iai-close1x' : 'icon-iai-down'"></i>
+            </a>
+            <span class="dots" role="button" [pRowToggler]="item">
+              <i class="icon-iai-dots"></i>
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="rowexpansion" let-item let-columns="columns">
+        <tr>
+          <td class="no-padding" [attr.colspan]="columns.length + 2">
+            <div class="expanded-item">
+              <div class="p-grid">
+                <div class="p-col-12">
+                  <b>כותרת טקסט </b>למרקוח איבן איף, ברומץ כלרשט מיחוצים. קלאצי נולום ארווס סאפיאן - פוסיליס קוויס, אקווזמן קוואזי במר מודוף. אודיפו בלאסטיק מונופץ קליר, בנפת נפקט למסון בלרק - וענוף לפרומי בלוף קינץ תתיח לרעח.
+                </div>
+                <div class="p-col-9">
+                  <div class="p-grid">
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2">
+                      <b class="float-right">כותרת</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                  </div>
+                  <div class="p-grid">
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת ארוכה</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת ארוכה</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2 p-offset-1">
+                      <b class="float-right">כותרת ארוכה</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                    <div class="p-col-2">
+                      <b class="float-right">כותרת ארוכה</b>
+                      <span class="float-left">תוכן/ ערך</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-col-3 p-col-align-end">
+                  <span role="button" class="float-left btn-edit" (click)="openUpdateFrm()">ערוך</span>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<app-table-footer-options [items]="selectedItems"></app-table-footer-options>
+
+
+<p-dialog *ngIf="frmUpdateVisible" [(visible)]="frmUpdateVisible" [resizable]="false" styleClass="popup-dialog">
+  <p-header style="float: right">
+    <div class="header-wrapper">
+      <div class="modal-title">עדכון רשומה</div>
+      <div class="modal-subtitle">פרטים</div>
+    </div>
+  </p-header>
+  <examples-form-validation></examples-form-validation>
+</p-dialog>
+
+<div class="iai-mask" *ngIf="frmUpdateVisible" (click)="closeUpdateFrm()"></div>

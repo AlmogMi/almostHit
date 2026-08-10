@@ -1,0 +1,388 @@
+/* You can add global styles to this file, and also import other style files */
+@import './assets/fonts/icon-iai/style.scss';
+// @import './assets/fonts/icomoon/style.scss';
+@import './assets/fonts/icon-material/style.scss';
+
+@import './styles/prime-icons-overwrite';
+@import './styles/colors';
+@import './styles/card';
+@import './styles/sidebar';
+@import './styles/overlay-panel';
+@import './styles/table';
+@import './styles/checkbox';
+@import './styles/tree';
+@import './styles/dialog';
+@import './styles/chart';
+@import './styles/uiFloatLabel';
+@import './styles/inputText';
+@import './styles/multiselect';
+@import './styles/dropdown';
+@import './styles/calendar';
+@import './styles/radioButton';
+@import './styles/tooltip';
+@import './styles/message';
+@import './styles/menu';
+
+@font-face {
+    font-family: "Assistant";
+    src: url('./assets/fonts/assistant/Assistant-Regular.otf');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Assistant";
+    src: url('./assets/fonts/assistant/Assistant-Bold.otf');
+    font-weight: bold;
+    font-style: normal;
+}
+
+body{
+    height: 100vh;
+    font-family: "Assistant";
+    margin: 0;
+    background-color: whitesmoke;
+    .ui-widget {
+        font-family: "Assistant" !important;
+    }
+
+    .ui-sidebar-mask {
+        z-index: 2 !important;
+    }
+    
+    &::-webkit-scrollbar {
+        width: 0 !important;
+    }
+}
+
+.no-padding{
+    padding: 0 !important;
+}
+
+.no-margin {
+    margin: 0;
+}
+
+.pull-left{
+    text-align: left;
+}
+
+.pull-right{
+    text-align: right;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.inline-block{
+    display: inline-block;
+}
+
+.pointer{
+    cursor: pointer;
+}
+
+.no-outline{
+    outline:none;
+}
+
+.float-right {
+    float: right;
+}
+.float-left {
+    float: left;
+}
+
+
+
+
+.iai-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 4
+}
+
+.calendar-cell {
+    width: 40px;
+    height: 39px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #fff;
+    span {
+        font-size: 16px;
+        color: $greyish-brown;
+    }
+}
+
+@mixin summaryRow($padding, $mainFontSize, $secondaryFontSize) {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: $padding;
+    width: 100%;
+    min-height: 55px;
+    &:hover {
+        background-color: $white-five;
+    }
+    .info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .main {
+            font-size: $mainFontSize;
+            font-weight: 600;
+            line-height: 14px;
+            color: $grey-dark;
+            margin-bottom: 3px;
+        }
+        .secondary {
+            font-size: $secondaryFontSize;
+            line-height: 14px;
+            color: $grey-light;
+        }
+    }
+}
+
+.summary-row {
+    @include summaryRow(0 14.1px 0 15px, 15px, 11px);
+}
+
+.sticker-item {
+    @include summaryRow(0 14.1px 0 15px, 15px, 11px);
+    justify-content: flex-end;
+    .sticker-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: $dark-white;
+        margin-left: 11px;
+        i {
+            font-size: 20px;
+        }
+    }
+}
+
+.search-result-table-container {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 2px;
+    &.items-selected {
+        padding-bottom: 41px;
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border-bottom: 1px solid #e6e9ec;
+        .main {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            .title {
+                font-size: 14px;
+                font-weight: bold;
+                color: $dark-blue;
+                margin: 0 10px 0 5px;
+            }
+            .results-number {
+                font-size: 14px;
+                color: $grey-light;
+            }
+            .search-input {
+                margin-right: auto;
+                margin-left: 14px;
+                position: relative;
+                input {
+                    outline: unset;
+                    border-radius: 3px;
+                    border: 1px solid #e6e9ec;
+                    width: 133px;
+                    height: 20px;
+                }
+                i {
+                    position: absolute;
+                    top: 4px;
+                    left: 6px;
+                    font-size: 13px;
+                    color: #9b9b9b;
+                }
+            }
+        }
+        button {
+            height: 33px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background-color: inherit;
+            border: none;
+            border-right: 1px solid #e6e9ec;
+            span {
+                font-size: 13px;
+                color: $dark-blue;
+                margin-left: 10px;
+            }
+            i {
+                color: $grey-light;
+                font-size: 13px;
+            }
+        }
+    }
+    .expanded-item {
+        background-color: #f4f5f8;
+        padding: 12px 50px 5px 15px;
+        .btn-edit {
+            border-radius: 26px;
+            outline: none;
+            background-color: $dark-blue;
+            width: 68px;
+            height: 28px;
+            color: #fff;
+            font-size: 15px;
+            line-height: 26px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+    }
+}
+
+.form-control-feedback {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    &.error {
+        color: $scarlet;
+    }
+}
+
+
+.iai-ms-option {
+    font-size: 15px;
+    color: #737373;
+    margin-right: 7px;
+}
+
+.iai-ms-options-selected {
+    font-size: 15px;
+    font-weight: 600;
+    color: $greyish-brown;
+    .reset {
+        position: absolute;
+        left: 0;
+        width: 30px;
+        background-color: #fff;
+        height: 100%;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        i {
+            color: #737373;
+        }
+    }
+}
+
+.ml-32 {
+    margin-left: 32px !important;
+}
+
+.iai-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 72px;
+    height: 28px;
+    border-radius: 26px;
+    border: none;
+    outline: unset;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-primary {
+    @extend .iai-btn;
+    background-color: $light-blue;
+    &:disabled{
+        background-color: $grey-light;
+    }
+    &:hover:not(:disabled) {
+        color: $light-blue;
+        background-color: #fff;
+        border: 1px solid $light-blue;
+    }
+    
+}
+
+.btn-secondary {
+    @extend .iai-btn;
+    background-color: $grey-light;
+    &:hover {
+        color: $grey-light;
+        background-color: #fff;
+        border: 1px solid $grey-light;
+    }
+}
+
+.btn-dark {
+    @extend .iai-btn;
+    background-color: $black;
+    &:hover {
+        color: $black;
+        background-color: #fff;
+        border: 1px solid $black;
+    }
+}
+
+.calendar-group {
+    display: flex;
+    flex-direction: row-reverse;
+    border: 1px solid #d7d7d7;
+    border-radius: 3px;
+    &:hover {
+        border-color: $light-blue;
+    }
+    .icon {
+      cursor: pointer;
+      width: 35px;
+      border-right: 1px solid #d7d7d7;
+      // border-top-left-radius: 3px;
+      // border-bottom-left-radius: 3px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      i {
+        opacity: 0.5;
+        font-size: 1.3em;
+      }
+    }
+}
+@media print {
+    .do-not-print {
+        display: none !important;
+    }
+}
+
+// // IE10+
+// @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+//     body {
+//         -ms-overflow-style: none;
+//     }
+//   }
+
+  

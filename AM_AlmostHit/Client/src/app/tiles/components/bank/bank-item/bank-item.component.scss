@@ -1,0 +1,66 @@
+@import 'src/styles/colors';
+.bank-item {
+    font-weight: bold;
+    color:#79808a;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    .bank-button {
+        border-radius: 50%;
+        cursor: pointer;
+        border: 1.5px solid #79808a;
+        align-self: center;
+        height: 44px;
+        width: 44px;
+        display: flex;
+        flex-direction: column;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+
+    &:hover:not(.isActive):not(.isRed) {
+        color: #fff ;
+        .bank-button {
+            border-color: #fff ;
+        }
+    }
+
+    &.isActive {
+        color: #fff ;
+        .bank-button {
+            background-color:#fff ;
+            border-color: #fff ;
+            color: $grey-dark;
+        }
+        
+    }
+    &.isRed {
+        .bank-button {
+            background-color:$black;
+            border-color: $black;
+            color: #79808a;
+        } 
+    }
+
+ 
+
+    // &.isRed {
+    //     color: $red ;
+    //         .bank-button {
+    //         border-color: $red;
+    //     }
+    // }
+
+
+    .icon {
+        padding: 10px;
+        font-size: 20px;
+    }
+    .bank-item-text {
+        margin-top: 2px;
+        height: 1rem;
+        overflow: hidden;
+    }
+}
+
+

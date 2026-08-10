@@ -1,0 +1,6 @@
+<div class="breadcrumb">
+  <div class="path-item" *ngFor="let item of path; last as isLast">
+    <span [class.active]="item.isActive">{{item.value}}</span>
+    <i class="icon-iai-left" *ngIf="!isLast"></i>
+  </div>
+</div>

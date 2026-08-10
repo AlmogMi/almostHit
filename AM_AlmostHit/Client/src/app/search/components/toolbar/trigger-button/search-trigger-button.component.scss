@@ -1,0 +1,79 @@
+@import 'src/styles/colors';
+
+$toolbarHeight: 48px;
+
+
+.mask {
+  cursor: auto;
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.search-component {
+  cursor: auto;
+  display: flex;
+  .search-trigger {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: $toolbarHeight;
+    height: $toolbarHeight;
+    border-left: 1px solid $grey;
+    &:hover {
+      background-color: $light-blue;
+      i {
+        opacity: 1;
+      }
+    }
+    i {
+      opacity: 0.5;
+      font-size: 1.3em;
+    }
+  }
+  
+  .search-menu {
+    z-index: 4;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 220px;
+    height: 48px;
+    padding-left: 16px;
+    padding-right: 12px;
+    background-color: $dark-blue;
+    .close-btn {
+      cursor: pointer;
+      opacity: 0.5;
+      &:hover {
+        opacity: 1;
+      }
+    }
+    p-dropdown {
+      width: 150px;
+    }
+
+  }
+  
+  
+}
+
+
+
+
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .dropdown-trigger {
+    i {
+      margin-right: auto;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<div class="chart-wrapper">
+  <div class='legend-wrapper'>
+    <div *ngFor="let item of data.datasets[0].data; let i = index" 
+         (click)="chooseElementByID(i)" 
+         class="legend-item" 
+         [ngStyle]="{'opacity': getActiveElementIndex() == i || getActiveElementIndex() == null ? 1 : inactiveElementOpacityLevel}">
+    <div class="icon-wrapper">
+      <span class="pi pi-circle-on icon" [ngStyle]="{'color': data.datasets[0].backgroundColor[i]}"></span>
+      <span class="pi pi-circle-off selected-icon-hover" [ngStyle]="{'color': data.datasets[0].backgroundColor[i]}" *ngIf="getActiveElementIndex() == i"></span>
+    </div>
+      <div class="legend-text">
+        <div class="legend-title-label">{{data.labels[i]}}</div>
+        <div class="legend-title-percent">{{item}} אחוז</div>
+      </div>
+    </div>
+  </div>
+  <div class='doughnut-chart-wrapper' (resized)="resize($event)">
+    <div class="chart-element-wrapper">
+      <p-chart #chart class="chart-element" type="doughnut" [data]="data"  [options]="options" 
+        (click)="chartClick($event)" (window:resize)="resize($event)" width="100%" height="100%"></p-chart>
+    </div>
+    <div class="active-value" *ngIf="activeElement" [ngStyle]="{'color': activeElement._model.backgroundColor}">
+      {{getActiveValue()}}<span class="percent-icon">%</span>
+    </div>
+  </div>
+</div>

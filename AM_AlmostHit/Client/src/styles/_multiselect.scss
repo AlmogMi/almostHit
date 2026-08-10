@@ -1,0 +1,49 @@
+@import './colors';
+
+.ui-multiselect {
+  border: 1px solid #d7d7d7 !important;
+  &:hover {
+    border-color: $light-blue !important;
+  }
+}
+
+.ui-multiselect-label {
+  padding-right: 10px !important;
+  .ui-multiselected-empty-token {
+    font-size: 15px;
+    color: $greyish-brown;
+  }
+}
+
+.ui-multiselect-trigger {
+  right: unset !important;
+  left: 0 !important;
+}
+
+.ui-multiselect-panel {
+  box-shadow: none !important;
+  border: 1px solid #d7d7d7 !important;
+}
+
+.ui-multiselect-item {
+  text-align: right !important;
+  padding-right: 10px !important;
+  background-color: #fff !important;
+  outline: unset !important;
+  &:hover {
+    background-color: #fbfbfb !important;
+    .iai-ms-option {
+      color: $light-blue;
+    }
+  }
+  .ui-chkbox {
+    margin-right: 0 !important;
+  }
+}
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ui-multiselect-trigger {
+    right: auto !important;
+  }
+}

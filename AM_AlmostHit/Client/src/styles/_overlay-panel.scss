@@ -1,0 +1,17 @@
+@import './colors';
+
+.notifications-component {
+  p-overlayPanel {
+    .ui-overlaypanel {
+      &::before {
+        border-bottom-color: $light-blue;
+      }
+      &::after {
+        border-bottom-color: $light-blue;
+      }
+    }
+    .ui-overlaypanel-content {
+      padding: 0 !important;
+    }
+  }
+}

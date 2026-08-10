@@ -1,0 +1,2943 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="InsertUserLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ApplicId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertUserLogResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="InsertUserLogWithDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ApplicId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="entranceDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertUserLogWithDateResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetUsageSumReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrgUnit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSumReportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppClassification">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAppClassificationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppClassificationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportAll">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportAllResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSumReportAllResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrgUnit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAll">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAllResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportAllResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertUserLogAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ApplicId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertUserLogAuthResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetUsageSumReportAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrgUnit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSumReportAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetReportSapakim">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetReportSapakimResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetReportSapakimResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportAllAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSumReportAllAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSumReportAllAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSapakimDetailReportAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Serial" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSapakimDetailReportAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSapakimDetailReportAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSapakimDetailReportAuth_NO_Serial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageSapakimDetailReportAuth_NO_SerialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageSapakimDetailReportAuth_NO_SerialResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Serial" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrgUnit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAuth_NO_Serial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrgUnit" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAuth_NO_SerialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportAuth_NO_SerialResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAllAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Serial" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAllAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportAllAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAllAuthNoSerial">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReportType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsageDetailReportAllAuthNoSerialResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsageDetailReportAllAuthNoSerialResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GET_USAGE_SUMMARY_byMIFAL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ORG_UNIT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MonthDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GET_USAGE_SUMMARY_byMIFALResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GET_USAGE_SUMMARY_byMIFALResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUnitsInchargeAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pOrgUnit" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUnitsInchargeAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUnitsInchargeAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntraces">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppEntracesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImplementationRate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="imp_type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetImplementationRateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetImplementationRateResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByPlant">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pAppID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByPlantResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppEntracesByPlantResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByPlant_ST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByPlant_STResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppEntracesByPlant_STResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrgUnitsIncharge">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pOrgUnit" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrgUnitsInchargeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOrgUnitsInchargeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUnitsDefinedAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pEmpno" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUnitsDefinedAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUnitsDefinedAuthResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationLoad">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmpNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationLoadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApplicationLoadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAppListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppListAll">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAppListAllResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppListAllResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantsByDivision">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="divcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="appcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="timeperiod" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantsByDivisionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPlantsByDivisionResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantsByDivision_ST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="divcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="timeperiod" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantsByDivision_STResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPlantsByDivision_STResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEntranceSumOnSystem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="appid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="year" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="month" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="day" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEntranceSumOnSystemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEntranceSumOnSystemResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddNewApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APPID_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_DESC_" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MINPROP" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERDAY_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERWEEK_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERMONTH_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERYEAR_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_CLASS_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_HEAD_" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="APPLIC_AIR_DATE_" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="IMP_TYPE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UPDATE_EMP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_HEAD_ID_" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddNewAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddNewAppResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APPID_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_DESC_" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MinProp" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERDAY_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERWEEK_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERMONTH_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MAXUSERSPERYEAR_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_CLASS_" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_HEAD_" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="APPLIC_AIR_DATE_" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="IMP_TYPE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Update_EMP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OldApplicClass" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPLIC_HEAD_ID_" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateAppResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppsDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APPID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppsDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppsDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppDesc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sAppID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppDescResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppDescResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHativaBatched">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APPID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHativaBatchedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHativaBatchedResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantBatched">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="APPID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Hativa" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlantBatchedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPlantBatchedResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesBetweenDates">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pAppID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pStrDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pEndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesBetweenDatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppEntracesBetweenDatesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpTopNApps">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pEmpNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="pMonthsAgo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pTopN" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpTopNAppsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpTopNAppsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="pdate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppEntracesByTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppEntracesByTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNumberofTypes">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetNumberofTypesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNumberofTypesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppSumbyMonths">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="appid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppSumbyMonthsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppSumbyMonthsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DataSet" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:element ref="s:schema" />
+            <s:any />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DataTable" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+            <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="boolean" type="s:boolean" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="InsertUserLogSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertUserLog" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertUserLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogWithDateSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertUserLogWithDate" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogWithDateSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertUserLogWithDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReport" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppClassificationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppClassification" />
+  </wsdl:message>
+  <wsdl:message name="GetAppClassificationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppClassificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAll" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAllResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReport" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAll" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAllResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertUserLogAuth" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertUserLogAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetReportSapakimSoapIn">
+    <wsdl:part name="parameters" element="tns:GetReportSapakim" />
+  </wsdl:message>
+  <wsdl:message name="GetReportSapakimSoapOut">
+    <wsdl:part name="parameters" element="tns:GetReportSapakimResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAllAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSumReportAllAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSapakimDetailReportAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSapakimDetailReportAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuth_NO_SerialSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageSapakimDetailReportAuth_NO_Serial" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuth_NO_SerialSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageSapakimDetailReportAuth_NO_SerialResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuth_NO_SerialSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAuth_NO_Serial" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuth_NO_SerialSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAuth_NO_SerialResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAllAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAllAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthNoSerialSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAllAuthNoSerial" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthNoSerialSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsageDetailReportAllAuthNoSerialResponse" />
+  </wsdl:message>
+  <wsdl:message name="GET_USAGE_SUMMARY_byMIFALSoapIn">
+    <wsdl:part name="parameters" element="tns:GET_USAGE_SUMMARY_byMIFAL" />
+  </wsdl:message>
+  <wsdl:message name="GET_USAGE_SUMMARY_byMIFALSoapOut">
+    <wsdl:part name="parameters" element="tns:GET_USAGE_SUMMARY_byMIFALResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsInchargeAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUnitsInchargeAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsInchargeAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUnitsInchargeAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppEntraces" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetImplementationRateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetImplementationRate" />
+  </wsdl:message>
+  <wsdl:message name="GetImplementationRateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetImplementationRateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlantSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByPlant" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlantSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByPlantResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlant_STSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByPlant_ST" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlant_STSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByPlant_STResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOrgUnitsInchargeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOrgUnitsIncharge" />
+  </wsdl:message>
+  <wsdl:message name="GetOrgUnitsInchargeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOrgUnitsInchargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsDefinedAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUnitsDefinedAuth" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsDefinedAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUnitsDefinedAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationLoadSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApplicationLoad" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationLoadSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApplicationLoadResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppList" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListAllSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppListAll" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListAllSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppListAllResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivisionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPlantsByDivision" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivisionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPlantsByDivisionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivision_STSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPlantsByDivision_ST" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivision_STSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPlantsByDivision_STResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEntranceSumOnSystemSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEntranceSumOnSystem" />
+  </wsdl:message>
+  <wsdl:message name="GetEntranceSumOnSystemSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEntranceSumOnSystemResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddNewAppSoapIn">
+    <wsdl:part name="parameters" element="tns:AddNewApp" />
+  </wsdl:message>
+  <wsdl:message name="AddNewAppSoapOut">
+    <wsdl:part name="parameters" element="tns:AddNewAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAppSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateApp" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAppSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppsDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppsDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetAppsDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppsDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDescSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppDesc" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDescSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppDescResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHativaBatchedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHativaBatched" />
+  </wsdl:message>
+  <wsdl:message name="GetHativaBatchedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHativaBatchedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantBatchedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPlantBatched" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantBatchedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPlantBatchedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesBetweenDatesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesBetweenDates" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesBetweenDatesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesBetweenDatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpTopNAppsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpTopNApps" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpTopNAppsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpTopNAppsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByType" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppEntracesByTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNumberofTypesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNumberofTypes" />
+  </wsdl:message>
+  <wsdl:message name="GetNumberofTypesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNumberofTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppSumbyMonthsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppSumbyMonths" />
+  </wsdl:message>
+  <wsdl:message name="GetAppSumbyMonthsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppSumbyMonthsResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogHttpGetIn">
+    <wsdl:part name="ApplicId" type="s:string" />
+    <wsdl:part name="EmpNo" type="s:string" />
+    <wsdl:part name="UserId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogHttpGetOut" />
+  <wsdl:message name="InsertUserLogWithDateHttpGetIn">
+    <wsdl:part name="ApplicId" type="s:string" />
+    <wsdl:part name="EmpNo" type="s:string" />
+    <wsdl:part name="UserId" type="s:string" />
+    <wsdl:part name="entranceDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogWithDateHttpGetOut" />
+  <wsdl:message name="GetUsageSumReportHttpGetIn">
+    <wsdl:part name="OrgUnit" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppClassificationHttpGetIn" />
+  <wsdl:message name="GetAppClassificationHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllHttpGetIn">
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="OrgUnit" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogAuthHttpGetIn">
+    <wsdl:part name="ApplicId" type="s:string" />
+    <wsdl:part name="EmpNo" type="s:string" />
+    <wsdl:part name="UserId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertUserLogAuthHttpGetOut" />
+  <wsdl:message name="GetUsageSumReportAuthHttpGetIn">
+    <wsdl:part name="OrgUnit" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllAuthHttpGetIn">
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSumReportAllAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuthHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="Serial" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuth_NO_SerialHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageSapakimDetailReportAuth_NO_SerialHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuthHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="Serial" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="OrgUnit" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuth_NO_SerialHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="OrgUnit" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAuth_NO_SerialHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="Serial" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthNoSerialHttpGetIn">
+    <wsdl:part name="Month" type="s:string" />
+    <wsdl:part name="ReportType" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUsageDetailReportAllAuthNoSerialHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GET_USAGE_SUMMARY_byMIFALHttpGetIn">
+    <wsdl:part name="ORG_UNIT" type="s:string" />
+    <wsdl:part name="MonthDate" type="s:string" />
+    <wsdl:part name="AppName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GET_USAGE_SUMMARY_byMIFALHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsInchargeAuthHttpGetIn">
+    <wsdl:part name="pOrgUnit" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsInchargeAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesHttpGetIn">
+    <wsdl:part name="pDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetImplementationRateHttpGetIn">
+    <wsdl:part name="imp_type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetImplementationRateHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlantHttpGetIn">
+    <wsdl:part name="pAppID" type="s:string" />
+    <wsdl:part name="pDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlantHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlant_STHttpGetIn">
+    <wsdl:part name="pDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByPlant_STHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetOrgUnitsInchargeHttpGetIn">
+    <wsdl:part name="pOrgUnit" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetOrgUnitsInchargeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsDefinedAuthHttpGetIn">
+    <wsdl:part name="pEmpno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUnitsDefinedAuthHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationLoadHttpGetIn">
+    <wsdl:part name="EmpNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationLoadHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListHttpGetIn" />
+  <wsdl:message name="GetAppListHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetAppListAllHttpGetIn" />
+  <wsdl:message name="GetAppListAllHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivisionHttpGetIn">
+    <wsdl:part name="divcode" type="s:string" />
+    <wsdl:part name="appcode" type="s:string" />
+    <wsdl:part name="timeperiod" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivisionHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivision_STHttpGetIn">
+    <wsdl:part name="divcode" type="s:string" />
+    <wsdl:part name="timeperiod" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantsByDivision_STHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetEntranceSumOnSystemHttpGetIn">
+    <wsdl:part name="appid" type="s:string" />
+    <wsdl:part name="year" type="s:string" />
+    <wsdl:part name="month" type="s:string" />
+    <wsdl:part name="day" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetEntranceSumOnSystemHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AddNewAppHttpGetIn">
+    <wsdl:part name="APPID_" type="s:string" />
+    <wsdl:part name="APPLIC_DESC_" type="s:string" />
+    <wsdl:part name="MINPROP" type="s:string" />
+    <wsdl:part name="MAXUSERSPERDAY_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERWEEK_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERMONTH_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERYEAR_" type="s:string" />
+    <wsdl:part name="APPLIC_CLASS_" type="s:string" />
+    <wsdl:part name="APPLIC_HEAD_" type="s:string" />
+    <wsdl:part name="APPLIC_AIR_DATE_" type="s:string" />
+    <wsdl:part name="IMP_TYPE" type="s:string" />
+    <wsdl:part name="UPDATE_EMP" type="s:string" />
+    <wsdl:part name="APPLIC_HEAD_ID_" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddNewAppHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAppHttpGetIn">
+    <wsdl:part name="APPID_" type="s:string" />
+    <wsdl:part name="APPLIC_DESC_" type="s:string" />
+    <wsdl:part name="MinProp" type="s:string" />
+    <wsdl:part name="MAXUSERSPERDAY_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERWEEK_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERMONTH_" type="s:string" />
+    <wsdl:part name="MAXUSERSPERYEAR_" type="s:string" />
+    <wsdl:part name="APPLIC_CLASS_" type="s:string" />
+    <wsdl:part name="APPLIC_HEAD_" type="s:string" />
+    <wsdl:part name="APPLIC_AIR_DATE_" type="s:string" />
+    <wsdl:part name="IMP_TYPE" type="s:string" />
+    <wsdl:part name="Update_EMP" type="s:string" />
+    <wsdl:part name="OldApplicClass" type="s:string" />
+    <wsdl:part name="APPLIC_HEAD_ID_" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAppHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="GetAppsDetailsHttpGetIn">
+    <wsdl:part name="APPID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppsDetailsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDescHttpGetIn">
+    <wsdl:part name="sAppID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDescHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHativaBatchedHttpGetIn">
+    <wsdl:part name="APPID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHativaBatchedHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantBatchedHttpGetIn">
+    <wsdl:part name="APPID" type="s:string" />
+    <wsdl:part name="Hativa" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPlantBatchedHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesBetweenDatesHttpGetIn">
+    <wsdl:part name="pAppID" type="s:string" />
+    <wsdl:part name="pStrDate" type="s:string" />
+    <wsdl:part name="pEndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesBetweenDatesHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpTopNAppsHttpGetIn">
+    <wsdl:part name="pEmpNum" type="s:string" />
+    <wsdl:part name="pMonthsAgo" type="s:string" />
+    <wsdl:part name="pTopN" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpTopNAppsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByTypeHttpGetIn">
+    <wsdl:part name="pdate" type="s:string" />
+    <wsdl:part name="type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppEntracesByTypeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetNumberofTypesHttpGetIn" />
+  <wsdl:message name="GetNumberofTypesHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppSumbyMonthsHttpGetIn">
+    <wsdl:part name="appid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAppSumbyMonthsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:portType name="UsageSoap">
+    <wsdl:operation name="InsertUserLog">
+      <wsdl:input message="tns:InsertUserLogSoapIn" />
+      <wsdl:output message="tns:InsertUserLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogWithDate">
+      <wsdl:input message="tns:InsertUserLogWithDateSoapIn" />
+      <wsdl:output message="tns:InsertUserLogWithDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReport">
+      <wsdl:input message="tns:GetUsageSumReportSoapIn" />
+      <wsdl:output message="tns:GetUsageSumReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClassification">
+      <wsdl:input message="tns:GetAppClassificationSoapIn" />
+      <wsdl:output message="tns:GetAppClassificationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAll">
+      <wsdl:input message="tns:GetUsageSumReportAllSoapIn" />
+      <wsdl:output message="tns:GetUsageSumReportAllSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReport">
+      <wsdl:input message="tns:GetUsageDetailReportSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAll">
+      <wsdl:input message="tns:GetUsageDetailReportAllSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogAuth">
+      <wsdl:input message="tns:InsertUserLogAuthSoapIn" />
+      <wsdl:output message="tns:InsertUserLogAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAuth">
+      <wsdl:input message="tns:GetUsageSumReportAuthSoapIn" />
+      <wsdl:output message="tns:GetUsageSumReportAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReportSapakim">
+      <wsdl:input message="tns:GetReportSapakimSoapIn" />
+      <wsdl:output message="tns:GetReportSapakimSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAllAuth">
+      <wsdl:input message="tns:GetUsageSumReportAllAuthSoapIn" />
+      <wsdl:output message="tns:GetUsageSumReportAllAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth">
+      <wsdl:input message="tns:GetUsageSapakimDetailReportAuthSoapIn" />
+      <wsdl:output message="tns:GetUsageSapakimDetailReportAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth_NO_Serial">
+      <wsdl:input message="tns:GetUsageSapakimDetailReportAuth_NO_SerialSoapIn" />
+      <wsdl:output message="tns:GetUsageSapakimDetailReportAuth_NO_SerialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth">
+      <wsdl:input message="tns:GetUsageDetailReportAuthSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth_NO_Serial">
+      <wsdl:input message="tns:GetUsageDetailReportAuth_NO_SerialSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAuth_NO_SerialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuth">
+      <wsdl:input message="tns:GetUsageDetailReportAllAuthSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuthNoSerial">
+      <wsdl:input message="tns:GetUsageDetailReportAllAuthNoSerialSoapIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllAuthNoSerialSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GET_USAGE_SUMMARY_byMIFAL">
+      <wsdl:input message="tns:GET_USAGE_SUMMARY_byMIFALSoapIn" />
+      <wsdl:output message="tns:GET_USAGE_SUMMARY_byMIFALSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsInchargeAuth">
+      <wsdl:input message="tns:GetUnitsInchargeAuthSoapIn" />
+      <wsdl:output message="tns:GetUnitsInchargeAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntraces">
+      <wsdl:input message="tns:GetAppEntracesSoapIn" />
+      <wsdl:output message="tns:GetAppEntracesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImplementationRate">
+      <wsdl:input message="tns:GetImplementationRateSoapIn" />
+      <wsdl:output message="tns:GetImplementationRateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant">
+      <wsdl:input message="tns:GetAppEntracesByPlantSoapIn" />
+      <wsdl:output message="tns:GetAppEntracesByPlantSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant_ST">
+      <wsdl:input message="tns:GetAppEntracesByPlant_STSoapIn" />
+      <wsdl:output message="tns:GetAppEntracesByPlant_STSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrgUnitsIncharge">
+      <wsdl:input message="tns:GetOrgUnitsInchargeSoapIn" />
+      <wsdl:output message="tns:GetOrgUnitsInchargeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsDefinedAuth">
+      <wsdl:input message="tns:GetUnitsDefinedAuthSoapIn" />
+      <wsdl:output message="tns:GetUnitsDefinedAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationLoad">
+      <wsdl:input message="tns:GetApplicationLoadSoapIn" />
+      <wsdl:output message="tns:GetApplicationLoadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppList">
+      <wsdl:input message="tns:GetAppListSoapIn" />
+      <wsdl:output message="tns:GetAppListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppListAll">
+      <wsdl:input message="tns:GetAppListAllSoapIn" />
+      <wsdl:output message="tns:GetAppListAllSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision">
+      <wsdl:input message="tns:GetPlantsByDivisionSoapIn" />
+      <wsdl:output message="tns:GetPlantsByDivisionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision_ST">
+      <wsdl:input message="tns:GetPlantsByDivision_STSoapIn" />
+      <wsdl:output message="tns:GetPlantsByDivision_STSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEntranceSumOnSystem">
+      <wsdl:input message="tns:GetEntranceSumOnSystemSoapIn" />
+      <wsdl:output message="tns:GetEntranceSumOnSystemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddNewApp">
+      <wsdl:input message="tns:AddNewAppSoapIn" />
+      <wsdl:output message="tns:AddNewAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApp">
+      <wsdl:input message="tns:UpdateAppSoapIn" />
+      <wsdl:output message="tns:UpdateAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppsDetails">
+      <wsdl:input message="tns:GetAppsDetailsSoapIn" />
+      <wsdl:output message="tns:GetAppsDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDesc">
+      <wsdl:input message="tns:GetAppDescSoapIn" />
+      <wsdl:output message="tns:GetAppDescSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHativaBatched">
+      <wsdl:input message="tns:GetHativaBatchedSoapIn" />
+      <wsdl:output message="tns:GetHativaBatchedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantBatched">
+      <wsdl:input message="tns:GetPlantBatchedSoapIn" />
+      <wsdl:output message="tns:GetPlantBatchedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesBetweenDates">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">pAppID - application code, pStrDate - from date (dd/mm/yyyy), pEndDate - to date (dd/mm/yyyy)</wsdl:documentation>
+      <wsdl:input message="tns:GetAppEntracesBetweenDatesSoapIn" />
+      <wsdl:output message="tns:GetAppEntracesBetweenDatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpTopNApps">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">This method get emp num , months ago, top n and return the most useful applications for the emp</wsdl:documentation>
+      <wsdl:input message="tns:GetEmpTopNAppsSoapIn" />
+      <wsdl:output message="tns:GetEmpTopNAppsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByType">
+      <wsdl:input message="tns:GetAppEntracesByTypeSoapIn" />
+      <wsdl:output message="tns:GetAppEntracesByTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberofTypes">
+      <wsdl:input message="tns:GetNumberofTypesSoapIn" />
+      <wsdl:output message="tns:GetNumberofTypesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppSumbyMonths">
+      <wsdl:input message="tns:GetAppSumbyMonthsSoapIn" />
+      <wsdl:output message="tns:GetAppSumbyMonthsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="UsageHttpGet">
+    <wsdl:operation name="InsertUserLog">
+      <wsdl:input message="tns:InsertUserLogHttpGetIn" />
+      <wsdl:output message="tns:InsertUserLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogWithDate">
+      <wsdl:input message="tns:InsertUserLogWithDateHttpGetIn" />
+      <wsdl:output message="tns:InsertUserLogWithDateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReport">
+      <wsdl:input message="tns:GetUsageSumReportHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSumReportHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClassification">
+      <wsdl:input message="tns:GetAppClassificationHttpGetIn" />
+      <wsdl:output message="tns:GetAppClassificationHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAll">
+      <wsdl:input message="tns:GetUsageSumReportAllHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSumReportAllHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReport">
+      <wsdl:input message="tns:GetUsageDetailReportHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAll">
+      <wsdl:input message="tns:GetUsageDetailReportAllHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogAuth">
+      <wsdl:input message="tns:InsertUserLogAuthHttpGetIn" />
+      <wsdl:output message="tns:InsertUserLogAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAuth">
+      <wsdl:input message="tns:GetUsageSumReportAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSumReportAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAllAuth">
+      <wsdl:input message="tns:GetUsageSumReportAllAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSumReportAllAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth">
+      <wsdl:input message="tns:GetUsageSapakimDetailReportAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSapakimDetailReportAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth_NO_Serial">
+      <wsdl:input message="tns:GetUsageSapakimDetailReportAuth_NO_SerialHttpGetIn" />
+      <wsdl:output message="tns:GetUsageSapakimDetailReportAuth_NO_SerialHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth">
+      <wsdl:input message="tns:GetUsageDetailReportAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth_NO_Serial">
+      <wsdl:input message="tns:GetUsageDetailReportAuth_NO_SerialHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAuth_NO_SerialHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuth">
+      <wsdl:input message="tns:GetUsageDetailReportAllAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuthNoSerial">
+      <wsdl:input message="tns:GetUsageDetailReportAllAuthNoSerialHttpGetIn" />
+      <wsdl:output message="tns:GetUsageDetailReportAllAuthNoSerialHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GET_USAGE_SUMMARY_byMIFAL">
+      <wsdl:input message="tns:GET_USAGE_SUMMARY_byMIFALHttpGetIn" />
+      <wsdl:output message="tns:GET_USAGE_SUMMARY_byMIFALHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsInchargeAuth">
+      <wsdl:input message="tns:GetUnitsInchargeAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUnitsInchargeAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntraces">
+      <wsdl:input message="tns:GetAppEntracesHttpGetIn" />
+      <wsdl:output message="tns:GetAppEntracesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetImplementationRate">
+      <wsdl:input message="tns:GetImplementationRateHttpGetIn" />
+      <wsdl:output message="tns:GetImplementationRateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant">
+      <wsdl:input message="tns:GetAppEntracesByPlantHttpGetIn" />
+      <wsdl:output message="tns:GetAppEntracesByPlantHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant_ST">
+      <wsdl:input message="tns:GetAppEntracesByPlant_STHttpGetIn" />
+      <wsdl:output message="tns:GetAppEntracesByPlant_STHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrgUnitsIncharge">
+      <wsdl:input message="tns:GetOrgUnitsInchargeHttpGetIn" />
+      <wsdl:output message="tns:GetOrgUnitsInchargeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsDefinedAuth">
+      <wsdl:input message="tns:GetUnitsDefinedAuthHttpGetIn" />
+      <wsdl:output message="tns:GetUnitsDefinedAuthHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationLoad">
+      <wsdl:input message="tns:GetApplicationLoadHttpGetIn" />
+      <wsdl:output message="tns:GetApplicationLoadHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppList">
+      <wsdl:input message="tns:GetAppListHttpGetIn" />
+      <wsdl:output message="tns:GetAppListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppListAll">
+      <wsdl:input message="tns:GetAppListAllHttpGetIn" />
+      <wsdl:output message="tns:GetAppListAllHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision">
+      <wsdl:input message="tns:GetPlantsByDivisionHttpGetIn" />
+      <wsdl:output message="tns:GetPlantsByDivisionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision_ST">
+      <wsdl:input message="tns:GetPlantsByDivision_STHttpGetIn" />
+      <wsdl:output message="tns:GetPlantsByDivision_STHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEntranceSumOnSystem">
+      <wsdl:input message="tns:GetEntranceSumOnSystemHttpGetIn" />
+      <wsdl:output message="tns:GetEntranceSumOnSystemHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddNewApp">
+      <wsdl:input message="tns:AddNewAppHttpGetIn" />
+      <wsdl:output message="tns:AddNewAppHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApp">
+      <wsdl:input message="tns:UpdateAppHttpGetIn" />
+      <wsdl:output message="tns:UpdateAppHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppsDetails">
+      <wsdl:input message="tns:GetAppsDetailsHttpGetIn" />
+      <wsdl:output message="tns:GetAppsDetailsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDesc">
+      <wsdl:input message="tns:GetAppDescHttpGetIn" />
+      <wsdl:output message="tns:GetAppDescHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHativaBatched">
+      <wsdl:input message="tns:GetHativaBatchedHttpGetIn" />
+      <wsdl:output message="tns:GetHativaBatchedHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantBatched">
+      <wsdl:input message="tns:GetPlantBatchedHttpGetIn" />
+      <wsdl:output message="tns:GetPlantBatchedHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesBetweenDates">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">pAppID - application code, pStrDate - from date (dd/mm/yyyy), pEndDate - to date (dd/mm/yyyy)</wsdl:documentation>
+      <wsdl:input message="tns:GetAppEntracesBetweenDatesHttpGetIn" />
+      <wsdl:output message="tns:GetAppEntracesBetweenDatesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpTopNApps">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">This method get emp num , months ago, top n and return the most useful applications for the emp</wsdl:documentation>
+      <wsdl:input message="tns:GetEmpTopNAppsHttpGetIn" />
+      <wsdl:output message="tns:GetEmpTopNAppsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByType">
+      <wsdl:input message="tns:GetAppEntracesByTypeHttpGetIn" />
+      <wsdl:output message="tns:GetAppEntracesByTypeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberofTypes">
+      <wsdl:input message="tns:GetNumberofTypesHttpGetIn" />
+      <wsdl:output message="tns:GetNumberofTypesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppSumbyMonths">
+      <wsdl:input message="tns:GetAppSumbyMonthsHttpGetIn" />
+      <wsdl:output message="tns:GetAppSumbyMonthsHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="UsageSoap" type="tns:UsageSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertUserLog">
+      <soap:operation soapAction="http://tempuri.org/InsertUserLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogWithDate">
+      <soap:operation soapAction="http://tempuri.org/InsertUserLogWithDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReport">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSumReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClassification">
+      <soap:operation soapAction="http://tempuri.org/GetAppClassification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAll">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSumReportAll" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReport">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAll">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReportAll" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogAuth">
+      <soap:operation soapAction="http://tempuri.org/InsertUserLogAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSumReportAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReportSapakim">
+      <soap:operation soapAction="http://tempuri.org/GetReportSapakim" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAllAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSumReportAllAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSapakimDetailReportAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth_NO_Serial">
+      <soap:operation soapAction="http://tempuri.org/GetUsageSapakimDetailReportAuth_NO_Serial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReportAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth_NO_Serial">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReportAuth_NO_Serial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReportAllAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuthNoSerial">
+      <soap:operation soapAction="http://tempuri.org/GetUsageDetailReportAllAuthNoSerial" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GET_USAGE_SUMMARY_byMIFAL">
+      <soap:operation soapAction="http://tempuri.org/GET_USAGE_SUMMARY_byMIFAL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsInchargeAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUnitsInchargeAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntraces">
+      <soap:operation soapAction="http://tempuri.org/GetAppEntraces" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImplementationRate">
+      <soap:operation soapAction="http://tempuri.org/GetImplementationRate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant">
+      <soap:operation soapAction="http://tempuri.org/GetAppEntracesByPlant" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant_ST">
+      <soap:operation soapAction="http://tempuri.org/GetAppEntracesByPlant_ST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrgUnitsIncharge">
+      <soap:operation soapAction="http://tempuri.org/GetOrgUnitsIncharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsDefinedAuth">
+      <soap:operation soapAction="http://tempuri.org/GetUnitsDefinedAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationLoad">
+      <soap:operation soapAction="http://tempuri.org/GetApplicationLoad" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppList">
+      <soap:operation soapAction="http://tempuri.org/GetAppList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppListAll">
+      <soap:operation soapAction="http://tempuri.org/GetAppListAll" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision">
+      <soap:operation soapAction="http://tempuri.org/GetPlantsByDivision" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision_ST">
+      <soap:operation soapAction="http://tempuri.org/GetPlantsByDivision_ST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEntranceSumOnSystem">
+      <soap:operation soapAction="http://tempuri.org/GetEntranceSumOnSystem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddNewApp">
+      <soap:operation soapAction="http://tempuri.org/AddNewApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApp">
+      <soap:operation soapAction="http://tempuri.org/UpdateApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppsDetails">
+      <soap:operation soapAction="http://tempuri.org/GetAppsDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDesc">
+      <soap:operation soapAction="http://tempuri.org/GetAppDesc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHativaBatched">
+      <soap:operation soapAction="http://tempuri.org/GetHativaBatched" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantBatched">
+      <soap:operation soapAction="http://tempuri.org/GetPlantBatched" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesBetweenDates">
+      <soap:operation soapAction="http://tempuri.org/GetAppEntracesBetweenDates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpTopNApps">
+      <soap:operation soapAction="http://tempuri.org/GetEmpTopNApps" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByType">
+      <soap:operation soapAction="http://tempuri.org/GetAppEntracesByType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberofTypes">
+      <soap:operation soapAction="http://tempuri.org/GetNumberofTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppSumbyMonths">
+      <soap:operation soapAction="http://tempuri.org/GetAppSumbyMonths" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UsageSoap12" type="tns:UsageSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertUserLog">
+      <soap12:operation soapAction="http://tempuri.org/InsertUserLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogWithDate">
+      <soap12:operation soapAction="http://tempuri.org/InsertUserLogWithDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReport">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSumReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClassification">
+      <soap12:operation soapAction="http://tempuri.org/GetAppClassification" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAll">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSumReportAll" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReport">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAll">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReportAll" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogAuth">
+      <soap12:operation soapAction="http://tempuri.org/InsertUserLogAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSumReportAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReportSapakim">
+      <soap12:operation soapAction="http://tempuri.org/GetReportSapakim" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAllAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSumReportAllAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSapakimDetailReportAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth_NO_Serial">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageSapakimDetailReportAuth_NO_Serial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReportAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth_NO_Serial">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReportAuth_NO_Serial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReportAllAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuthNoSerial">
+      <soap12:operation soapAction="http://tempuri.org/GetUsageDetailReportAllAuthNoSerial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GET_USAGE_SUMMARY_byMIFAL">
+      <soap12:operation soapAction="http://tempuri.org/GET_USAGE_SUMMARY_byMIFAL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsInchargeAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUnitsInchargeAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntraces">
+      <soap12:operation soapAction="http://tempuri.org/GetAppEntraces" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImplementationRate">
+      <soap12:operation soapAction="http://tempuri.org/GetImplementationRate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant">
+      <soap12:operation soapAction="http://tempuri.org/GetAppEntracesByPlant" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant_ST">
+      <soap12:operation soapAction="http://tempuri.org/GetAppEntracesByPlant_ST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrgUnitsIncharge">
+      <soap12:operation soapAction="http://tempuri.org/GetOrgUnitsIncharge" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsDefinedAuth">
+      <soap12:operation soapAction="http://tempuri.org/GetUnitsDefinedAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationLoad">
+      <soap12:operation soapAction="http://tempuri.org/GetApplicationLoad" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppList">
+      <soap12:operation soapAction="http://tempuri.org/GetAppList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppListAll">
+      <soap12:operation soapAction="http://tempuri.org/GetAppListAll" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision">
+      <soap12:operation soapAction="http://tempuri.org/GetPlantsByDivision" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision_ST">
+      <soap12:operation soapAction="http://tempuri.org/GetPlantsByDivision_ST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEntranceSumOnSystem">
+      <soap12:operation soapAction="http://tempuri.org/GetEntranceSumOnSystem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddNewApp">
+      <soap12:operation soapAction="http://tempuri.org/AddNewApp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApp">
+      <soap12:operation soapAction="http://tempuri.org/UpdateApp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppsDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetAppsDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDesc">
+      <soap12:operation soapAction="http://tempuri.org/GetAppDesc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHativaBatched">
+      <soap12:operation soapAction="http://tempuri.org/GetHativaBatched" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantBatched">
+      <soap12:operation soapAction="http://tempuri.org/GetPlantBatched" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesBetweenDates">
+      <soap12:operation soapAction="http://tempuri.org/GetAppEntracesBetweenDates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpTopNApps">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpTopNApps" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByType">
+      <soap12:operation soapAction="http://tempuri.org/GetAppEntracesByType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberofTypes">
+      <soap12:operation soapAction="http://tempuri.org/GetNumberofTypes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppSumbyMonths">
+      <soap12:operation soapAction="http://tempuri.org/GetAppSumbyMonths" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UsageHttpGet" type="tns:UsageHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="InsertUserLog">
+      <http:operation location="/InsertUserLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogWithDate">
+      <http:operation location="/InsertUserLogWithDate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReport">
+      <http:operation location="/GetUsageSumReport" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppClassification">
+      <http:operation location="/GetAppClassification" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAll">
+      <http:operation location="/GetUsageSumReportAll" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReport">
+      <http:operation location="/GetUsageDetailReport" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAll">
+      <http:operation location="/GetUsageDetailReportAll" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserLogAuth">
+      <http:operation location="/InsertUserLogAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAuth">
+      <http:operation location="/GetUsageSumReportAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSumReportAllAuth">
+      <http:operation location="/GetUsageSumReportAllAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth">
+      <http:operation location="/GetUsageSapakimDetailReportAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageSapakimDetailReportAuth_NO_Serial">
+      <http:operation location="/GetUsageSapakimDetailReportAuth_NO_Serial" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth">
+      <http:operation location="/GetUsageDetailReportAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAuth_NO_Serial">
+      <http:operation location="/GetUsageDetailReportAuth_NO_Serial" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuth">
+      <http:operation location="/GetUsageDetailReportAllAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageDetailReportAllAuthNoSerial">
+      <http:operation location="/GetUsageDetailReportAllAuthNoSerial" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GET_USAGE_SUMMARY_byMIFAL">
+      <http:operation location="/GET_USAGE_SUMMARY_byMIFAL" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsInchargeAuth">
+      <http:operation location="/GetUnitsInchargeAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntraces">
+      <http:operation location="/GetAppEntraces" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetImplementationRate">
+      <http:operation location="/GetImplementationRate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant">
+      <http:operation location="/GetAppEntracesByPlant" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByPlant_ST">
+      <http:operation location="/GetAppEntracesByPlant_ST" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrgUnitsIncharge">
+      <http:operation location="/GetOrgUnitsIncharge" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnitsDefinedAuth">
+      <http:operation location="/GetUnitsDefinedAuth" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationLoad">
+      <http:operation location="/GetApplicationLoad" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppList">
+      <http:operation location="/GetAppList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppListAll">
+      <http:operation location="/GetAppListAll" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision">
+      <http:operation location="/GetPlantsByDivision" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantsByDivision_ST">
+      <http:operation location="/GetPlantsByDivision_ST" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEntranceSumOnSystem">
+      <http:operation location="/GetEntranceSumOnSystem" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddNewApp">
+      <http:operation location="/AddNewApp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApp">
+      <http:operation location="/UpdateApp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppsDetails">
+      <http:operation location="/GetAppsDetails" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDesc">
+      <http:operation location="/GetAppDesc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHativaBatched">
+      <http:operation location="/GetHativaBatched" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlantBatched">
+      <http:operation location="/GetPlantBatched" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesBetweenDates">
+      <http:operation location="/GetAppEntracesBetweenDates" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpTopNApps">
+      <http:operation location="/GetEmpTopNApps" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppEntracesByType">
+      <http:operation location="/GetAppEntracesByType" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberofTypes">
+      <http:operation location="/GetNumberofTypes" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppSumbyMonths">
+      <http:operation location="/GetAppSumbyMonths" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Usage">
+    <wsdl:port name="UsageSoap" binding="tns:UsageSoap">
+      <soap:address location="http://usgn01.maman.iai/MamanStructures/usagews/usage.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UsageSoap12" binding="tns:UsageSoap12">
+      <soap12:address location="http://usgn01.maman.iai/MamanStructures/usagews/usage.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UsageHttpGet" binding="tns:UsageHttpGet">
+      <http:address location="http://usgn01.maman.iai/MamanStructures/usagews/usage.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,30 @@
+@import './colors';
+
+p-sidebar {
+  .ui-sidebar {
+    background-color: $dark-blue !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .ui-sidebar-left {
+    z-index: 1001;
+    width: 12.2vw;
+    min-width: 176px;
+    height: calc(100% - 48px);
+    bottom: 0;
+    top: unset;
+  }
+  .ui-sidebar-top {
+    height: 60px;
+    &.ui-sidebar-active {
+      top: 48px;
+    }
+  }
+}
+
+// IE10+
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .ui-sidebar-left {
+    top: auto !important;
+  }
+}
